@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>게임 개발 실습 14주차 | 게임을 영상으로 남기기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e9edf5}
+body{font-family:"Pretendard",-apple-system,"Malgun Gothic",sans-serif;color:#1e293b;word-break:keep-all}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center;
+  background:radial-gradient(circle at 10% 8%,rgba(99,102,241,.10),transparent 38%),radial-gradient(circle at 90% 92%,rgba(249,115,22,.09),transparent 38%),#f8fafc;
+  box-shadow:0 20px 60px rgba(15,23,42,.18);overflow:hidden}
+.slide{position:absolute;inset:0;padding:46px 60px 58px;opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease;transform:translateX(24px)}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+.slide.prev{transform:translateX(-24px)}
+#bar{position:absolute;left:0;bottom:0;height:5px;background:linear-gradient(90deg,#6366f1,#f97316);transition:width .3s;z-index:20}
+#num{position:absolute;right:22px;bottom:14px;font-size:13px;color:#94a3b8;font-weight:700;z-index:20}
+#nav{position:absolute;left:22px;bottom:10px;display:flex;gap:6px;z-index:20}
+#nav button{border:1px solid #cbd5e1;background:#fff;border-radius:8px;width:32px;height:26px;cursor:pointer;color:#475569;font-weight:800}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:800;letter-spacing:.02em;color:#4f46e5;background:#eef2ff;border-radius:999px;padding:5px 14px;margin-bottom:10px}
+.kicker.o{color:#c2410c;background:#fff7ed}.kicker.g{color:#047857;background:#ecfdf5}.kicker.t{color:#0f766e;background:#f0fdfa}.kicker.p{color:#7e22ce;background:#faf5ff}
+h1{font-size:54px;line-height:1.15;margin:0 0 14px;font-weight:900;letter-spacing:-.02em}
+h2{font-size:38px;line-height:1.2;margin:0 0 8px;font-weight:900;letter-spacing:-.02em}
+.sub{font-size:20px;color:#475569;margin:0 0 18px;line-height:1.55}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:18px;box-shadow:0 8px 24px rgba(15,23,42,.06);padding:18px 20px}
+.card .b{font-size:18px;margin-bottom:4px}
+.row{display:flex;gap:14px}.col{display:flex;flex-direction:column;gap:12px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.small{font-size:15.5px;color:#64748b;line-height:1.5}.t15{font-size:17.5px;line-height:1.55}.t17{font-size:19.5px;line-height:1.55}
+.b{font-weight:800}.dim{color:#94a3b8}
+.chip{display:inline-block;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:800;background:#f1f5f9;color:#334155;margin:2px 4px 2px 0}
+.chip.i{background:#e0e7ff;color:#3730a3}.chip.o{background:#ffedd5;color:#9a3412}.chip.g{background:#d1fae5;color:#065f46}.chip.r{background:#fee2e2;color:#991b1b}.chip.p{background:#f3e8ff;color:#6b21a8}.chip.t{background:#ccfbf1;color:#115e59}
+.btn{border:0;border-radius:12px;padding:9px 16px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;background:#4f46e5;color:#fff;box-shadow:0 4px 12px rgba(79,70,229,.25)}
+.btn.o{background:#ea580c;box-shadow:0 4px 12px rgba(234,88,12,.25)}.btn.w{background:#fff;color:#334155;border:1px solid #cbd5e1;box-shadow:none}
+.btn.on{background:#0f172a;color:#fff}
+.team{position:absolute;right:60px;top:46px;background:#ecfdf5;color:#047857;border:2px solid #6ee7b7;border-radius:12px;padding:6px 14px;font-weight:900;font-size:15px}
+.cover{background:linear-gradient(135deg,#1e1b4b,#312e81 55%,#7c2d12)!important;color:#fff}
+.cover .sub{color:#c7d2fe}
+.part{display:flex;flex-direction:column;justify-content:center}
+.part .big{font-size:120px;font-weight:900;color:#e0e7ff;line-height:1}
+/* glossary */
+.g{border-bottom:2px dotted #818cf8;cursor:help;position:relative}
+#tip{position:absolute;z-index:50;max-width:340px;background:#0f172a;color:#fff;font-size:14px;line-height:1.5;padding:9px 12px;border-radius:10px;pointer-events:none;opacity:0;transition:opacity .15s}
+/* flow */
+.flow{display:flex;gap:10px;align-items:stretch}
+.flow .st{flex:1;cursor:pointer;text-align:center;padding:20px 8px;border-radius:16px;border:2px solid #e2e8f0;background:#fff;font-weight:900;font-size:19px;position:relative;transition:.2s}
+.flow .st .n{display:block;font-size:13px;color:#94a3b8;margin-bottom:4px}
+.flow .st.on{border-color:#6366f1;background:#eef2ff;transform:translateY(-4px)}
+.flow .st:not(:last-child)::after{content:"→";position:absolute;right:-14px;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:18px}
+.detail{margin-top:20px;min-height:170px}
+/* flip rows */
+.fliprow{display:grid;grid-template-columns:170px 1fr;gap:0;border-radius:14px;overflow:hidden;border:1px solid #e2e8f0;margin-bottom:8px;cursor:pointer;background:#fff}
+.fliprow .k{background:#0f172a;color:#fff;font-weight:800;padding:15px 16px;font-size:17px}
+.fliprow .v{padding:15px 18px;font-size:18.5px;position:relative}
+.fliprow .v .a2{display:none;color:#4338ca;font-weight:700}
+.fliprow.on .v .a1{display:none}.fliprow.on .v .a2{display:block}
+.fliprow.on .k{background:#4f46e5}
+.legend{display:flex;gap:16px;font-size:14px;color:#64748b;margin-bottom:10px}
+.legend span b{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+/* checklist */
+.chk{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;border:1px solid #e2e8f0;background:#fff;cursor:pointer;font-size:18px;line-height:1.45;margin-bottom:10px;transition:.15s}
+.chk .box{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid #cbd5e1;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;font-weight:900}
+.chk.done{background:#ecfdf5;border-color:#6ee7b7}.chk.done .box{background:#10b981;border-color:#10b981}.chk.done .box::after{content:"✓"}
+.cnt{font-weight:900;color:#059669}
+/* sort quiz */
+.sq{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sqc{background:#fff;border:2px solid #e2e8f0;border-radius:16px;padding:14px 16px;font-size:17px;line-height:1.45;display:flex;flex-direction:column;gap:8px}
+.sqc .q{font-weight:800;min-height:44px}
+.sqc .bs{display:flex;gap:6px}.sqc .bs button{flex:1;padding:7px 4px;font-size:14px}
+.sqc .why{display:none;font-size:15.5px;color:#334155;background:#f8fafc;border-radius:10px;padding:8px 10px}
+.sqc.ok{border-color:#10b981}.sqc.no{border-color:#f43f5e}.sqc.ok .why,.sqc.no .why{display:block}
+/* board mock */
+.bm{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.bm .blk{border-radius:14px;padding:14px;cursor:pointer;border:2px solid transparent;min-height:120px;font-weight:900;font-size:18px;position:relative;transition:.15s}
+.bm .blk small{display:block;font-weight:600;font-size:15px;color:#475569;margin-top:4px}
+.bm .blk.on{border-color:#0f172a;transform:translateY(-3px)}
+.stk{display:inline-block;width:46px;height:40px;background:#fde68a;border-radius:3px;margin:4px 4px 0 0;box-shadow:0 2px 4px rgba(0,0,0,.1)}
+.stk.gray{background:#e5e7eb}
+/* merge demo */
+.mem{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.mem .m{background:#fff;border-radius:14px;border:2px solid #e2e8f0;padding:12px;font-size:17px;transition:.4s}
+.mem .m .who{font-weight:900;color:#64748b;font-size:13px}
+.mem .m .pick{margin-top:6px;background:#fef3c7;border-radius:6px;padding:8px;font-weight:700;min-height:58px;transition:.4s}
+.mem.go .m.same .pick{background:#fb923c;color:#fff}
+.mem.go .m.same{border-color:#fb923c;transform:translateY(-8px)}
+.mem.go .m:not(.same){opacity:.55}
+.res{opacity:0;transition:.5s;margin-top:14px}.res.on{opacity:1}
+/* flip card */
+.fc{cursor:pointer;perspective:900px}
+.fc .in{position:relative;transition:transform .5s;transform-style:preserve-3d;min-height:190px}
+.fc.on .in{transform:rotateY(180deg)}
+.fc .fa,.fc .fb{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:16px 18px;font-size:18px;line-height:1.5}
+.fc .fa{background:#fff1f2;border:2px solid #fecdd3}
+.fc .fb{background:#ecfdf5;border:2px solid #6ee7b7;transform:rotateY(180deg)}
+.fc .lab{font-weight:900;font-size:13px;margin-bottom:6px}
+/* game frame */
+.gf{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:linear-gradient(#1e3a8a,#3b82f6 60%,#86efac 60%,#22c55e);box-shadow:inset 0 0 0 2px rgba(255,255,255,.2)}
+.gf.alpha{background:linear-gradient(#64748b,#94a3b8 60%,#cbd5e1 60%,#94a3b8)}
+.gf .ball{position:absolute;width:9%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#f43f5e 45%,#9f1239);left:42%;top:48%}
+.gf.alpha .ball{background:#e2e8f0}
+.gf .coin{position:absolute;width:4%;aspect-ratio:1;border-radius:50%;background:#facc15;box-shadow:0 0 10px #fde047}
+.gf.alpha .coin{background:#fef9c3;box-shadow:none}
+.gf .en{position:absolute;width:7%;aspect-ratio:1;border-radius:20%;background:#7c3aed}
+.gf.alpha .en{background:#475569}
+.gf .ui{position:absolute;top:5%;left:4%;color:#fff;font-weight:900;font-size:14px;text-shadow:0 1px 2px #000}
+.gf .ui2{position:absolute;top:5%;right:4%;color:#a3e635;font-family:monospace;font-size:12px}
+.gf .ui3{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);color:#fff;font-size:12px;background:rgba(0,0,0,.45);padding:2px 10px;border-radius:6px;white-space:nowrap}
+.gf.noui .ui,.gf.noui .ui2,.gf.noui .ui3{display:none}
+.gf .tag{position:absolute;left:4%;top:5%;background:#0f172a;color:#fff;font-weight:900;font-size:13px;padding:3px 10px;border-radius:6px}
+.gf .spark{position:absolute;width:3%;aspect-ratio:1;background:#fde047;transform:rotate(45deg);opacity:.9}
+.gf.alpha .spark{display:none}
+/* recorder mock */
+.u6{background:#383838;border-radius:10px;color:#dcdcdc;font-size:15px;overflow:hidden;border:1px solid #1f1f1f}
+.u6 .tb{background:#282828;padding:6px 10px;font-weight:700;color:#fff;font-size:13px;display:flex;justify-content:space-between}
+.u6 .bd{display:grid;grid-template-columns:170px 1fr}
+.u6 .lst{background:#2f2f2f;padding:8px;border-right:1px solid #1f1f1f}
+.u6 .lst .it{padding:5px 8px;border-radius:5px}
+.u6 .fr{padding:7px 10px;display:grid;grid-template-columns:150px 1fr;gap:6px;align-items:center}
+.u6 .fv{background:#2a2a2a;border:1px solid #1f1f1f;border-radius:4px;padding:3px 8px;color:#eee}
+.u6 .sec{padding:6px 10px;font-weight:800;color:#fff;background:#3f3f3f;border-top:1px solid #2a2a2a}
+.u6 .startb{margin:10px;background:#4f4f4f;border-radius:5px;padding:7px;text-align:center;font-weight:900;color:#fff}
+.hl{outline:3px solid #facc15;outline-offset:1px;border-radius:5px;box-shadow:0 0 0 6px rgba(250,204,21,.25)}
+.chg{outline:3px solid #22c55e;outline-offset:1px;border-radius:5px}
+.hide{visibility:hidden}
+.cap{margin-top:10px;background:#0f172a;color:#fff;border-radius:12px;padding:14px 16px;font-size:18px;min-height:110px;line-height:1.45}
+.cap b{color:#fde047}
+.steps{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.steps button{width:34px;height:30px;padding:0;font-size:14px}
+/* keys */
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:58px;padding:0 14px;border-radius:12px;background:#fff;border:2px solid #cbd5e1;box-shadow:0 5px 0 #cbd5e1;font-weight:900;font-size:22px;margin:0 6px}
+/* folder tree */
+.tree{white-space:pre;font-family:"Pretendard",monospace;font-size:17px;line-height:1.75;background:#0f172a;color:#e2e8f0;border-radius:16px;padding:16px 20px}
+.tree .f{color:#fbbf24;font-weight:800}.tree .c{color:#94a3b8}
+/* editor mock */
+.ed{background:#1b1b22;border-radius:14px;padding:10px;color:#e5e7eb;font-size:13.5px}
+.ed .top{display:grid;grid-template-columns:170px 1fr 150px;gap:8px;height:230px}
+.ed .media{background:#26262f;border-radius:8px;padding:8px}
+.ed .media .th{display:inline-block;width:50px;height:30px;border-radius:4px;margin:3px;background:#475569}
+.ed .pv{background:#000;border-radius:8px;position:relative;overflow:hidden}
+.ed .pv .gf{position:absolute;inset:8% 6%;aspect-ratio:auto}
+.ed .side{background:#26262f;border-radius:8px;padding:8px}
+.ed .tl{margin-top:8px;background:#26262f;border-radius:8px;padding:8px 8px 8px 70px;position:relative}
+.ed .trk{height:36px;position:relative;margin:4px 0;border-radius:5px;background:#1f1f27}
+.ed .trk .nm{position:absolute;left:-64px;top:7px;color:#9ca3af;font-size:12px;width:60px}
+.ed .clip{position:absolute;top:3px;height:30px;border-radius:5px;font-size:11px;padding:5px 6px;overflow:hidden;white-space:nowrap;transition:all .5s}
+.ed .v{background:#6366f1}.ed .t{background:#14b8a6}.ed .mu{background:#a855f7}.ed .sf{background:#f59e0b}
+.ed .beat{position:absolute;top:0;bottom:0;width:1px;background:rgba(253,224,71,.6)}
+.ed .ph{position:absolute;top:-2px;bottom:-2px;width:2px;background:#f43f5e;left:30%}
+.ed .exp{position:absolute;inset:20% 25%;background:#fff;color:#0f172a;border-radius:10px;padding:12px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+/* beat demo */
+.beatbar{display:flex;gap:6px;margin:10px 0}
+.beatbar .bt{flex:1;height:16px;border-radius:5px;background:#e2e8f0;transition:.08s}
+.beatbar .bt.on{background:#a855f7}
+.shots{display:flex;gap:6px}
+.shots .sh{flex:1;height:110px;border-radius:10px;opacity:.25;transition:.08s;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900}
+.shots .sh.on{opacity:1;transform:scale(1.04)}
+/* archive bar */
+.abar{display:flex;height:100px;border-radius:14px;overflow:hidden;gap:3px}
+.abar .ab{display:flex;flex-direction:column;justify-content:center;padding:0 10px;color:#fff;font-weight:900;font-size:16px;cursor:pointer;transition:.15s;line-height:1.25}
+.abar .ab span{font-weight:600;font-size:12px;opacity:.9}
+.abar .ab.on{filter:brightness(1.12);box-shadow:inset 0 -6px 0 rgba(0,0,0,.35)}
+.ruler{display:flex;justify-content:space-between;font-size:12px;color:#94a3b8;margin-top:4px}
+/* before after */
+.ba{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden}
+.ba .gf{position:absolute;inset:0;border-radius:0}
+.ba .top{clip-path:inset(0 0 0 50%)}
+.ba .line{position:absolute;top:0;bottom:0;width:3px;background:#fff;left:50%;box-shadow:0 0 6px #000}
+input[type=range]{width:100%;accent-color:#6366f1}
+/* week timeline */
+.wk{display:flex;gap:6px;align-items:flex-end}
+.wk .w{flex:1;text-align:center;cursor:pointer}
+.wk .w .dot{height:46px;border-radius:10px;background:#e0e7ff;display:flex;align-items:center;justify-content:center;font-weight:900;color:#3730a3;transition:.15s}
+.wk .w.on .dot{background:#4f46e5;color:#fff;transform:translateY(-5px)}
+.wk .w .lb{font-size:14px;color:#64748b;margin-top:4px}
+/* lower third */
+.l3{position:absolute;left:5%;bottom:10%;display:flex;transform:translateX(-120%);transition:transform .6s cubic-bezier(.2,.9,.3,1.2)}
+.l3.on{transform:none}
+.l3 .a{background:#f97316;color:#fff;font-weight:900;padding:6px 12px;font-size:15px}
+.l3 .b2{background:rgba(15,23,42,.9);color:#fff;padding:6px 12px;font-size:13px}
+/* chart */
+.ch{display:flex;gap:22px;align-items:flex-end;height:250px;padding:10px 20px 0;border-bottom:2px solid #cbd5e1}
+.ch .bw{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.ch .bb{width:70%;border-radius:10px 10px 0 0;transition:height .8s cubic-bezier(.2,.9,.3,1);height:0;display:flex;align-items:flex-start;justify-content:center;color:#fff;font-weight:900;padding-top:6px;font-size:15px}
+.ch .bl{font-size:14px;font-weight:800;color:#475569;margin-top:6px}
+/* credits */
+.cr{height:330px;background:#0b1020;border-radius:14px;overflow:hidden;position:relative;color:#e2e8f0;text-align:center}
+.cr .roll{position:absolute;left:0;right:0;top:100%;font-size:16px;line-height:1.8}
+.cr .roll h4{margin:14px 0 2px;color:#fbbf24;font-size:13px;letter-spacing:.08em}
+.cr.go .roll{animation:roll 14s linear forwards}
+@keyframes roll{from{top:100%}to{top:-170%}}
+/* copy box */
+.cp{position:relative;background:#0f172a;color:#e2e8f0;border-radius:14px;padding:16px 18px;font-size:15.5px;line-height:1.6;white-space:pre-wrap;font-family:"Pretendard",monospace;max-height:420px;overflow:auto}
+.cp .cpb{position:absolute;right:10px;top:10px;font-size:13px;padding:6px 12px}
+/* misc */
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+.panel{display:none}.panel.on{display:block}
+.act{background:linear-gradient(135deg,#ecfdf5,#f0fdfa)!important}
+.big3{font-size:26px;font-weight:900}
+.timer-free{font-size:13px;color:#64748b}
+.safe{position:absolute;inset:5%;border:2px dashed rgba(255,255,255,.85);display:none}
+.gf.showsafe .safe{display:block}
+.ttl{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);color:#fff;font-weight:900;text-shadow:0 2px 8px rgba(0,0,0,.6);text-align:center;width:88%}
+.vol{display:flex;align-items:flex-end;gap:16px;height:120px}
+.vol .vb{width:44px;border-radius:8px 8px 0 0;transition:height .3s}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide cover active">
+  <div style="margin-top:120px">
+    <div class="kicker o" style="background:rgba(255,255,255,.14);color:#fed7aa">게임 개발 실습 14주차</div>
+    <h1 style="font-size:62px">게임을 영상으로 남기기</h1>
+    <p class="sub" style="font-size:22px">마지막 빌드를 만들고, 그 빌드로 트레일러와 아카이빙 영상을 기획하고 찍습니다.</p>
+    <div style="margin-top:26px"><span class="chip o">잔버그와 마지막 빌드</span><span class="chip i">트레일러 기획</span><span class="chip t">찍기와 편집</span><span class="chip p">아카이빙 영상</span></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="kicker">오늘 순서</div>
+  <h2>오늘은 고치고, 기획하고, 찍는 날</h2>
+  <p class="sub">단계를 누르면 무엇을 하는지 나옵니다. 설명은 짧게, 팀 시간은 길게 둡니다.</p>
+  <div class="flow" data-flow="f2">
+    <div class="st on" data-d="0"><span class="n">1</span>잔버그와<br>마지막 빌드</div>
+    <div class="st" data-d="1"><span class="n">2</span>트레일러<br>기획 보드</div>
+    <div class="st" data-d="2"><span class="n">3</span>찍기</div>
+    <div class="st" data-d="3"><span class="n">4</span>편집</div>
+    <div class="st" data-d="4"><span class="n">5</span>아카이빙<br>영상</div>
+    <div class="st" data-d="5"><span class="n">6</span>제출과<br>15주차</div>
+  </div>
+  <div class="detail card" id="f2d"></div>
+  <script type="text/plain" id="f2data">[
+  ["잔버그와 마지막 빌드","13주차 버그 시트에서 지금 고칠 것과 '못 고친 것'에 남길 것을 가르고, 마지막 빌드 점검표를 팀 노트북에서 하나씩 확인합니다. 트레일러와 아카이빙 영상은 이 마지막 빌드로 찍어요."],
+  ["트레일러 기획 보드","13주차 개인 과제 '트레일러 분석'을 피그잼 보드 우리 조 칸에 모읍니다. 첫 5초 장면을 정하고, 구간을 나누고, 컷 목록을 씁니다."],
+  ["찍기","컷 목록 순서대로 찍습니다. 에디터에서는 Recorder, 빌드한 게임은 윈도우 게임 바. 컷마다 여러 번 찍고 가장 좋은 것을 고릅니다."],
+  ["편집","편집 프로그램에 컷을 순서대로 놓고, 앞뒤를 자르고, 음악 박자에 맞춥니다. 글자와 소리 크기를 맞추고 1080p MP4 로 내보냅니다."],
+  ["아카이빙 영상","트레일러와 다른 영상입니다. 한 판 전체, 알파에서 마지막까지 바뀐 과정, 만드는 과정, 누가 무엇을 했는지, 크레딧까지 7칸으로 짭니다."],
+  ["제출과 15주차","마지막 빌드, 트레일러, 아카이빙 영상을 팀원 중 한 명이 대표로 냅니다. 15주차에는 트레일러를 같이 보고 완성 빌드로 다시 한 바퀴 돕니다."]
+  ]</script>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="kicker">지난주와 오늘</div>
+  <h2>베타 날과 오늘 달라지는 것</h2>
+  <p class="sub">줄을 누르면 오늘 할 일로 바뀝니다.</p>
+  <div class="legend"><span><b style="background:#0f172a"></b>13주차 베타</span><span><b style="background:#4f46e5"></b>14주차 오늘</span></div>
+  <div class="fliprow"><div class="k">게임</div><div class="v"><span class="a1">다른 팀이 하고, 버그를 찾음</span><span class="a2">버그를 고치고 마지막 빌드를 만듦. 새 기능은 넣지 않음</span></div></div>
+  <div class="fliprow"><div class="k">트레일러</div><div class="v"><span class="a1">같은 장르 영상 하나를 혼자 분석</span><span class="a2">팀이 분석을 합쳐 우리 트레일러를 기획하고 찍음</span></div></div>
+  <div class="fliprow"><div class="k">녹화</div><div class="v"><span class="a1">테스트하는 모습을 휴대폰으로 남김</span><span class="a2">마지막 빌드 화면을 Recorder 와 게임 바로 깨끗하게 찍음</span></div></div>
+  <div class="fliprow"><div class="k">기록</div><div class="v"><span class="a1">기록지와 버그 시트</span><span class="a2">한 학기 자료를 모아 아카이빙 영상으로 정리</span></div></div>
+  <div class="fliprow"><div class="k">결과물</div><div class="v"><span class="a1">베타 테스트 결과, 버그 목록</span><span class="a2">마지막 빌드, 트레일러, 아카이빙 영상</span></div></div>
+</section>
+
+<!-- 4 part -->
+<section class="slide part">
+  <div class="big">01</div>
+  <h1>잔버그와 마지막 빌드</h1>
+  <p class="sub">영상은 마지막 빌드로 찍습니다. 그래서 빌드가 먼저예요.</p>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="kicker o">팀 시간 전에</div>
+  <h2>지금 고칠 것과 남길 것</h2>
+  <p class="sub">마지막 주에는 고치다가 다른 곳이 깨질 위험도 같이 봅니다. 카드마다 골라 보세요.</p>
+  <div class="sq">
+    <div class="sqc" data-a="fix"><div class="q">보스 방 문이 가끔 안 열려 끝까지 못 감</div><div class="bs"><button class="btn w" data-p="fix">지금 고친다</button><button class="btn w" data-p="keep">남긴다</button></div><div class="why">지금 고칩니다. 끝까지 못 가는 Blocker 는 상영과 상호 테스트에서 바로 드러나요.</div></div>
+    <div class="sqc" data-a="fix"><div class="q">타이틀 화면 게임 이름에 오타</div><div class="bs"><button class="btn w" data-p="fix">지금 고친다</button><button class="btn w" data-p="keep">남긴다</button></div><div class="why">지금 고칩니다. 1분이면 고치고, 트레일러 마지막 컷에도 찍혀요.</div></div>
+    <div class="sqc" data-a="keep"><div class="q">적 AI 를 통째로 바꾸면 더 재미있을 것 같음</div><div class="bs"><button class="btn w" data-p="fix">지금 고친다</button><button class="btn w" data-p="keep">남긴다</button></div><div class="why">남깁니다. 버그가 아니라 새 기능이에요. 회고의 '다음에 한다면'에 적어요.</div></div>
+    <div class="sqc" data-a="fix"><div class="q">다시 시작을 누르면 점수가 0 으로 안 돌아감</div><div class="bs"><button class="btn w" data-p="fix">지금 고친다</button><button class="btn w" data-p="keep">남긴다</button></div><div class="why">지금 고칩니다. 15주차에 여러 명이 이어서 하면 모두가 겪어요.</div></div>
+    <div class="sqc" data-a="keep"><div class="q">벽 모서리에 아주 가끔 1초 끼였다가 빠져나옴</div><div class="bs"><button class="btn w" data-p="fix">지금 고친다</button><button class="btn w" data-p="keep">남긴다</button></div><div class="why">남깁니다. 충돌 설정을 건드리면 다른 곳이 깨질 수 있어요. '못 고친 것'에 다시 만드는 법과 함께 적어요.</div></div>
+    <div class="sqc" data-a="fix"><div class="q">효과음 하나가 다른 소리보다 훨씬 큼</div><div class="bs"><button class="btn w" data-p="fix">지금 고친다</button><button class="btn w" data-p="keep">남긴다</button></div><div class="why">지금 고칩니다. Audio Source 의 Volume 한 칸이라 위험이 적고, 영상에서도 거슬려요.</div></div>
+  </div>
+  <p class="small" style="margin-top:12px">고친 뒤에는 13주차에 한 대로 그 버그를 다시 해 보고, exe 로 처음부터 한 판. 우선순위 나누기도 13주차 버그 시트 그대로 씁니다.</p>
+</section>
+
+<!-- 6 -->
+<section class="slide act">
+  <div class="team">팀 활동</div>
+  <div class="kicker g">팀 노트북</div>
+  <h2>마지막 빌드 점검</h2>
+  <p class="sub">팀 노트북에서 하나씩 눌러 확인합니다. <span class="cnt" data-cnt="c6">0</span> / 8</p>
+  <div class="g2" data-chk="c6">
+    <div>
+      <div class="chk"><span class="box"></span><span>P1 은 모두 고쳤고, 고친 버그는 다시 해 봐도 안 나온다</span></div>
+      <div class="chk"><span class="box"></span><span>Player 설정의 Product Name 이 게임 이름이고, 아이콘을 넣었다 (12주차 부록 50)</span></div>
+      <div class="chk"><span class="box"></span><span>exe 를 열면 타이틀 화면부터 시작한다 (Build Profiles 의 씬 목록 맨 위. 버전에 따라 Build Settings)</span></div>
+      <div class="chk"><span class="box"></span><span>끝까지 간 뒤 다시 시작하면 점수, 체력, 위치가 처음으로 돌아간다</span></div>
+    </div>
+    <div>
+      <div class="chk"><span class="box"></span><span>게임 안에서 끄는 방법이 있다 (종료 버튼이나 Esc)</span></div>
+      <div class="chk"><span class="box"></span><span>Console 창 붉은 오류 없이 빌드가 끝났다</span></div>
+      <div class="chk"><span class="box"></span><span>빌드 폴더를 통째로 압축했다. 이름은 팀이름_게임이름_final.zip</span></div>
+      <div class="chk"><span class="box"></span><span>다른 노트북에서 압축을 풀고 열어 처음부터 끝까지 한 판 했다</span></div>
+    </div>
+  </div>
+  <p class="small">이 빌드가 마지막입니다. 이후에 고치면 빌드를 다시 하고 압축도 다시 해요. 영상은 이 빌드에서 찍은 장면만 씁니다.</p>
+</section>
+
+<!-- 7 part -->
+<section class="slide part">
+  <div class="big">02</div>
+  <h1>트레일러 기획</h1>
+  <p class="sub">13주차에 각자 분석한 것을 팀 보드에 모아 한 편으로 짭니다.</p>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="kicker">기획 보드</div>
+  <h2>피그잼 기획 보드 생김새</h2>
+  <p class="sub">우리 분반 보드의 우리 조 칸에 씁니다. 칸을 누르면 무엇을 쓰는지 나와요. 맨 왼쪽 회색 칸이 예시 (코인 러너)입니다.</p>
+  <div class="bm" data-bm="1">
+    <div class="blk on" style="background:#fef3c7" data-i="0">① 각자 고른 장면 모으기<small>팀원마다 메모 4장</small><span class="stk"></span><span class="stk"></span><span class="stk"></span></div>
+    <div class="blk" style="background:#fef3c7" data-i="1">② 트레일러 한 줄 정하기<small>메모 5장</small><span class="stk"></span><span class="stk"></span></div>
+    <div class="blk" style="background:#fee2e2" data-i="2">③ 구간 나누기<small>Hook 부터 제목까지 5구간</small><span class="stk"></span><span class="stk"></span><span class="stk"></span></div>
+    <div class="blk" style="background:#ffedd5" data-i="3">④ 컷 목록<small>표, 한 줄에 컷 하나</small></div>
+    <div class="blk" style="background:#ccfbf1" data-i="4">⑤ 아카이빙 영상 순서<small>7칸</small><span class="stk"></span><span class="stk"></span></div>
+    <div class="blk" style="background:#f3e8ff" data-i="5">⑥ 출처 목록<small>표, 받는 순간 한 줄</small></div>
+    <div class="blk" style="background:#e0e7ff" data-i="6">⑦ 찍기 전 확인<small>체크 7개</small></div>
+    <div class="blk" style="background:#f1f5f9" data-i="7">메모 색<small>회색은 예시, 노란색은 우리 팀</small><span class="stk gray"></span><span class="stk"></span></div>
+  </div>
+  <div class="card detail" id="bmd" style="min-height:96px"></div>
+  <script type="text/plain" id="bmdata">[
+  "13주차 개인 과제의 [우리 팀에 적용할 것] 4칸 (첫 5초 장면, 찍어 둘 장면, 따라 할 편집, 하지 않을 것)을 팀원마다 메모에 옮깁니다.",
+  "①을 보고 팀이 하나로 정합니다. 핵심 재미 한 문장, 첫 5초 장면, 길이, 음악 분위기, 마지막 한 줄 문구.",
+  "구간 막대 아래에 컷을 메모로 붙입니다. 컷 하나에 메모 하나. Hook, 핵심 조작, 넓히기, 클라이맥스, 제목.",
+  "③의 메모를 순서대로 옮겨 적습니다. 몇 초, 화면 (어느 판, 무슨 순간), 화면 글자, 소리, 찍는 법, 담당, 찍음.",
+  "아카이빙 영상 7칸 아래에 쓸 영상이나 사진을 메모로 붙입니다. 뒤에서 자세히 봅니다.",
+  "음악, 효과음, 그림, 글꼴, AI 로 만든 것까지. 이름, 만든 사람, 받은 곳, 라이선스, 쓴 곳.",
+  "녹화용 사본, UI 끄기, 1920 × 1080, 컷 앞뒤 1초, 여러 번 찍기, 파일 이름에 컷 번호, 음악 출처 먼저.",
+  "메모를 두 번 누르면 글자를 씁니다. 모자라면 Alt 를 누른 채 끌어 복사해요 (맥은 Option)."
+  ]</script>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <div class="kicker">① ② 모으고 정하기</div>
+  <h2>다섯 명의 분석을 하나로</h2>
+  <p class="sub">팀원마다 고른 '첫 5초 장면'을 나란히 놓으면 겹치는 장면이 보입니다. 버튼을 눌러 보세요.</p>
+  <div class="mem" id="mem">
+    <div class="m same"><div class="who">팀원 1</div><div class="pick">보스 앞에서 마지막 코인 낚아채기</div></div>
+    <div class="m"><div class="who">팀원 2</div><div class="pick">적 3마리 사이로 코인 먹기</div></div>
+    <div class="m same"><div class="who">팀원 3</div><div class="pick">보스 앞 마지막 코인</div></div>
+    <div class="m same"><div class="who">팀원 4</div><div class="pick">보스 앞 마지막 코인</div></div>
+    <div class="m"><div class="who">팀원 5</div><div class="pick">대시로 함정 통과</div></div>
+  </div>
+  <div style="margin-top:16px"><button class="btn o" id="memb">같은 장면 묶기</button></div>
+  <div class="res g3" id="memr">
+    <div class="card"><div class="b">첫 5초</div><div class="t15">보스 앞 마지막 코인 (3명)</div></div>
+    <div class="card"><div class="b">나머지 두 장면</div><div class="t15">버리지 않고 핵심 조작 구간의 컷으로</div></div>
+    <div class="card"><div class="b">'하지 않을 것'</div><div class="t15">겹치면 팀 규칙으로. 예: 메뉴 화면 오래 보여 주지 않기</div></div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <div class="kicker">④ 컷 목록</div>
+  <h2>컷 목록 한 줄을 이렇게</h2>
+  <p class="sub">찍는 사람이 그 줄만 보고 찍을 수 있어야 합니다. 카드를 누르면 고친 줄이 나와요.</p>
+  <div class="g3">
+    <div class="fc"><div class="in"><div class="fa"><div class="lab" style="color:#be123c">이렇게 쓰면</div>화면: 멋진 보스전</div><div class="fb"><div class="lab" style="color:#047857">이렇게 고쳐요</div>화면: 판 3 보스 방, 보스 머리 위 코인으로 점프하는 순간. 착지 전에 끊음</div></div></div>
+    <div class="fc"><div class="in"><div class="fa"><div class="lab" style="color:#be123c">이렇게 쓰면</div>글자: 이 게임은 코인을 모아 보스를 물리치는 게임입니다</div><div class="fb"><div class="lab" style="color:#047857">이렇게 고쳐요</div>글자: 낚아채라 (3낱말 이하, 소리를 꺼도 알 수 있게)</div></div></div>
+    <div class="fc"><div class="in"><div class="fa"><div class="lab" style="color:#be123c">이렇게 쓰면</div>찍는 법: 아무거나<br>담당: 다 같이</div><div class="fb"><div class="lab" style="color:#047857">이렇게 고쳐요</div>찍는 법: Recorder, 무적 켠 녹화용 사본<br>담당: 서연, 찍으면 마지막 칸에 O</div></div></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div class="b" style="margin-bottom:6px">한 줄에 들어가는 칸</div>
+    <span class="chip">컷 번호</span><span class="chip r">구간</span><span class="chip">몇 초</span><span class="chip i">화면 (어느 판, 무슨 순간)</span><span class="chip">화면 글자</span><span class="chip p">소리</span><span class="chip o">찍는 법</span><span class="chip g">담당</span><span class="chip">찍음</span>
+    <p class="small" style="margin:8px 0 0">구간 길이와 컷 수는 13주차 슬라이드 21 ~ 23 의 예시를 그대로 따라도 됩니다. 길이는 30 ~ 60초.</p>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide act">
+  <div class="team">팀 활동</div>
+  <div class="kicker g">기획 보드</div>
+  <h2>보드 ①부터 ④까지 채우기</h2>
+  <p class="sub">이 장을 띄워 둡니다. 다 된 것을 눌러 표시해요. <span class="cnt" data-cnt="c11">0</span> / 6</p>
+  <div class="g2">
+    <div data-chk="c11">
+      <div class="chk"><span class="box"></span><span>맨 위 노란 메모에 게임 이름, 팀 이름, 팀원</span></div>
+      <div class="chk"><span class="box"></span><span>① 팀원마다 메모 4장 (13주차 과제에서 옮기기)</span></div>
+      <div class="chk"><span class="box"></span><span>② 핵심 재미 한 문장과 첫 5초 장면을 하나로</span></div>
+      <div class="chk"><span class="box"></span><span>② 길이 (30 ~ 60초)와 음악 분위기</span></div>
+      <div class="chk"><span class="box"></span><span>③ 구간마다 컷 메모, 모두 8 ~ 14개</span></div>
+      <div class="chk"><span class="box"></span><span>④ 컷 목록에 담당까지. 찍는 사람을 나눴다</span></div>
+    </div>
+    <div class="col">
+      <div class="card"><div class="b">역할 나누기 예</div><div class="t15">찍기 2명 (Recorder 1명, 게임 바 1명)<br>편집 1명, 음악과 출처 1명<br>아카이빙 자료 모으기 1명</div></div>
+      <div class="card"><div class="b">막히면</div><div class="t15">첫 5초가 안 정해지면 베타 날 테스터가 소리를 내거나 웃은 장면부터. 버그 시트와 기록지에 적혀 있어요.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 part -->
+<section class="slide part">
+  <div class="big">03</div>
+  <h1>찍기</h1>
+  <p class="sub">컷 목록 순서가 아니라 찍기 쉬운 순서로 찍고, 편집에서 순서를 맞춥니다.</p>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <div class="kicker">찍는 도구</div>
+  <h2>컷마다 찍는 도구 고르기</h2>
+  <p class="sub">질문을 누르면 그 컷에 맞는 도구가 나옵니다.</p>
+  <div class="g3">
+    <div class="fc"><div class="in" style="min-height:200px"><div class="fa" style="background:#eef2ff;border-color:#c7d2fe"><div class="lab" style="color:#4338ca">질문 1</div><div class="big3" style="font-size:21px">에디터에서 Play 하며 짧은 장면을 찍나요?</div></div><div class="fb"><div class="lab">Unity Recorder</div><span class="g" data-g="에디터의 Play 화면을 영상 파일로 저장하는 유니티 패키지. 마우스 커서와 에디터 창 없이 Game 화면만 찍힘">Recorder</span>. Game 화면만 1080p 로 고르게 찍혀요. 녹화용 사본에 설치합니다.</div></div></div>
+    <div class="fc"><div class="in" style="min-height:200px"><div class="fa" style="background:#fff7ed;border-color:#fed7aa"><div class="lab" style="color:#c2410c">질문 2</div><div class="big3" style="font-size:21px">카메라가 정해진 대로 다가가거나 도는 장면인가요?</div></div><div class="fb"><div class="lab">Timeline</div><span class="g" data-g="시간 막대 위에 카메라 움직임, 오브젝트 켜기, 소리를 놓아 몇 번을 재생해도 똑같은 연출 장면을 만드는 유니티 도구">Timeline</span>. 몇 번을 재생해도 똑같아서 다시 찍기 편해요. 제목 컷, 보스 등장 컷에.</div></div></div>
+    <div class="fc"><div class="in" style="min-height:200px"><div class="fa" style="background:#ecfdf5;border-color:#a7f3d0"><div class="lab" style="color:#047857">질문 3</div><div class="big3" style="font-size:21px">빌드한 exe 를 찍거나 한 판 전체를 길게 찍나요?</div></div><div class="fb"><div class="lab">윈도우 게임 바</div>Win + Alt + R. 설치 없이 게임 창만 찍혀요. 더 길고 깨끗하게는 무료 OBS Studio.</div></div></div>
+  </div>
+  <p class="small" style="margin-top:14px">Recorder 는 에디터의 Play 에서만 됩니다. 빌드한 게임에서는 동작하지 않아요. 마지막 빌드와 에디터가 같은 판인지 먼저 확인합니다.</p>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <div class="kicker">Recorder 설정</div>
+  <h2>Recorder 창에서 바꿀 칸</h2>
+  <p class="sub" style="margin-bottom:8px">녹화용 사본에서 Window → Package Manager 로 Recorder 를 설치한 뒤입니다. 번호를 누르며 따라가요.</p>
+  <div class="row" style="align-items:flex-start">
+    <div style="flex:1.25" data-stp="rec">
+      <div class="u6">
+        <div class="tb"><span>Recorder</span><span class="dim">⋮</span></div>
+        <div class="bd">
+          <div class="lst"><div class="it" data-h="2" style="background:#2c5d87">+ Add Recorder</div><div class="it" data-f="3" data-h="3">▣ Movie</div></div>
+          <div>
+            <div class="sec">Playback</div>
+            <div class="fr"><span>Playback</span><span class="fv" data-h="5">Constant</span></div>
+            <div class="fr"><span>Target FPS</span><span class="fv" data-h="5" data-c="6">60</span></div>
+            <div class="sec">Input</div>
+            <div class="fr"><span>Source</span><span class="fv">Game View</span></div>
+            <div class="fr"><span>Output Resolution</span><span class="fv" data-h="4" data-c="5">FHD - 1080p</span></div>
+            <div class="sec">Output Format</div>
+            <div class="fr"><span>Media File Format</span><span class="fv">MP4 (H.264)</span></div>
+            <div class="fr"><span>Include Audio</span><span class="fv">✓</span></div>
+            <div class="fr"><span>File Name</span><span class="fv" data-h="6" data-c="7">컷03_달리기_&lt;Take&gt;</span></div>
+            <div class="startb" data-h="7">START RECORDING</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1">
+      <div class="cap" data-cap="rec"></div>
+      <div class="steps" data-steps="rec"></div>
+      <p class="small" style="margin-top:12px">노란 테두리가 누를 곳, 초록 테두리가 바뀐 칸입니다. 녹화 파일은 프로젝트 폴더 바로 아래 Recordings 폴더에 생겨요. Assets 밖이라 Project 창에는 보이지 않습니다.</p>
+    </div>
+  </div>
+  <script type="text/plain" id="rec">[
+  "<b>1</b> 맨 위 메뉴 Window → General → Recorder → Recorder Window. Recorder 창이 따로 뜹니다.",
+  "<b>2</b> 왼쪽 위 + Add Recorder 를 누릅니다.",
+  "<b>3</b> 펼친 목록에서 Movie. 영상 파일로 저장하는 녹화기예요.",
+  "<b>4</b> Output Resolution 칸을 눌러 FHD - 1080p. 처음 값 그대로면 Game 창 크기로 작게 찍혀요.",
+  "<b>5</b> Playback 은 Constant 그대로, Target FPS 칸을 60 으로. 게임이 느려져도 영상은 고르게 저장됩니다.",
+  "<b>6</b> File Name 칸 앞부분을 컷 번호와 이름으로. 뒤의 &lt;Take&gt; 는 찍을 때마다 1씩 올라가요.",
+  "<b>7</b> START RECORDING. Play 가 저절로 시작됩니다. 다 찍으면 Play 를 멈춰요."
+  ]</script>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <div class="kicker">빌드 화면 찍기</div>
+  <h2>exe 화면은 윈도우 게임 바로</h2>
+  <p class="sub">설치할 것 없이 윈도우에 들어 있습니다. 게임 창을 한 번 누른 뒤 키 3개를 같이 누릅니다.</p>
+  <div style="text-align:center;margin:16px 0 22px"><span class="key">⊞ Win</span>+<span class="key">Alt</span>+<span class="key">R</span><span class="small" style="margin-left:16px">한 번 더 누르면 멈춤</span></div>
+  <div class="g3">
+    <div class="card"><div class="b">어디에 저장되나</div><div class="t15">동영상 폴더 안 캡처 폴더. 파일 이름이 게임 이름과 날짜라서 바로 컷 번호로 바꿔 둡니다.</div></div>
+    <div class="card"><div class="b">찍기 전에</div><div class="t15">알림 끄기 (방해 금지), 마우스 커서는 화면 구석에, 게임 해상도는 1920 × 1080 전체 화면.</div></div>
+    <div class="card"><div class="b">안 될 때</div><div class="t15">Win + G 로 게임 바가 뜨는지 먼저 봅니다. 학교 컴퓨터에서 막혀 있으면 OBS Studio (무료)나 팀원 노트북으로.</div></div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide">
+  <div class="kicker">잘 찍는 요령</div>
+  <h2>깨끗한 화면, 넉넉한 앞뒤</h2>
+  <div class="row" style="margin-top:12px">
+    <div style="flex:1">
+      <div class="gf" id="gf16"></div>
+      <div style="margin-top:10px;display:flex;gap:8px"><button class="btn" id="ui16">UI 끄기</button><span class="small" style="align-self:center">점수, 조작 안내, FPS 글자가 사라집니다</span></div>
+    </div>
+    <div style="flex:1" class="col">
+      <div class="card"><div class="b">필요 없는 UI 는 끄고</div><div class="t15">녹화용 사본에서 Canvas 를 잠깐 끕니다. 점수가 재미의 일부라면 점수만 남겨요.</div></div>
+      <div class="card"><div class="b">컷 앞뒤로 1초씩 더</div>
+        <div style="display:flex;height:30px;border-radius:8px;overflow:hidden;margin:8px 0 4px;font-size:12px;font-weight:800;color:#fff">
+          <div style="flex:1;background:#94a3b8;display:flex;align-items:center;justify-content:center">여유 1초</div>
+          <div style="flex:3;background:#6366f1;display:flex;align-items:center;justify-content:center">쓸 장면 3초</div>
+          <div style="flex:1;background:#94a3b8;display:flex;align-items:center;justify-content:center">여유 1초</div>
+        </div><div class="small">편집할 때 자를 곳이 생깁니다.</div></div>
+      <div class="card"><div class="b">같은 장면을 여러 번</div><div class="t15">한 번에 멋진 플레이는 잘 안 나와요. 5번 찍고 하나 고르기. 무적이나 느린 적은 녹화용 사본에만.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide">
+  <div class="kicker">파일 정리</div>
+  <h2>찍은 파일은 한 폴더에, 이름은 컷 번호로</h2>
+  <p class="sub">편집하는 사람이 파일 이름만 보고 컷을 찾을 수 있게 합니다. 팀 드라이브 폴더 하나에 모아요.</p>
+  <div class="row">
+    <div class="tree" style="flex:1.2"><span class="f">📁 코인러너_영상</span>
+├ <span class="f">📁 1_찍은것</span>
+│  ├ 컷01_적사이코인_take3.mp4
+│  ├ 컷03_달리기_take1.mp4
+│  ├ 컷08_보스등장_timeline.mp4
+│  └ 한판전체_마지막빌드.mp4
+├ <span class="f">📁 2_예전화면</span>  <span class="c">알파, 베타 때 녹화와 캡처</span>
+├ <span class="f">📁 3_과정자료</span>  <span class="c">기획 스케치, 보드 캡처, 사진</span>
+├ <span class="f">📁 4_음악과소리</span>
+├ 출처목록.txt
+└ <span class="f">📁 5_내보낸것</span>
+   ├ 코인러너_트레일러.mp4
+   └ 코인러너_아카이빙.mp4</div>
+    <div class="col" style="flex:1">
+      <div class="card"><div class="b">좋은 take 만 남기기</div><div class="t15">고른 take 에는 이름 끝에 _고름. 나머지는 지우지 말고 따로 두면 나중에 다시 고를 수 있어요.</div></div>
+      <div class="card"><div class="b">한글 이름도 괜찮아요</div><div class="t15">띄어쓰기 대신 _ 를 쓰면 다른 컴퓨터에서도 덜 깨집니다.</div></div>
+      <div class="card"><div class="b">2_예전화면 이 중요해요</div><div class="t15">아카이빙 영상의 '바뀐 과정'에 씁니다. 뒤에서 다시 봐요.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 18 part -->
+<section class="slide part">
+  <div class="big">04</div>
+  <h1>편집</h1>
+  <p class="sub">처음 편집해 보는 사람 기준으로 순서대로 봅니다. 윈도우에 들어 있는 Clipchamp 로 충분해요.</p>
+</section>
+
+<!-- 19 -->
+<section class="slide">
+  <div class="kicker">편집 프로그램 화면</div>
+  <h2>편집은 8단계</h2>
+  <p class="sub" style="margin-bottom:8px">Clipchamp, CapCut, DaVinci Resolve 무료판 모두 화면 구성이 비슷합니다. 번호를 누르며 봐요.</p>
+  <div class="row" style="align-items:flex-start">
+    <div style="flex:1.5" data-stp="ed">
+      <div class="ed">
+        <div class="top">
+          <div class="media" data-h="1"><div class="small" style="color:#9ca3af">가져온 파일</div><span class="th"></span><span class="th"></span><span class="th"></span><span class="th"></span><span class="th" style="background:#7e22ce"></span><span class="th"></span></div>
+          <div class="pv"><div class="gf noui" id="gfed"></div><div class="exp" data-f="8" data-h="8"><b>내보내기</b><br>화질 1080p<br>형식 MP4<br>파일 이름 코인러너_트레일러</div></div>
+          <div class="side" data-h="7"><div class="small" style="color:#9ca3af">소리 크기</div><div style="margin-top:8px">음악 <input type="range" value="60" style="width:100%"></div><div>효과음 <input type="range" value="85" style="width:100%"></div></div>
+        </div>
+        <div class="tl">
+          <div class="trk" data-h="6"><span class="nm">글자</span><div class="clip t" data-f="6" style="left:2%;width:12%">코인 러너</div><div class="clip t" data-f="6" style="left:20%;width:10%">낚아채라</div><div class="clip t" data-f="6" style="left:84%;width:15%">다 먹을 수 있을까?</div></div>
+          <div class="trk" data-h="2 3 5"><span class="nm">영상</span>
+            <div class="clip v" data-f="2" style="left:0;width:9%">컷1</div><div class="clip v" data-f="2" style="left:9.5%;width:7%">컷2</div><div class="clip v" data-f="2" style="left:17%;width:12%">컷3</div><div class="clip v" data-f="2" style="left:29.5%;width:12%">컷4</div><div class="clip v" data-f="2" style="left:42%;width:12%">컷5</div><div class="clip v" data-f="2" style="left:54.5%;width:7%">컷8</div><div class="clip v" data-f="2" style="left:62%;width:7%">컷9</div><div class="clip v" data-f="2" style="left:69.5%;width:14%">컷12</div>
+          </div>
+          <div class="trk" data-h="4"><span class="nm">음악</span><div class="clip mu" data-f="4" style="left:0;width:99%">Retro Run Loop ♪</div></div>
+          <div class="trk"><span class="nm">효과음</span><div class="clip sf" data-f="2" style="left:1%;width:5%">코인</div><div class="clip sf" data-f="2" style="left:91%;width:5%">코인</div></div>
+          <div id="beats" data-f="5"></div>
+          <div class="ph"></div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1">
+      <div class="cap" data-cap="ed"></div>
+      <div class="steps" data-steps="ed"></div>
+      <p class="small" style="margin-top:10px">편집 파일은 자주 저장하고, 프로젝트 파일이 아니라 내보낸 MP4 를 제출합니다.</p>
+    </div>
+  </div>
+  <script type="text/plain" id="ed">[
+  "<b>1</b> 가져오기. 1_찍은것 폴더에서 고른 take 와 음악을 끌어다 '가져온 파일' 칸에 놓습니다.",
+  "<b>2</b> 늘어놓기. 컷 목록 순서대로 영상 줄에 끌어다 놓아요. 아직 길이는 신경 쓰지 않습니다.",
+  "<b>3</b> 앞뒤 자르기. 컷을 누르고 양 끝을 끌어 여유 1초를 잘라 냅니다. 쓸 장면만 남겨요.",
+  "<b>4</b> 음악 깔기. 음악을 맨 아래 줄 처음부터 끝까지. 길면 끝을 잘라 내고 마지막 2초는 소리를 줄여 끝냅니다.",
+  "<b>5</b> 박자에 맞추기. 음악 박자 (노란 세로줄)에 컷이 바뀌게 컷 끝을 옮깁니다. 다음 장에서 눌러 봐요.",
+  "<b>6</b> 글자 넣기. 제목, 조작 한 낱말, 마지막 한 줄 문구. 컷 목록의 '화면 글자' 칸 그대로.",
+  "<b>7</b> 소리 크기. 효과음이 음악에 묻히지 않게 음악을 조금 낮춥니다. 처음부터 끝까지 이어폰으로 한 번 들어요.",
+  "<b>8</b> 내보내기. 1080p, MP4. 다른 컴퓨터에서 틀어 소리까지 나오는지 확인합니다."
+  ]</script>
+</section>
+
+<!-- 20 -->
+<section class="slide">
+  <div class="kicker">박자에 맞춰 자르기</div>
+  <h2>컷은 음악 박자에서 바뀝니다</h2>
+  <p class="sub">재생을 눌러 두 방식을 비교해 보세요. 소리가 납니다.</p>
+  <div class="tabs"><button class="btn on" data-mode="beat">박자에 맞춤</button><button class="btn w" data-mode="rand">아무 때나 자름</button><button class="btn o" id="bplay">▶ 재생</button></div>
+  <div class="beatbar" id="bbar"></div>
+  <div class="shots" id="bshots"></div>
+  <div class="g3" style="margin-top:16px">
+    <div class="card"><div class="b">박자 찾기</div><div class="t15">음악을 틀고 손가락으로 책상을 두드려 봐요. 두드리는 자리가 박자입니다. 편집 프로그램의 소리 파형에서 뾰족한 곳이 박자인 경우가 많아요.</div></div>
+    <div class="card"><div class="b">몇 박마다</div><div class="t15">핵심 조작은 4박마다, 클라이맥스는 2박마다 바꾸면 뒤로 갈수록 빨라지는 느낌이 납니다.</div></div>
+    <div class="card"><div class="b">마지막 컷</div><div class="t15">음악이 가장 큰 곳에서 끊고 제목으로. 결과는 보여 주지 않아요.</div></div>
+  </div>
+</section>
+
+<!-- 21 -->
+<section class="slide">
+  <div class="kicker">글자와 소리</div>
+  <h2>글자는 짧게, 효과음은 들리게</h2>
+  <div class="row" style="margin-top:12px">
+    <div style="flex:1">
+      <div class="gf noui" id="gf21"><div class="safe"></div><div class="ttl" id="t21" style="font-size:34px">낚아채라</div></div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="t21a">짧은 글자</button><button class="btn w" id="t21b">긴 글자</button><button class="btn w" id="t21c">안전 영역</button></div>
+      <p class="small">긴 글자는 2초 안에 다 읽기 어렵습니다. 글자는 점선 안쪽에 둬야 상영하는 화면에서 잘리지 않아요.</p>
+    </div>
+    <div style="flex:1">
+      <div class="card">
+        <div class="b">소리 크기 맞추기</div>
+        <div class="vol" style="margin-top:10px"><div class="col" style="align-items:center;gap:4px"><div class="vb" id="v1" style="height:110px;background:#a855f7"></div><span class="small">음악</span></div><div class="col" style="align-items:center;gap:4px"><div class="vb" id="v2" style="height:60px;background:#f59e0b"></div><span class="small">효과음</span></div><div class="col" style="align-items:center;gap:4px"><div class="vb" id="v3" style="height:40px;background:#14b8a6"></div><span class="small">목소리</span></div></div>
+        <div style="margin-top:12px;display:flex;gap:8px"><button class="btn w" id="vbad">처음 그대로</button><button class="btn" id="vgood">맞춘 뒤</button></div>
+        <p class="t15" style="margin:10px 0 0" id="vtx">음악이 가장 커서 코인 소리와 목소리가 묻힙니다.</p>
+      </div>
+      <div class="card" style="margin-top:12px"><div class="b">글자 3가지 규칙</div><div class="t15">3낱말 이하, 화면에 2초 이상, 한 화면에 한 줄. 게임 이름 글꼴은 게임 안 타이틀과 같게.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 22 -->
+<section class="slide">
+  <div class="kicker">트레일러 점검</div>
+  <h2>내보내기 전에 트레일러 점검</h2>
+  <p class="sub">하나씩 눌러 확인합니다. <span class="cnt" data-cnt="c22">0</span> / 8</p>
+  <div class="g2" data-chk="c22">
+    <div>
+      <div class="chk"><span class="box"></span><span>첫 5초가 보드 ②에서 정한 장면이다 (로고가 먼저 나오지 않는다)</span></div>
+      <div class="chk"><span class="box"></span><span>소리를 끄고 봐도 무엇을 하는 게임인지 안다</span></div>
+      <div class="chk"><span class="box"></span><span>뒤로 갈수록 컷이 짧아지고 음악이 커진다</span></div>
+      <div class="chk"><span class="box"></span><span>마지막에 게임 이름, 한 줄 문구, 팀 이름</span></div>
+    </div>
+    <div>
+      <div class="chk"><span class="box"></span><span>마지막 빌드에서 찍은 장면만 들어 있다</span></div>
+      <div class="chk"><span class="box"></span><span>음악과 효과음이 모두 보드 ⑥ 출처 목록에 있다</span></div>
+      <div class="chk"><span class="box"></span><span>길이 30 ~ 60초, 1080p MP4</span></div>
+      <div class="chk"><span class="box"></span><span>다른 컴퓨터에서 처음부터 끝까지 소리까지 나온다</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 23 part -->
+<section class="slide part">
+  <div class="big">05</div>
+  <h1>아카이빙 영상</h1>
+  <p class="sub">트레일러가 '해 보고 싶다'를 남긴다면, 아카이빙 영상은 '이 팀이 무엇을 어떻게 만들었는지'를 남깁니다.</p>
+</section>
+
+<!-- 24 -->
+<section class="slide">
+  <div class="kicker t">두 영상 비교</div>
+  <h2>트레일러와 아카이빙 영상은 다른 영상</h2>
+  <p class="sub">줄을 누르면 아카이빙 영상 쪽으로 바뀝니다.</p>
+  <div class="legend"><span><b style="background:#0f172a"></b>트레일러</span><span><b style="background:#4f46e5"></b>아카이빙 영상</span></div>
+  <div class="fliprow"><div class="k">누가 보나</div><div class="v"><span class="a1">게임을 처음 보는 사람</span><span class="a2">포트폴리오를 보는 사람, 1년 뒤의 우리</span></div></div>
+  <div class="fliprow"><div class="k">남길 것</div><div class="v"><span class="a1">해 보고 싶다는 마음</span><span class="a2">무엇을, 어떻게, 누가 만들었는지</span></div></div>
+  <div class="fliprow"><div class="k">길이</div><div class="v"><span class="a1">30 ~ 60초</span><span class="a2">3 ~ 5분</span></div></div>
+  <div class="fliprow"><div class="k">고르는 장면</div><div class="v"><span class="a1">가장 재미있는 순간만</span><span class="a2">한 판 전체, 고치기 전과 후, 만드는 과정, 실패한 시도까지</span></div></div>
+  <div class="fliprow"><div class="k">설명</div><div class="v"><span class="a1">거의 없음. 한 낱말 글자</span><span class="a2">자막이나 목소리로 설명. 숫자와 이유를 같이</span></div></div>
+  <div class="fliprow"><div class="k">끝</div><div class="v"><span class="a1">게임 이름과 한 줄 문구</span><span class="a2">크레딧, 출처, AI 사용 표기</span></div></div>
+</section>
+
+<!-- 25 -->
+<section class="slide">
+  <div class="kicker t">구성</div>
+  <h2>아카이빙 영상 7칸</h2>
+  <p class="sub">4분짜리 예입니다. 막대 너비가 길이예요. 칸을 누르면 무엇을, 어떻게 넣는지 나옵니다.</p>
+  <div class="abar" id="abar">
+    <div class="ab on" style="flex:10;background:#ef4444" data-i="0">1<span>여는 장면</span></div>
+    <div class="ab" style="flex:80;background:#f97316" data-i="1">2 한 판 전체<span>80초</span></div>
+    <div class="ab" style="flex:40;background:#eab308" data-i="2">3 바뀐 과정<span>40초</span></div>
+    <div class="ab" style="flex:30;background:#22c55e" data-i="3">4 만드는 과정<span>30초</span></div>
+    <div class="ab" style="flex:40;background:#14b8a6" data-i="4">5 누가 무엇을<span>40초</span></div>
+    <div class="ab" style="flex:25;background:#3b82f6" data-i="5">6 테스트 날<span>25초</span></div>
+    <div class="ab" style="flex:15;background:#8b5cf6" data-i="6">7<span>크레딧</span></div>
+  </div>
+  <div class="ruler"><span>0:00</span><span>1:00</span><span>2:00</span><span>3:00</span><span>4:00</span></div>
+  <div class="g3" style="margin-top:14px" id="abd"></div>
+  <script type="text/plain" id="abdata">[
+  ["여는 장면, 10초","게임 이름과 대표 장면 하나","트레일러 컷 1 을 다시 써도 됩니다. 장르와 팀 이름을 한 줄 자막으로."],
+  ["한 판 전체, 80초 안팎","마지막 빌드를 처음부터 끝까지","게임 바로 한 번에 찍고, 길면 반복 구간을 2배속으로. 화면 구석에 '2배속' 글자."],
+  ["바뀐 과정, 40초","알파, 베타, 마지막의 같은 장면","같은 자리에서 찍은 화면을 나란히. 받은 의견 한 줄과 고친 것 한 줄. 다음 장에서 봅니다."],
+  ["만드는 과정, 30초","기획 메모, 보드, 작업 화면","5주차 기획, 8주차 중간발표, 9주차 팀 칸 보드 캡처, 유니티 작업 화면을 사진처럼 3 ~ 4초씩."],
+  ["누가 무엇을, 40초","팀원마다 맡은 일과 그 화면","팀원마다 5 ~ 8초. 이름, 맡은 층, 그 사람이 만든 장면. 개인 기여 보고서에서 한 줄."],
+  ["테스트 날, 25초","테스터 반응과 받은 숫자","알파, 베타 날 사진 (얼굴은 허락받거나 가림)과 끝까지 간 사람 수 같은 숫자 하나."],
+  ["크레딧, 15초","출처 목록, AI 사용 표기","팀원과 맡은 일, 빌린 것과 라이선스, AI 를 쓴 곳, 테스트해 준 분반에 고마움."]
+  ]</script>
+</section>
+
+<!-- 26 -->
+<section class="slide">
+  <div class="kicker t">2칸 한 판 전체</div>
+  <h2>한 판 전체를 찍는 법</h2>
+  <div class="row" style="margin-top:14px">
+    <div class="col" style="flex:1">
+      <div class="card"><div class="b">마지막 빌드로, 한 번에</div><div class="t15">exe 를 켜는 순간부터 게임 바로 찍기 시작해 타이틀, 플레이, 끝 화면, 다시 시작 화면까지. 에디터가 아니라 빌드라야 '완성된 게임'이 보입니다.</div></div>
+      <div class="card"><div class="b">잘하는 사람이 찍기</div><div class="t15">한 판 전체는 끊지 않는 게 기본이에요. 가장 익숙한 팀원이 2 ~ 3번 찍고 고릅니다.</div></div>
+      <div class="card"><div class="b">긴 게임은 줄이기</div><div class="t15">10분짜리 게임이면 같은 동작이 반복되는 곳을 2배속이나 4배속으로. 배속을 바꾼 곳에는 '2배속' 글자를 남겨요.</div></div>
+    </div>
+    <div style="flex:1">
+      <div class="card">
+        <div class="b" style="margin-bottom:8px">한 판 10분을 80초로</div>
+        <div style="display:flex;height:40px;border-radius:10px;overflow:hidden;font-size:12px;color:#fff;font-weight:800">
+          <div style="flex:1;background:#64748b;display:flex;align-items:center;justify-content:center">타이틀</div>
+          <div style="flex:2;background:#f97316;display:flex;align-items:center;justify-content:center">판 1 그대로</div>
+          <div style="flex:3;background:#fdba74;display:flex;align-items:center;justify-content:center;color:#7c2d12">판 2 4배속</div>
+          <div style="flex:3;background:#fdba74;display:flex;align-items:center;justify-content:center;color:#7c2d12">판 3 2배속</div>
+          <div style="flex:2;background:#f97316;display:flex;align-items:center;justify-content:center">보스 그대로</div>
+          <div style="flex:1;background:#64748b;display:flex;align-items:center;justify-content:center">끝</div>
+        </div>
+        <p class="t15" style="margin:10px 0 0">처음 판과 보스는 그대로, 반복되는 가운데는 빠르게. 보는 사람이 게임 전체 흐름을 한 번에 봅니다.</p>
+      </div>
+      <div class="card" style="margin-top:12px"><div class="b">원본은 따로 보관</div><div class="t15">자르기 전 한 판 전체 원본도 3_과정자료 옆에 남겨 둡니다. 포트폴리오에 '전체 플레이 영상'으로 따로 붙일 수 있어요.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 27 -->
+<section class="slide">
+  <div class="kicker t">3칸 바뀐 과정</div>
+  <h2>같은 장면을 나란히, 고친 이유와 함께</h2>
+  <div class="row" style="margin-top:8px">
+    <div style="flex:1.2">
+      <div class="ba" id="ba"><div class="gf alpha" id="ba1"></div><div class="gf top" id="ba2"></div><div class="line" id="bal"></div></div>
+      <input type="range" id="bar27" min="0" max="100" value="50">
+      <div class="small">막대를 끌면 알파 화면과 마지막 화면이 바뀝니다.</div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="card"><div class="b">같은 자리, 같은 카메라</div><div class="t15">알파, 베타, 마지막을 같은 판 같은 자리에서 찍어야 무엇이 바뀌었는지 보여요.</div></div>
+      <div class="card"><div class="b">예전 화면이 없으면</div><div class="t15">날짜별 zip 백업이나 예전 빌드를 열어 지금 찍습니다. 11주차, 13주차에 찍은 녹화와 캡처도 2_예전화면 폴더로.</div></div>
+      <div class="card"><div class="b">자막은 두 줄</div><div class="t15">받은 의견: 테스터 10명 중 6명이 첫 방에서 막힘<br>고친 것: 첫 방에 화살표와 조작 안내를 넣음</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 28 -->
+<section class="slide">
+  <div class="kicker t">4칸 만드는 과정</div>
+  <h2>한 학기 자료는 이미 있습니다</h2>
+  <p class="sub">주차를 누르면 그때 남긴 자료와 쓰는 법이 나옵니다. 3_과정자료 폴더로 모아요.</p>
+  <div class="wk" id="wk">
+    <div class="w on" data-i="0"><div class="dot">5</div><div class="lb">개인 기획</div></div>
+    <div class="w" data-i="1"><div class="dot">6 ~ 7</div><div class="lb">팀 구성, 협업</div></div>
+    <div class="w" data-i="2"><div class="dot">8</div><div class="lb">중간발표</div></div>
+    <div class="w" data-i="3"><div class="dot">9 ~ 10</div><div class="lb">알파 준비</div></div>
+    <div class="w" data-i="4"><div class="dot">11</div><div class="lb">알파</div></div>
+    <div class="w" data-i="5"><div class="dot">12 ~ 13</div><div class="lb">베타</div></div>
+    <div class="w" data-i="6"><div class="dot">14</div><div class="lb">마지막</div></div>
+  </div>
+  <div class="card" style="margin-top:14px;min-height:120px" id="wkd"></div>
+  <p class="small">사진처럼 3 ~ 4초씩 넘기면 30초에 8장 정도. 단체 채팅방 캡처는 다른 사람 이름과 사진을 가리고 씁니다.</p>
+  <script type="text/plain" id="wkdata">[
+  ["5주차 개인 기획 발표","기획 문서 첫 장, 처음 그린 스케치. '처음엔 이런 게임이었다'로 시작하면 바뀐 과정이 더 잘 보여요."],
+  ["6 ~ 7주차 팀 구성과 협업","층 나누기 (목표, 조작, 적, UI, 그래픽, 사운드)와 누가 무엇을 맡았는지 정한 메모."],
+  ["8주차 중간발표","버티컬 슬라이스 발표 화면, 피그잼 스티커 피드백 캡처. 받은 피드백 중 실제로 반영한 것 하나."],
+  ["9 ~ 10주차 알파 준비","9주차 피그잼 팀 칸, 알파 한 문장, 알파 설문. 개인 기여 보고서의 화면 캡처."],
+  ["11주차 알파 테스트","알파 빌드 화면, 기록지 사진, 폼 응답 요약 그래프, 유지 보완 피벗 결정."],
+  ["12 ~ 13주차 베타","Scope Cut 한 것, 버그 시트 캡처, 베타 날 사진, 알파와 베타 숫자 비교."],
+  ["14주차 오늘","이 기획 보드 캡처, 편집하는 화면. 영상을 만드는 과정도 과정이에요."]
+  ]</script>
+</section>
+
+<!-- 29 -->
+<section class="slide">
+  <div class="kicker t">5칸 누가 무엇을</div>
+  <h2>팀원마다 이름, 맡은 일, 그 장면</h2>
+  <div class="row" style="margin-top:12px">
+    <div style="flex:1.2">
+      <div class="gf noui" id="gf29"><div class="l3" id="l3"><div class="a">서연</div><div class="b2">적과 보스 담당. 보스 공격 3가지와 피하는 타이밍</div></div></div>
+      <div style="margin-top:10px"><button class="btn o" id="l3b">이름 자막 띄우기</button></div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="card"><div class="b">한 사람에 5 ~ 8초</div><div class="t15">그 사람이 만든 것이 움직이는 장면 위에 이름 자막. 화면 왼쪽 아래, 2줄.</div></div>
+      <div class="card"><div class="b">한 줄은 구체적으로</div><div class="t15">'게임 개발'이 아니라 '보스 공격 3가지와 피하는 타이밍'. 개인 기여 보고서의 '이번 주 내가 한 일'에서 고릅니다.</div></div>
+      <div class="card"><div class="b">포트폴리오에서 그대로</div><div class="t15">각자 이 5 ~ 8초를 잘라 개인 포트폴리오에 붙일 수 있게 따로 내보내 둬도 좋아요.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 30 -->
+<section class="slide">
+  <div class="kicker t">6칸 테스트 날</div>
+  <h2>숫자 하나로 보여 주는 변화</h2>
+  <p class="sub">버튼을 누르면 막대가 올라갑니다. 우리 팀 알파와 베타 과제에 적은 숫자를 씁니다.</p>
+  <div class="row">
+    <div style="flex:1.2" class="card">
+      <div class="b">끝까지 간 테스터 (예시)</div>
+      <div class="ch" id="ch"><div class="bw"><div class="bb" style="background:#94a3b8" data-h="40">4명</div><div class="bl">알파 10명 중</div></div><div class="bw"><div class="bb" style="background:#f97316" data-h="70">7명</div><div class="bl">베타 10명 중</div></div><div class="bw"><div class="bb" style="background:#6366f1" data-h="90">?</div><div class="bl">15주차</div></div></div>
+      <div style="margin-top:10px"><button class="btn" id="chb">막대 올리기</button></div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="card"><div class="b">숫자는 하나만</div><div class="t15">끝까지 간 사람, 첫 방에서 막힌 사람, 다시 하고 싶다는 사람 중 우리가 가장 많이 바꾼 것 하나.</div></div>
+      <div class="card"><div class="b">사진은 허락받고</div><div class="t15">테스터 얼굴이 나오면 미리 묻거나 가립니다. 손과 화면만 나오게 찍은 사진이 가장 편해요.</div></div>
+      <div class="card"><div class="b">15주차 칸은 비워 두기</div><div class="t15">상호 테스트 뒤에 채워 넣으면 영상이 한 번 더 업데이트됩니다.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 31 -->
+<section class="slide">
+  <div class="kicker t">설명 넣기</div>
+  <h2>자막이나 목소리, 원고부터</h2>
+  <div class="row" style="margin-top:8px">
+    <div class="col" style="flex:1">
+      <div class="card"><div class="b">자막</div><div class="t15">화면 아래 한 줄, 2초 이상. 목소리 없이도 됩니다. 편집 프로그램의 자막 기능에 원고를 붙여 넣어요.</div></div>
+      <div class="card"><div class="b">목소리</div><div class="t15">휴대폰 녹음이나 편집 프로그램의 음성 녹음으로. 조용한 곳에서 칸마다 따로 녹음하면 다시 하기 쉬워요. 녹음할 때는 음악을 낮춥니다.</div></div>
+      <div class="card"><div class="b">원고는 직접</div><div class="t15">AI 로 다듬지 않고 우리 말로 씁니다. 숫자와 파일 이름, 고친 이유가 들어가면 됩니다.</div></div>
+    </div>
+    <div style="flex:1.15"><div class="cp" id="cp31"><button class="btn cpb">복사</button>아카이빙 영상 원고
+- 게임 이름, 장르:
+- 한 줄 소개:
+- [1 여는 장면] 자막:
+- [2 한 판 전체] 무엇을 하는 게임인지 한 줄:
+- [3 바뀐 과정] 받은 의견:
+- [3 바뀐 과정] 고친 것:
+- [4 만드는 과정] 처음 기획과 달라진 점:
+- [5 누가 무엇을] 팀원 이름, 맡은 일 (한 명씩):
+- [6 테스트 날] 보여 줄 숫자 (알파, 베타):
+- [7 크레딧] 출처 목록과 AI 사용 표기를 넣었나:</div></div>
+  </div>
+</section>
+
+<!-- 32 -->
+<section class="slide">
+  <div class="kicker t">7칸 크레딧</div>
+  <h2>크레딧, 출처, AI 사용 표기</h2>
+  <div class="row" style="margin-top:8px">
+    <div style="flex:1">
+      <div class="cr" id="cr"><div class="roll">
+        <div style="font-size:22px;font-weight:900;color:#fff">코인 러너</div>
+        <h4>만든 사람</h4>하린 기획, 맵<br>지호 조작, 카메라<br>민준 UI, 사운드<br>서연 적, 보스<br>도윤 그래픽
+        <h4>빌린 것</h4>음악 Retro Run Loop, 곡 만든 사람, CC BY 4.0<br>효과음 Kenney, CC0<br>제목 글꼴, OFL
+        <h4>AI 사용</h4>적 이동 스크립트 첫 판을 ChatGPT 로 만들고 팀이 고침<br>배경 그림 초안을 AI 로 만들고 직접 다시 그림
+        <h4>고마운 분들</h4>함께 테스트해 준 같은 분반 친구들
+      </div></div>
+      <div style="margin-top:10px"><button class="btn o" id="crb">크레딧 재생</button></div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="card"><div class="b">출처는 보드 ⑥ 그대로</div><div class="t15">CC BY 는 만든 사람 이름을 꼭 적습니다. 좋아하는 가수의 노래, 다른 게임의 음악은 쓰지 않아요.</div></div>
+      <div class="card"><div class="b">AI 표기 문장 틀</div><div class="t15">'(무엇)을 (도구)로 만들고, 팀이 (어떻게) 고침'. 그대로 쓴 것이 있으면 그 도구 약관에서 써도 되는지 확인합니다.</div></div>
+      <div class="card"><div class="b">게임 안 크레딧 화면과 같게</div><div class="t15">게임 안 크레딧, 영상 크레딧, 개인 기여 보고서의 AI 를 쓴 곳이 서로 맞아야 해요.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 33 -->
+<section class="slide act">
+  <div class="team">팀 활동</div>
+  <div class="kicker g">기획 보드</div>
+  <h2>보드 ⑤ ⑥ 채우고 자료 모으기</h2>
+  <p class="sub">다 된 것을 눌러 표시해요. <span class="cnt" data-cnt="c33">0</span> / 6</p>
+  <div class="g2">
+    <div data-chk="c33">
+      <div class="chk"><span class="box"></span><span>⑤ 7칸 아래에 쓸 영상이나 사진 메모</span></div>
+      <div class="chk"><span class="box"></span><span>예전 빌드나 zip 백업에서 '바뀐 과정' 장면을 찾았다</span></div>
+      <div class="chk"><span class="box"></span><span>주차별 과정 자료를 3_과정자료 폴더로 모았다</span></div>
+      <div class="chk"><span class="box"></span><span>팀원마다 '누가 무엇을' 한 줄을 썼다</span></div>
+      <div class="chk"><span class="box"></span><span>⑥ 출처 목록에 게임 안과 영상의 모든 소리, 그림, 글꼴</span></div>
+      <div class="chk"><span class="box"></span><span>원고를 누가 쓰고, 누가 편집할지 정했다</span></div>
+    </div>
+    <div class="col">
+      <div class="card"><div class="b">수업 안에 끝낼 것</div><div class="t15">기획 보드 ①부터 ⑥까지, 마지막 빌드, 트레일러 컷 몇 개 찍어 보기.</div></div>
+      <div class="card"><div class="b">수업 뒤에 할 것</div><div class="t15">남은 컷 찍기, 트레일러와 아카이빙 편집, 다른 컴퓨터에서 재생 확인, 제출.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 34 -->
+<section class="slide">
+  <div class="kicker t">아카이빙 점검</div>
+  <h2>내보내기 전에 아카이빙 영상 점검</h2>
+  <p class="sub">하나씩 눌러 확인합니다. <span class="cnt" data-cnt="c34">0</span> / 8</p>
+  <div class="g2" data-chk="c34">
+    <div>
+      <div class="chk"><span class="box"></span><span>처음 10초 안에 게임 이름과 팀 이름이 나온다</span></div>
+      <div class="chk"><span class="box"></span><span>마지막 빌드로 찍은 한 판 전체가 있다 (배속 표시 포함)</span></div>
+      <div class="chk"><span class="box"></span><span>같은 장면의 전과 후, 받은 의견과 고친 것</span></div>
+      <div class="chk"><span class="box"></span><span>만드는 과정 자료가 주차 순서대로</span></div>
+    </div>
+    <div>
+      <div class="chk"><span class="box"></span><span>팀원 모두 이름, 맡은 일, 그 장면</span></div>
+      <div class="chk"><span class="box"></span><span>숫자 하나 (알파, 베타)</span></div>
+      <div class="chk"><span class="box"></span><span>크레딧, 출처, AI 사용 표기</span></div>
+      <div class="chk"><span class="box"></span><span>3 ~ 5분, 1080p MP4, 자막이나 목소리가 끝까지 들린다</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 35 -->
+<section class="slide">
+  <div class="kicker o">제출</div>
+  <h2>14주차 과제 '마지막 빌드와 영상 두 편'</h2>
+  <div class="row" style="margin-top:8px">
+    <div class="col" style="flex:1">
+      <div class="card"><div class="b">누가</div><div class="t15">팀원 중 한 명이 대표로, 사이버캠퍼스 과제란</div></div>
+      <div class="card"><div class="b">마감</div><div class="t15 b" style="color:#c2410c">12월 8일 (화) 23:59</div><div class="small">15주차 상영 전날. 상영은 제출한 파일로 합니다.</div></div>
+      <div class="card"><div class="b">올리는 곳</div><div class="t15">파일이 크면 팀 드라이브에 올리고 링크를 '링크가 있는 모든 사용자 보기'로. 링크를 다른 계정에서 열어 확인해요.</div></div>
+      <div class="card"><div class="b">첨부</div><div class="t15">기획 보드 우리 조 칸 전체를 한 장으로 캡처.</div></div>
+    </div>
+    <div style="flex:1.25"><div class="cp" id="cp35"><button class="btn cpb">복사</button>마지막 빌드와 영상 두 편
+- 팀 이름:
+- 게임 이름:
+- 제출한 사람:
+
+[파일]
+- 마지막 빌드 zip 링크:
+- 트레일러 mp4 링크 (30 ~ 60초):
+- 아카이빙 영상 mp4 링크 (3 ~ 5분):
+- 기획 보드 우리 조 칸 캡처: (첨부)
+
+[확인]
+- 다른 컴퓨터에서 빌드를 열어 끝까지 한 판 (한 사람 이름):
+- 다른 컴퓨터에서 두 영상을 소리까지 재생 (한 사람 이름):
+- 못 고친 것 (다시 만드는 법 한 줄씩):
+- 출처 목록과 AI 사용 표기를 넣은 곳 (게임 안, 영상):</div></div>
+  </div>
+</section>
+
+<!-- 36 -->
+<section class="slide">
+  <div class="kicker">마무리</div>
+  <h2>15주차는 상영과 마지막 한 바퀴</h2>
+  <div class="flow" style="margin-top:20px">
+    <div class="st on" style="cursor:default"><span class="n">1</span>트레일러 상영<br><span class="small">팀마다 한 편씩 같이 봄</span></div>
+    <div class="st" style="cursor:default"><span class="n">2</span>완성 게임 상호 테스트<br><span class="small">마지막 빌드로 한 바퀴</span></div>
+    <div class="st" style="cursor:default"><span class="n">3</span>투표와 회고<br><span class="small">알파에서 마지막까지</span></div>
+  </div>
+  <div class="g3" style="margin-top:22px">
+    <div class="card"><div class="b">오늘 수업 뒤</div><div class="t15">남은 컷 찍기와 편집. 보드 우리 조 칸을 계속 채웁니다.</div></div>
+    <div class="card"><div class="b">15주차 전날까지</div><div class="t15">마지막 빌드, 트레일러, 아카이빙 영상 제출.</div></div>
+    <div class="card"><div class="b">15주차 당일</div><div class="t15">팀 노트북 두 대에 마지막 빌드를 미리 풀어 둡니다. 13주차와 같은 자리 순환.</div></div>
+  </div>
+</section>
+
+<div id="tip"></div>
+<div id="bar"></div><div id="nav"><button id="pv">‹</button><button id="nx">›</button></div><div id="num"></div>
+</div>
+
+<script>
+(function(){
+const S=[...document.querySelectorAll('.slide')];let cur=0;
+const stage=document.getElementById('stage');
+function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform='translate(-50%,-50%) scale('+s+')';}
+addEventListener('resize',fit);fit();
+function go(n){n=Math.max(0,Math.min(S.length-1,n));S.forEach((s,i)=>{s.classList.toggle('active',i===n);s.classList.toggle('prev',i<n);});cur=n;
+ document.getElementById('bar').style.width=((n+1)/S.length*100)+'%';document.getElementById('num').textContent=(n+1)+' / '+S.length;
+ if(location.hash!=='#'+(n+1))history.replaceState(null,'','#'+(n+1));}
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
+ if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1);}
+ else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1);}
+ else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);
+ else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}});
+document.getElementById('pv').onclick=()=>go(cur-1);document.getElementById('nx').onclick=()=>go(cur+1);
+addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1));if(n)go(n-1);});
+const h0=parseInt(location.hash.slice(1));go(h0?h0-1:0);
+// blur buttons after click
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTimeout(()=>b.blur(),0);});
+const J=id=>JSON.parse(document.getElementById(id).textContent);
+// glossary tip
+const tip=document.getElementById('tip');
+function showTip(el){const r=el.getBoundingClientRect(),sr=stage.getBoundingClientRect(),sc=sr.width/1280;tip.textContent=el.dataset.g;tip.style.left=Math.min((r.left-sr.left)/sc,900)+'px';tip.style.top=((r.bottom-sr.top)/sc+6)+'px';tip.style.opacity=1;}
+document.querySelectorAll('.g').forEach(el=>{el.addEventListener('mouseenter',()=>showTip(el));el.addEventListener('mouseleave',()=>tip.style.opacity=0);el.addEventListener('click',ev=>{ev.stopPropagation();showTip(el);});});
+// flow detail
+const f2=J('f2data');const f2d=document.getElementById('f2d');
+function f2s(i){document.querySelectorAll('[data-flow=f2] .st').forEach((s,k)=>s.classList.toggle('on',k===i));f2d.innerHTML='<div class="b" style="font-size:20px;margin-bottom:6px">'+f2[i][0]+'</div><div class="t17">'+f2[i][1]+'</div>';}
+document.querySelectorAll('[data-flow=f2] .st').forEach((s,i)=>s.onclick=()=>f2s(i));f2s(0);
+// flip rows & cards
+document.querySelectorAll('.fliprow,.fc').forEach(r=>r.onclick=()=>r.classList.toggle('on'));
+// checklists
+document.querySelectorAll('[data-chk]').forEach(g=>{const id=g.dataset.chk;const cnt=document.querySelector('[data-cnt='+id+']');
+ g.querySelectorAll('.chk').forEach(c=>c.onclick=()=>{c.classList.toggle('done');cnt.textContent=g.querySelectorAll('.chk.done').length;});});
+// sort quiz
+document.querySelectorAll('.sqc').forEach(c=>c.querySelectorAll('button').forEach(b=>b.onclick=()=>{c.classList.remove('ok','no');c.classList.add(b.dataset.p===c.dataset.a?'ok':'no');c.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));}));
+// board mock
+const bm=J('bmdata'),bmd=document.getElementById('bmd');
+function bms(i){document.querySelectorAll('[data-bm] .blk').forEach((b,k)=>b.classList.toggle('on',k===i));bmd.innerHTML='<div class="t17">'+bm[i]+'</div>';}
+document.querySelectorAll('[data-bm] .blk').forEach((b,i)=>b.onclick=()=>bms(i));bms(0);
+// merge
+document.getElementById('memb').onclick=()=>{document.getElementById('mem').classList.toggle('go');document.getElementById('memr').classList.toggle('on');};
+// game frames
+function gf(el,opt){opt=opt||{};el.insertAdjacentHTML('afterbegin',
+ '<div class="coin" style="left:20%;top:52%"></div><div class="coin" style="left:28%;top:47%"></div><div class="coin" style="left:62%;top:50%"></div><div class="coin" style="left:70%;top:44%"></div>'+
+ '<div class="en" style="left:30%;top:62%"></div><div class="en" style="left:58%;top:64%"></div><div class="en" style="left:76%;top:58%"></div>'+
+ '<div class="ball"></div><div class="spark" style="left:56%;top:44%"></div><div class="spark" style="left:52%;top:40%"></div>'+
+ (opt.tag?'<div class="tag">'+opt.tag+'</div>':'<div class="ui">SCORE 1250  ♥♥♥</div><div class="ui2">FPS 59.8</div><div class="ui3">방향키 이동, Space 점프</div>'));}
+['gf16','gfed','gf21','gf29'].forEach(id=>gf(document.getElementById(id)));
+gf(document.getElementById('ba1'),{tag:'알파'});gf(document.getElementById('ba2'),{tag:'마지막'});
+document.getElementById('ba2').querySelector('.tag').style.cssText='left:auto;right:4%;background:#4f46e5';
+const g16=document.getElementById('gf16'),u16=document.getElementById('ui16');
+u16.onclick=()=>{g16.classList.toggle('noui');u16.textContent=g16.classList.contains('noui')?'UI 켜기':'UI 끄기';};
+// steppers
+function stepper(key){const caps=J(key);const box=document.querySelector('[data-stp='+key+']');const cap=document.querySelector('[data-cap='+key+']');const st=document.querySelector('[data-steps='+key+']');
+ st.innerHTML=caps.map((c,i)=>'<button class="btn w">'+(i+1)+'</button>').join('');
+ function set(n){cap.innerHTML=caps[n-1];[...st.children].forEach((b,i)=>b.classList.toggle('on',i===n-1));
+  box.querySelectorAll('[data-h]').forEach(e=>e.classList.toggle('hl',e.dataset.h.split(' ').includes(String(n))));
+  box.querySelectorAll('[data-c]').forEach(e=>e.classList.toggle('chg',n>=+e.dataset.c));
+  box.querySelectorAll('[data-f]').forEach(e=>e.classList.toggle('hide',n<+e.dataset.f));
+  if(key==='ed'){const cl=box.querySelectorAll('.clip.v');cl.forEach((c,i)=>{c.style.opacity=n>=3?1:.6;});}}
+ [...st.children].forEach((b,i)=>b.onclick=()=>set(i+1));set(1);}
+// beats in editor
+const bts=document.getElementById('beats');bts.style.cssText='position:absolute;inset:0 8px 0 70px;pointer-events:none';for(let i=1;i<24;i++){const d=document.createElement('div');d.className='beat';d.style.left=(i/24*100)+'%';bts.appendChild(d);}
+stepper('rec');stepper('ed');
+// beat demo
+const bbar=document.getElementById('bbar'),bsh=document.getElementById('bshots');const NB=16;
+for(let i=0;i<NB;i++){const d=document.createElement('div');d.className='bt';bbar.appendChild(d);}
+const cols=['#ef4444','#f97316','#eab308','#22c55e','#14b8a6','#3b82f6','#8b5cf6','#ec4899'];
+for(let i=0;i<8;i++){const d=document.createElement('div');d.className='sh';d.style.background=cols[i];d.textContent='컷'+(i+1);bsh.appendChild(d);}
+let mode='beat',timer=null,ac=null;
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>{x.classList.toggle('on',x===b);x.classList.toggle('w',x!==b);});});
+function tick(f,len){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.18,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+len);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+len);}catch(e){}}
+document.getElementById('bplay').onclick=()=>{if(timer){clearInterval(timer);timer=null;}
+ const rnd=[0,0,1,1,1,2,3,3,3,3,4,5,5,6,6,7];let b=0;const ms=500;
+ const step=()=>{if(b>=NB){clearInterval(timer);timer=null;[...bbar.children].forEach(x=>x.classList.remove('on'));return;}
+  [...bbar.children].forEach((x,i)=>x.classList.toggle('on',i===b));tick(b%4===0?880:660,.08);
+  const shot=mode==='beat'?Math.floor(b/2):rnd[b];[...bsh.children].forEach((x,i)=>x.classList.toggle('on',i===shot));b++;};
+ step();timer=setInterval(()=>{if(mode==='rand'&&Math.random()<.5){setTimeout(()=>{const s=Math.floor(Math.random()*8);[...bsh.children].forEach((x,i)=>x.classList.toggle('on',i===s));},230);}step();},ms);};
+// text demo
+const t21=document.getElementById('t21'),g21=document.getElementById('gf21');
+document.getElementById('t21a').onclick=()=>{t21.textContent='낚아채라';t21.style.fontSize='34px';};
+document.getElementById('t21b').onclick=()=>{t21.textContent='적이 오기 전에 화면에 흩어진 코인을 최대한 많이 모아서 보스를 물리치세요';t21.style.fontSize='16px';};
+document.getElementById('t21c').onclick=()=>g21.classList.toggle('showsafe');
+const v1=document.getElementById('v1'),v2=document.getElementById('v2'),v3=document.getElementById('v3'),vtx=document.getElementById('vtx');
+document.getElementById('vbad').onclick=()=>{v1.style.height='110px';v2.style.height='60px';v3.style.height='40px';vtx.textContent='음악이 가장 커서 코인 소리와 목소리가 묻힙니다.';};
+document.getElementById('vgood').onclick=()=>{v1.style.height='55px';v2.style.height='90px';v3.style.height='105px';vtx.textContent='목소리가 가장 크고, 효과음이 음악 위로 들립니다. 목소리가 나오는 동안 음악을 더 낮춰요.';};
+// archive bar
+const ab=J('abdata'),abd=document.getElementById('abd');
+function abs(i){document.querySelectorAll('#abar .ab').forEach((b,k)=>b.classList.toggle('on',k===i));
+ abd.innerHTML='<div class="card"><div class="small b">칸</div><div class="t17 b">'+ab[i][0]+'</div></div><div class="card"><div class="small b">무엇을</div><div class="t17">'+ab[i][1]+'</div></div><div class="card"><div class="small b">어떻게</div><div class="t15">'+ab[i][2]+'</div></div>';}
+document.querySelectorAll('#abar .ab').forEach((b,i)=>b.onclick=()=>abs(i));abs(0);
+// before after
+const r27=document.getElementById('bar27');r27.oninput=()=>{document.getElementById('ba2').style.clipPath='inset(0 0 0 '+r27.value+'%)';document.getElementById('bal').style.left=r27.value+'%';};
+// weeks
+const wk=J('wkdata'),wkd=document.getElementById('wkd');
+function wks(i){document.querySelectorAll('#wk .w').forEach((b,k)=>b.classList.toggle('on',k===i));wkd.innerHTML='<div class="b" style="font-size:19px;margin-bottom:6px">'+wk[i][0]+'</div><div class="t17">'+wk[i][1]+'</div>';}
+document.querySelectorAll('#wk .w').forEach((b,i)=>b.onclick=()=>wks(i));wks(0);
+// lower third, chart, credits
+document.getElementById('l3b').onclick=()=>document.getElementById('l3').classList.toggle('on');
+document.getElementById('chb').onclick=()=>document.querySelectorAll('#ch .bb').forEach(b=>{b.style.height=(b.style.height&&b.style.height!=='0px')?'0px':b.dataset.h+'%';});
+document.getElementById('crb').onclick=()=>{const c=document.getElementById('cr');c.classList.remove('go');void c.offsetWidth;c.classList.add('go');};
+// copy
+document.querySelectorAll('.cp').forEach(p=>{const b=p.querySelector('.cpb');b.onclick=()=>{const t=p.textContent.replace(b.textContent,'').trim();
+ const done=()=>{b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1500);};
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,()=>{fb(t);done();});else{fb(t);done();}};});
+function fb(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();}
+})();
+</script>
+</body>
+</html>
