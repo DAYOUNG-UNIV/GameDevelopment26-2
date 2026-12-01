@@ -1002,7 +1002,7 @@ a.gnk:hover{background:#e0e7ff}
 .sqc .bs{display:flex;gap:6px}.sqc .bs button{flex:1;padding:7px 4px;font-size:14px}
 .sqc .why{display:none;font-size:15.5px;color:#334155;background:#f8fafc;border-radius:10px;padding:8px 10px}
 .sqc.ok{border-color:#10b981}.sqc.no{border-color:#f43f5e}.sqc.ok .why,.sqc.no .why{display:block}
-.bm{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.bm{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
 .bm .blk{border-radius:14px;padding:14px;cursor:pointer;border:2px solid transparent;min-height:120px;font-weight:900;font-size:18px;position:relative;transition:.15s}
 .bm .blk small{display:block;font-weight:600;font-size:15px;color:#475569;margin-top:4px}
 .bm .blk.on{border-color:#0f172a;transform:translateY(-3px)}
@@ -1086,11 +1086,11 @@ a.gnk:hover{background:#e0e7ff}
 .ba .top{clip-path:inset(0 0 0 50%)}
 .ba .line{position:absolute;top:0;bottom:0;width:3px;background:#fff;left:50%;box-shadow:0 0 6px #000}
 input[type=range]{width:100%;accent-color:#6366f1}
-.wk{display:flex;gap:6px;align-items:flex-end}
-.wk .w{flex:1;text-align:center;cursor:pointer}
-.wk .w .dot{height:46px;border-radius:10px;background:#e0e7ff;display:flex;align-items:center;justify-content:center;font-weight:900;color:#3730a3;transition:.15s}
-.wk .w.on .dot{background:#4f46e5;color:#fff;transform:translateY(-5px)}
-.wk .w .lb{font-size:14px;color:#64748b;margin-top:4px}
+.wkt{display:flex;gap:6px;align-items:flex-end}
+.wkt .w{flex:1;text-align:center;cursor:pointer}
+.wkt .w .dot{height:46px;border-radius:10px;background:#e0e7ff;display:flex;align-items:center;justify-content:center;font-weight:900;color:#3730a3;transition:.15s}
+.wkt .w.on .dot{background:#4f46e5;color:#fff;transform:translateY(-5px)}
+.wkt .w .lb{font-size:14px;color:#64748b;margin-top:4px}
 .l3{position:absolute;left:5%;bottom:10%;display:flex;transform:translateX(-120%);transition:transform .6s cubic-bezier(.2,.9,.3,1.2)}
 .l3.on{transform:none}
 .l3 .a{background:#f97316;color:#fff;font-weight:900;padding:6px 12px;font-size:15px}
@@ -1132,6 +1132,49 @@ input[type=range]{width:100%;accent-color:#6366f1}
 .ckr b{font-size:15.5px}
 .cp .cpb{position:absolute;right:10px;top:10px}
 .steps .ib{width:36px;height:32px;padding:0;justify-content:center;font-size:14px}
+/* 14주차 트레일러 보강 장 (n14-) */
+.n14-talk{cursor:pointer;text-align:left;border:2px solid #e2e8f0;background:#fff;border-radius:16px;padding:12px 14px;transition:all .2s}
+.n14-talk:hover{border-color:#a5b4fc}
+.n14-talk.on{border-color:#6366f1;background:#eef2ff;box-shadow:0 8px 20px rgba(99,102,241,.15)}
+.n14-talk .y{font-size:12px;font-weight:900;color:#fff;background:#0f172a;border-radius:999px;padding:2px 9px;display:inline-block;margin-bottom:6px}
+.n14-talk .t{font-weight:900;font-size:15px;line-height:1.35;color:#0f172a}
+.n14-talk .s{font-size:13px;color:#64748b;margin-top:4px}
+.n14-q{font-size:15px;color:#4338ca;background:#eef2ff;border-left:4px solid #6366f1;border-radius:8px;padding:10px 12px;font-weight:700;line-height:1.45}
+.n14-store{background:#16202d;border-radius:18px;padding:14px;color:#c7d5e0;box-shadow:0 18px 40px rgba(15,23,42,.25)}
+.n14-store .crumb{font-size:12px;color:#8f98a0;margin-bottom:6px}
+.n14-store .gt{font-size:22px;font-weight:900;color:#fff;margin-bottom:8px}
+.n14-vid{position:relative;border-radius:8px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.n14-vid canvas{width:100%;height:100%;display:block}
+.n14-mute{position:absolute;left:10px;bottom:28px;background:rgba(0,0,0,.6);color:#fff;border-radius:8px;padding:4px 9px;font-size:13px;font-weight:800}
+.n14-prog{position:absolute;left:0;right:0;bottom:0;height:18px;background:rgba(0,0,0,.65)}
+.n14-prog i{position:absolute;left:0;top:7px;height:4px;background:#66c0f4;border-radius:2px}
+.n14-prog b{position:absolute;top:0;bottom:0;border-left:2px dashed #f97316}
+.n14-prog b::after{content:'10초';position:absolute;left:4px;top:1px;font-size:11px;color:#fdba74;font-weight:900}
+.n14-side .cap{border-radius:6px;aspect-ratio:46/21;background:linear-gradient(135deg,#312e81,#0ea5e9);display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:18px;letter-spacing:.06em}
+.n14-side .tg{display:inline-block;background:#2a475e;color:#67c1f5;border-radius:4px;padding:2px 7px;font-size:12px;margin:3px 3px 0 0}
+.n14-micro{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
+.n14-micro canvas{width:100%;aspect-ratio:16/9;border-radius:6px;background:#000;display:block}
+.n14-meter{font-size:13px;color:#8f98a0;margin-top:6px}
+.n14-meter b{color:#fff}
+.n14-tl{position:relative;height:150px;margin:6px 8px 0}
+.n14-tl .ax{position:absolute;left:0;right:0;top:70px;height:4px;background:#e2e8f0;border-radius:2px}
+.n14-tl .yr{position:absolute;top:84px;font-size:12px;color:#94a3b8;font-weight:800;transform:translateX(-50%)}
+.n14-tl .ev{position:absolute;top:58px;width:28px;height:28px;border-radius:999px;transform:translateX(-50%);border:3px solid #fff;box-shadow:0 2px 8px rgba(15,23,42,.25);cursor:pointer;transition:transform .2s}
+.n14-tl .ev:hover,.n14-tl .ev.on{transform:translateX(-50%) scale(1.25)}
+.n14-tl .lb{position:absolute;font-size:12.5px;font-weight:800;color:#334155;transform:translateX(-50%);white-space:nowrap}
+.n14-gtab{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.n14-scene{position:relative;border-radius:16px;overflow:hidden;background:#0f172a;aspect-ratio:16/9}
+.n14-scene canvas{width:100%;height:100%;display:block}
+.n14-row{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:7px 0;border-bottom:1px dashed #e2e8f0;font-size:15px;line-height:1.45}
+.n14-row:last-child{border-bottom:0}
+.n14-row .k{font-weight:900;color:#64748b;font-size:13.5px;padding-top:1px}
+.n14-spk{width:52px;height:52px;border-radius:999px;border:3px solid #e2e8f0;background:#fff;font-weight:900;font-size:18px;color:#475569;cursor:pointer;transition:all .2s}
+.n14-spk.on{background:#6366f1;border-color:#6366f1;color:#fff;transform:translateY(-3px)}
+.n14-spk.done{background:#dcfce7;border-color:#22c55e;color:#15803d}
+.n14-lane{border-radius:16px;padding:12px;border:2px solid #e2e8f0;background:#fff}
+.n14-node{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px;border:2px solid #e2e8f0;background:#f8fafc;cursor:pointer;transition:all .2s;margin:3px}
+.n14-node.on{border-color:#f97316;background:#fff7ed;color:#c2410c}
+.n14-lane.dim{opacity:.35}
 
 </style>
 </head>
@@ -1202,8 +1245,8 @@ input[type=range]{width:100%;accent-color:#6366f1}
       </div>
       <div class="soft-card rounded-2xl p-5 flex flex-col" style="background:#fff7ed;border-color:#fed7aa">
         <div class="text-5xl font-black text-flame-300 mb-2">2</div>
-        <div class="text-xl font-black mb-2">트레일러 기획 보드</div>
-        <p class="text-[15px] text-slate-600 mb-4">13주차 분석을 피그잼 보드에 모아 첫 5초, 구간, 컷 목록</p>
+        <div class="text-xl font-black mb-2">트레일러 기획</div>
+        <p class="text-[15px] text-slate-600 mb-4">GDC 강연과 최근 화제작 트레일러. 각자 본 트레일러를 조 안에서 나누고 보드에 첫 5초, 구간, 컷 목록</p>
         <div class="mt-auto flex flex-wrap gap-1.5"><span class="tagchip bg-slate-100 text-slate-600 border border-slate-200">같이</span><span class="tagchip bg-dev-600 text-white">팀</span></div>
       </div>
       <div class="soft-card rounded-2xl p-5 flex flex-col" style="background:#fff7ed;border-color:#fed7aa">
@@ -1290,10 +1333,141 @@ input[type=range]{width:100%;accent-color:#6366f1}
 </section>
 <section class="slide wk" data-part="plan">
   <div class="max-w-6xl w-full">
+    <h2 class="text-4xl font-black mb-2">트레일러를 만드는 사람들이 <span class="gl" tabindex="0" data-gl="Game Developers Conference. 해마다 미국 샌프란시스코에서 열리는 게임 개발자 행사. 강연 영상과 자료는 GDC Vault 에 모입니다">GDC</span> 에서 한 이야기</h2>
+    <p class="text-lg text-slate-500 mb-4">강연 6개를 골랐어요. 카드를 누르면 강연이 말한 것과 우리 팀에 쓸 점이 나옵니다</p>
+    <div class="grid grid-cols-5 gap-4">
+      <div class="col-span-3 grid grid-cols-2 gap-2.5" id="n14talks"></div>
+      <div class="col-span-2 soft-card rounded-2xl p-5 flex flex-col" id="n14talkd"></div>
+    </div>
+    <p class="text-[13px] text-slate-400 mt-3">GDC Vault 의 강연 소개 글과 강연을 다룬 기사에서 옮겼습니다. 영어 문장은 원문 그대로입니다</p>
+  </div>
+  <script type="text/plain" id="n14talkdata">[
+  {"y":"GDC 2019","who":"Derek Lieu, 트레일러 편집자","t":"Trailer Made: What Makes a Successful and Memorable Game Trailer","q":"A trailer is the single most important marketing asset for a game.","k":"게임을 알리는 자료 가운데 트레일러가 가장 중요하다. 만드는 동안 스스로 물어볼 질문, 많은 트레일러가 빠지지만 쉽게 고칠 수 있는 실수를 다룬 강연","u":"15주차 상영에서 다른 팀이 우리 게임을 처음 보는 영상이 트레일러입니다. 강연자는 Firewatch, Dead Cells, Subnautica 트레일러를 만든 사람이에요"},
+  {"y":"GDC 2019","who":"Derek Lieu, Dana Trebella","t":"More Feelings, Fewer Features: Showcasing Your Indie Game Through Messaging and Video","q":"showcasing the feelings and experience that it evokes","k":"기능 목록 대신 그 게임이 주는 느낌과 경험을 보여 줘야 한다. 그 메시지와 Hook 을 일찍 정하면 홍보와 개발 모두에 도움이 된다","u":"'보스 3종, 판 3개' 대신 '적 사이로 아슬아슬하게 낚아채는 느낌'. 보드 ②의 핵심 재미 한 문장이 이것입니다"},
+  {"y":"GDC 2018","who":"Derek Lieu","t":"Capturing Great Footage for Game Trailers","q":"being an actor, director, and camera operator","k":"게임 화면을 녹화하는 사람은 배우, 감독, 카메라 감독을 한꺼번에 한다. 디버그 도구와 카메라 조작을 갖추면 녹화가 빠르고 다양해진다","u":"녹화용 사본에 무적, 카메라 고정 같은 디버그 키를 넣고 찍어요. 찍는 사람은 연기하듯 같은 장면을 여러 번"},
+  {"y":"GDC 2024","who":"Derek Lieu","t":"Make the Trailer Before the Game: A Marketing First Way to Prototype","q":"an effective lens through which you can assess the appeal and viability of a game idea","k":"게임을 만들기 전에 가짜 트레일러를 먼저 만들어 아이디어의 매력과 약점을 확인하는 방법. 팀이 어디에 힘을 쓸지 정하는 데 쓴다","u":"다음 프로젝트를 시작할 때 30초 트레일러 콘티부터 그려 보세요. 그 30초에 넣을 장면이 없으면 기획을 다시 봅니다"},
+  {"y":"GDC 2023","who":"Thomas Reisenegger, Future Friends Games","t":"게임 홍보 강연 (Game Developer 기사 정리)","q":"Get to the point quick and show what you have immediately.","k":"핵심부터 바로 보여 준다. 처음 보는 사람 기준으로 만든다. 처음에 로고를 늘어놓으면 보는 사람이 떠날 수 있다. 결론은 'Just show your game.'","u":"팀 로고, 학교 로고는 맨 끝에 한 번. 첫 화면은 게임 화면"},
+  {"y":"GDC 2024","who":"Adrien Marie, Dotemu 브랜드 매니저","t":"All Game Trailers are Not Created Equal","q":"optimize trailers across a variety of genres intended for different marketing beats","k":"장르마다, 홍보 시점마다 트레일러가 달라야 한다. 발표, 게임 플레이, 출시 트레일러는 하는 일이 다르다","u":"상영용 트레일러와 포트폴리오용 아카이빙 영상은 목적이 다릅니다. 같은 녹화 파일로 두 편을 따로 편집해요"}
+  ]</script>
+</section>
+<section class="slide wk" data-part="plan">
+  <div class="max-w-6xl w-full">
+    <h2 class="text-4xl font-black mb-2">상점 페이지에서 트레일러가 놓이는 자리</h2>
+    <p class="text-lg text-slate-500 mb-4">Steam 개발자 문서가 트레일러에 대해 말하는 것. 시작 장면과 소리, 글자를 바꿔 가며 재생해 보세요</p>
+    <div class="grid grid-cols-5 gap-4 items-start">
+      <div class="col-span-3">
+        <div class="n14-store">
+          <div class="crumb">모든 게임 &gt; 액션 &gt; 코인 러너</div>
+          <div class="gt">코인 러너</div>
+          <div class="grid grid-cols-5 gap-3">
+            <div class="col-span-3">
+              <div class="n14-vid"><canvas id="n14sv" width="640" height="360"></canvas><div class="n14-mute" id="n14mute"><i class="fa-solid fa-volume-xmark"></i> 소리 꺼짐</div><div class="n14-prog"><i id="n14pi"></i><b id="n14p10"></b></div></div>
+              <div class="n14-meter" id="n14meter">처음 10초 가운데 게임 화면 <b>0초</b></div>
+            </div>
+            <div class="n14-side col-span-2">
+              <div class="cap">COIN RUNNER</div>
+              <p class="text-[12.5px] mt-2 leading-snug">적 사이로 달리며 코인을 낚아채는 짧은 액션 게임</p>
+              <div class="mt-1"><span class="tg">액션</span><span class="tg">플랫포머</span><span class="tg">싱글</span></div>
+            </div>
+          </div>
+          <div class="text-[12px] text-[#8f98a0] mt-3">마이크로 트레일러: 첫 영상에서 1초짜리 6개를 자동으로 뽑아요</div>
+          <div class="n14-micro" id="n14micro"></div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 mt-3">
+          <button type="button" class="ib on" data-n14start="game">게임 화면으로 시작</button>
+          <button type="button" class="ib" data-n14start="logo">로고 6초로 시작</button>
+          <span class="w-3"></span>
+          <button type="button" class="ib" id="n14snd"><i class="fa-solid fa-volume-high"></i>소리 켜기</button>
+          <button type="button" class="ib" id="n14txt"><i class="fa-solid fa-font"></i>화면 글자 넣기</button>
+          <button type="button" class="ib ibo" id="n14play"><i class="fa-solid fa-play"></i>처음부터 재생</button>
+          <button type="button" class="ib" id="n14re"><i class="fa-solid fa-shuffle"></i>6개 다시 뽑기</button>
+        </div>
+      </div>
+      <div class="col-span-2 flex flex-col gap-2.5">
+        <div class="soft-card rounded-2xl px-4 py-2"><div class="font-black text-[15px] mb-0.5"><i class="fa-solid fa-stopwatch text-flame-600 mr-2"></i>10초가 안 될 수도</div><p class="text-[13.5px] text-slate-600">상점 페이지 맨 위가 트레일러이고, 보는 사람이 인상을 정하는 데 10초가 안 걸릴 수 있다고 해요</p></div>
+        <div class="soft-card rounded-2xl px-4 py-2"><div class="font-black text-[15px] mb-0.5"><i class="fa-solid fa-volume-xmark text-flame-600 mr-2"></i>소리 없이 본다고 생각하기</div><p class="text-[13.5px] text-slate-600">소리를 꺼도 무엇을 하는 게임인지 보여야 해요. 꼭 필요한 말은 화면 글자로</p></div>
+        <div class="soft-card rounded-2xl px-4 py-2"><div class="font-black text-[15px] mb-0.5"><i class="fa-solid fa-gamepad text-dev-600 mr-2"></i>첫 트레일러는 게임 플레이</div><p class="text-[13.5px] text-slate-600">첫 영상은 게임 플레이 위주로. 점수 같은 HUD 가 보이는 편이 좋을 때가 많다고 해요</p></div>
+        <div class="soft-card rounded-2xl px-4 py-2"><div class="font-black text-[15px] mb-0.5"><i class="fa-solid fa-film text-dev-600 mr-2"></i>1초짜리 6개는 고를 수 없음</div><p class="text-[13.5px] text-slate-600">마이크로 트레일러는 자동으로 뽑혀요. 영상 어디를 잘라도 게임 화면이어야 하는 이유</p></div>
+        <div class="soft-card rounded-2xl px-4 py-2"><div class="font-black text-[15px] mb-0.5"><i class="fa-solid fa-file-video text-dev-600 mr-2"></i>올리는 규격</div><p class="text-[13.5px] text-slate-600">1920 × 1080, 30 또는 60 fps, MP4 (H.264). 우리 내보내기 설정과 같아요</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="slide wk" data-part="plan">
+  <div class="max-w-6xl w-full">
+    <h2 class="text-4xl font-black mb-2">트레일러는 한 편이 아니라 여러 번</h2>
+    <p class="text-lg text-slate-500 mb-4">최근 GOTY 와 화제작이 영상을 낸 순서입니다. 게임을 고르고 점을 눌러 보세요</p>
+    <div class="n14-gtab" id="n14ttab"></div>
+    <div class="soft-card rounded-2xl p-5">
+      <div class="n14-tl" id="n14tl"></div>
+      <div class="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 min-h-[86px]" id="n14tld"></div>
+    </div>
+    <div class="grid grid-cols-4 gap-2.5 mt-3">
+      <div class="soft-card rounded-2xl px-4 py-3"><div class="font-black text-[15px]">발표 트레일러</div><p class="text-[13.5px] text-slate-600">무엇을 하는 게임인지. 처음 알리는 영상</p></div>
+      <div class="soft-card rounded-2xl px-4 py-3"><div class="font-black text-[15px]">게임 플레이 트레일러</div><p class="text-[13.5px] text-slate-600">어떻게 하는지. 조작과 판을 길게</p></div>
+      <div class="soft-card rounded-2xl px-4 py-3"><div class="font-black text-[15px]">출시 트레일러</div><p class="text-[13.5px] text-slate-600">언제, 어디서 할 수 있는지</p></div>
+      <div class="soft-card rounded-2xl px-4 py-3" style="background:#fff7ed;border-color:#fed7aa"><div class="font-black text-[15px]">우리 15주차 상영</div><p class="text-[13.5px] text-slate-600">발표와 출시를 한 편에. 게임 이름과 팀 이름으로 끝</p></div>
+    </div>
+  </div>
+  <script type="text/plain" id="n14tldata">{
+  "Astro Bot":{"c":"#3b82f6","g":"3D 플랫포머, 2024 GOTY","ev":[
+    ["2024-05","발표 트레일러","2024년 5월 30일 State of Play 맨 마지막 순서로 공개. 약 3분. 떠 있는 PlayStation 컨트롤러가 제트기로 바뀌어 날아가는 장면으로 시작해 사막 섬, 바닷속, 화산으로 세계를 넘겨요"],
+    ["2024-06","예약 시작","6월 7일 예약 시작. 은하 6개, 판 80개 넘게라는 숫자를 함께 알렸어요"],
+    ["2024-09","출시","2024년 9월 6일 PS5 로 출시"],
+    ["2024-12","GOTY","2024 The Game Awards 올해의 게임"]]},
+  "It Takes Two":{"c":"#ec4899","g":"2인 협동, 2021 GOTY","ev":[
+    ["2020-06","첫 공개","2020년 6월 처음 공개"],
+    ["2020-12","게임 플레이 트레일러","2020 The Game Awards 에서 공개. 인형이 된 부부와 소리치는 책 Dr. Hakim, 둘이 함께 넘는 장애물 코스와 퍼즐. 웃긴 장면이 많아요"],
+    ["2021-02","해설 트레일러","출시 전에 공개. 감독이 직접 해설하며 자석 퍼즐, 시간 조작 판, 다람쥐와 말벌의 전투, 미니 게임을 보여 줘요"],
+    ["2021-03","출시","2021년 3월 26일 출시. 친구 한 명은 무료로 함께 하는 Friend Pass"],
+    ["2021-12","GOTY","2021 The Game Awards 올해의 게임"]]},
+  "Clair Obscur: Expedition 33":{"c":"#a855f7","g":"RPG, 2025 GOTY","ev":[
+    ["2024-06","발표 트레일러","2024년 6월 Xbox Games Showcase 에서 공개. 턴제 전투에 실시간 반응을 섞은 전투와 벨 에포크풍 세계를 보여 줬어요"],
+    ["2025-04","출시","2025년 출시"],
+    ["2025-12","GOTY, 9관왕","2025 The Game Awards 올해의 게임. 9개 부문으로 이 시상식 역대 최다 수상"]]},
+  "Black Myth: Wukong":{"c":"#f59e0b","g":"액션, 2024","ev":[
+    ["2020-08","13분 게임 플레이 공개","2020년 8월 20일 유튜브에 13분짜리 실제 플레이 영상. 하루 만에 유튜브 42만 6천 회, 다시 올린 영상까지 300만 회 가까이, Bilibili 1,100만 회 넘게"],
+    ["2020-08","개발자 반응","대표가 '최고의 결과물은 아니다'라며 프레임 저하 같은 단점을 직접 짚었어요. 함께 일할 사람을 모으려는 영상이기도 했다고"],
+    ["2024-08","출시","2024년 8월 20일 출시"]]},
+  "Dave the Diver":{"c":"#06b6d4","g":"어드벤처 경영, 2023","ev":[
+    ["2023-03","행사 트레일러","2023년 3월 Future Games Show. 바다에 잠수해 잡은 물고기로 초밥 가게를 운영하는 두 가지 일을 보여 줘요"],
+    ["2023-06","출시일 트레일러","6월 9일 공개. 해설 목소리가 새 장, 새 바다, 새 물고기와 도구를 소개"],
+    ["2023-06","정식 출시","2023년 6월 28일 1.0 출시"]]},
+  "Lethal Company":{"c":"#ef4444","g":"협동 호러, 2023","ev":[
+    ["2023-10","얼리 액세스","2023년 가을 얼리 액세스 출시"],
+    ["2023-12","클립으로 퍼짐","트레일러보다 플레이어가 올린 짧은 영상으로 퍼졌어요. PC Gamer 는 이 게임을 '웃긴 클립을 만들어 내는 기계'라고 불렀어요. 가까이 있어야 들리는 음성 채팅이 소리치는 장면을 만들어요"]]}
+  }</script>
+</section>
+<section class="slide wk" data-part="plan">
+  <div class="max-w-6xl w-full">
+    <h2 class="text-4xl font-black mb-2">장르별 트레일러 분석 예시</h2>
+    <p class="text-lg text-slate-500 mb-3">최근 5년 화제작 6편. 장르를 누르면 그 트레일러가 무엇을 앞세웠는지와 같은 장르 팀이 가져올 것이 나와요</p>
+    <div class="n14-gtab" id="n14gtab"></div>
+    <div class="grid grid-cols-5 gap-4 items-start">
+      <div class="col-span-2">
+        <div class="n14-scene"><canvas id="n14gc" width="640" height="360"></canvas></div>
+        <p class="text-[13px] text-slate-500 mt-2" id="n14gcap"></p>
+      </div>
+      <div class="col-span-3 soft-card rounded-2xl px-5 py-3" id="n14gd"></div>
+    </div>
+    <p class="text-[13px] text-slate-400 mt-2">기사에서 확인한 내용만 적었습니다. 몇 초에 무엇이 나오는지는 영상을 틀어 놓고 팀이 직접 셉니다</p>
+  </div>
+  <script type="text/plain" id="n14gdata">[
+  {"g":"3D 플랫포머","n":"Astro Bot (2024 GOTY)","v":"발표 트레일러, 약 3분, 2024 State of Play 마지막 순서","o":"떠 있는 컨트롤러가 제트기로 바뀌어 날아감. 첫 장면부터 이 게임만의 장난감 같은 세계","s":"사막 섬 → 바닷속 → 화산 → 다른 게임 캐릭터 카메오. 세계를 짧게 계속 넘김","h":"숫자로 크기를 알림 (은하 6개, 판 80개 넘게)","t":"판이 여러 개라면 판마다 가장 다른 장면 하나씩 빠르게. 같은 판은 두 번 넣지 않기","cap":"세계가 짧게 바뀌는 리듬"},
+  {"g":"2인 협동","n":"It Takes Two (2021 GOTY)","v":"게임 플레이 트레일러, 2020 The Game Awards","o":"인형이 된 부부와 소리치는 책 Dr. Hakim. 이야기의 문제를 웃긴 장면 하나로","s":"둘이 함께 넘는 장애물 코스, 퍼즐, 쫓기는 장면","h":"웃음 (슬랩스틱). 두 사람이 동시에 하는 장면을 화면 둘로 나눠 보여 줌","t":"협동 게임은 두 사람이 서로 돕는 순간을 한 컷에. 혼자 하는 장면만 넣으면 협동이 안 보여요","cap":"화면 둘, 두 사람이 함께"},
+  {"g":"액션","n":"Black Myth: Wukong (2024)","v":"첫 공개 게임 플레이 영상 13분, 2020년 8월 유튜브","o":"화려한 편집 대신 실제 플레이","s":"전투, 작은 움직임에 반응하는 캐릭터, 끝의 큰 전투","h":"꾸미지 않은 긴 플레이. 개발자가 단점도 솔직하게 밝힘","t":"보스전은 가장 아슬아슬한 순간을 고르고, 결과는 보여 주지 않고 끊기. 실제 플레이 화면이 가장 강한 재료","cap":"보스 앞에서 피하고 치기"},
+  {"g":"RPG","n":"Clair Obscur: Expedition 33 (2025 GOTY)","v":"발표 트레일러, 2024 Xbox Games Showcase","o":"벨 에포크풍 세계와 전투","s":"턴제 전투에 실시간 반응(피하기, 막기)을 섞은 전투","h":"다른 RPG 와 다른 전투 규칙 하나를 앞세움","t":"우리 게임만의 규칙 하나를 정해 그 장면을 크게. 메뉴 화면은 짧게","cap":"차례 전투 + 반응 타이밍"},
+  {"g":"어드벤처 경영","n":"Dave the Diver (2023)","v":"행사 트레일러 (2023 Future Games Show), 출시일 트레일러 (해설 목소리)","o":"바다에 잠수","s":"잠수로 물고기 잡기 ↔ 초밥 가게 운영. 하는 일 2가지를 번갈아","h":"해설 목소리가 새 장, 바다, 물고기, 도구를 소개","t":"하는 일이 2가지라면 번갈아 붙여 이어지는 고리를 보여 주기 (잡기 → 팔기 → 더 깊이)","cap":"잡기와 팔기를 번갈아"},
+  {"g":"협동 호러","n":"Lethal Company (2023)","v":"트레일러보다 플레이어 클립으로 퍼짐 (TikTok 등)","o":"어둠 속 손전등, 친구들의 비명","s":"가까이 있어야 들리는 음성 채팅이 만드는 웃긴 장면","h":"PC Gamer 표현으로 '웃긴 클립을 만들어 내는 기계'","t":"우리 게임에서 사람들이 웃거나 소리친 순간(알파, 베타 테스트 날)을 세로 짧은 클립으로도 따로 남기기","cap":"어둠, 손전등, 세로 클립"}
+  ]</script>
+</section>
+<section class="slide wk" data-part="plan">
+  <div class="max-w-6xl w-full">
   <h2 class="text-4xl font-black mb-2">피그잼 기획 보드 생김새</h2>
-  <p class="text-lg text-slate-500 mb-4">우리 분반 보드의 우리 조 칸에 씁니다. 칸을 누르면 무엇을 쓰는지 나와요. 맨 왼쪽 회색 칸이 예시 (코인 러너)입니다.</p>
+  <p class="text-lg text-slate-500 mb-4">우리 분반 보드의 우리 조 칸에 씁니다. 칸을 누르면 무엇을 쓰는지 나와요. ⓪ 조 토의부터 시작하고, 맨 왼쪽 회색 칸이 예시 (코인 러너)입니다.</p>
   <div class="bm" data-bm="1">
-    <div class="blk on" style="background:#fef3c7" data-i="0">① 각자 고른 장면 모으기<small>팀원마다 메모 4장</small><span class="mstk"></span><span class="mstk"></span><span class="mstk"></span></div>
+    <div class="blk on" style="background:#e0f2fe" data-i="0">⓪ 각자 본 트레일러 공유<small>조 토의, 메모 4장 + 토의 4가지</small><span class="mstk"></span><span class="mstk"></span></div>
+    <div class="blk" style="background:#fef3c7" data-i="0">① 각자 고른 장면 모으기<small>팀원마다 메모 4장</small><span class="mstk"></span><span class="mstk"></span><span class="mstk"></span></div>
     <div class="blk" style="background:#fef3c7" data-i="1">② 트레일러 한 줄 정하기<small>메모 5장</small><span class="mstk"></span><span class="mstk"></span></div>
     <div class="blk" style="background:#fee2e2" data-i="2">③ 구간 나누기<small><span class="gl" tabindex="0" data-gl="영상 맨 앞 3 ~ 5초. 보는 사람이 계속 볼지 정하는 장면">Hook</span> 부터 제목까지 5구간</small><span class="mstk"></span><span class="mstk"></span><span class="mstk"></span></div>
     <div class="blk" style="background:#ffedd5" data-i="3">④ 컷 목록<small>표, 한 줄에 컷 하나</small></div>
@@ -1304,6 +1478,7 @@ input[type=range]{width:100%;accent-color:#6366f1}
   </div>
   <div class="soft-card rounded-2xl p-5 card detail" id="bmd" style="min-height:96px"></div>
   <script type="text/plain" id="bmdata">[
+  "수업의 첫 팀 토의. 13주차 개인 과제로 본 트레일러를 한 사람씩 소개하고 메모 4장 (게임, 트레일러 종류, 첫 5초 또는 기억에 남는 장면, 가져올 것)을 채웁니다. 다 듣고 토의 4가지에 팀 답을 붙여요.",
   "13주차 개인 과제의 [우리 팀에 적용할 것] 4칸 (첫 5초 장면, 찍어 둘 장면, 따라 할 편집, 하지 않을 것)을 팀원마다 메모에 옮깁니다.",
   "①을 보고 팀이 하나로 정합니다. 핵심 재미 한 문장, 첫 5초 장면, 길이, 음악 분위기, 마지막 한 줄 문구.",
   "구간 막대 아래에 컷을 메모로 붙입니다. 컷 하나에 메모 하나. Hook, 핵심 조작, 넓히기, 클라이맥스, 제목.",
@@ -1315,6 +1490,33 @@ input[type=range]{width:100%;accent-color:#6366f1}
   ]</script>
 
   </div>
+</section>
+<section class="slide wk" data-part="plan">
+  <div class="max-w-6xl w-full">
+    <div class="flex items-center gap-3 mb-2"><span class="tagchip bg-dev-600 text-white">팀 활동</span><span class="tagchip bg-slate-100 text-slate-600 border border-slate-200">보드 ⓪</span></div>
+    <h2 class="text-4xl font-black mb-2">조 안에서 먼저 나눠요</h2>
+    <p class="text-lg text-slate-500 mb-4">13주차 개인 과제로 각자 본 같은 장르 트레일러를 한 사람씩 소개합니다. 팀 노트북으로 그 트레일러를 같이 틀어 놓고 이야기해요</p>
+    <div class="grid grid-cols-5 gap-4 items-start">
+      <div class="col-span-3 soft-card rounded-2xl p-5">
+        <div class="font-black mb-2">소개 차례 <span class="text-[13px] text-slate-400 font-bold ml-1">번호를 누르면 그 사람 차례</span></div>
+        <div class="flex gap-2 mb-4" id="n14spk"></div>
+        <div id="n14spkd"></div>
+      </div>
+      <div class="col-span-2">
+        <div class="soft-card rounded-2xl p-4">
+          <div class="font-black mb-2">다 들은 뒤 팀 토의 <span class="cnt font-black text-green-600" data-cnt="n14q">0</span> / 4</div>
+          <div class="ck13 ck14 one" data-chk="n14q">
+            <div class="ckr"><span class="bx"></span><b>토의 1 다섯 편에 공통으로 있던 것</b></div>
+            <div class="ckr"><span class="bx"></span><b>토의 2 우리 게임에 있는 것과 없는 것</b></div>
+            <div class="ckr"><span class="bx"></span><b>토의 3 따라 하기 어려운 것 (컷신, 성우, 큰 예산)</b></div>
+            <div class="ckr"><span class="bx"></span><b>토의 4 가장 참고할 트레일러 하나와 이유</b></div>
+          </div>
+        </div>
+        <div class="soft-card rounded-2xl px-5 py-3 mt-2.5"><div class="font-black mb-0.5">과제를 못 낸 사람</div><p class="text-[14.5px] text-slate-600">앞 장의 장르별 예시에서 우리 장르와 가까운 것 하나를 골라 그 트레일러로 소개해요</p></div>
+      </div>
+    </div>
+  </div>
+  <script type="text/plain" id="n14spkdata">["우리 게임에도 그런 장면이 있나요?","그 장면을 우리는 어떻게 찍을 수 있을까요?","소리를 꺼도 무슨 게임인지 알 수 있었나요?","로고나 게임 이름은 언제 나왔나요?","그 트레일러에서 빼고 싶은 것은?"]</script>
 </section>
 <section class="slide wk" data-part="plan">
   <div class="max-w-6xl w-full">
@@ -1614,6 +1816,45 @@ input[type=range]{width:100%;accent-color:#6366f1}
 </section>
 <section class="slide wk" data-part="arc">
   <div class="max-w-6xl w-full">
+    <h2 class="text-4xl font-black mb-2">알리는 영상과 남기는 영상, 가는 곳이 달라요</h2>
+    <p class="text-lg text-slate-500 mb-4">위는 사람을 모으는 길, 아래는 남겨 두는 길입니다. 칸을 누르면 무엇을 어디에 두는지 나와요</p>
+    <div class="grid grid-cols-5 gap-4 items-start">
+      <div class="col-span-3 flex flex-col gap-2.5" id="n14lanes">
+        <div class="n14-lane" data-lane="p"><div class="font-black text-flame-600 mb-1"><i class="fa-solid fa-bullhorn mr-2"></i>홍보: 처음 보는 사람에게</div>
+          <span class="n14-node" data-k="0"><i class="fa-solid fa-film"></i>트레일러</span><i class="fa-solid fa-arrow-right text-slate-300"></i>
+          <span class="n14-node" data-k="1"><i class="fa-solid fa-store"></i>게임 페이지 맨 위</span>
+          <span class="n14-node" data-k="2"><i class="fa-solid fa-mobile-screen"></i>세로 짧은 클립</span>
+          <span class="n14-node" data-k="3"><i class="fa-solid fa-display"></i>15주차 상영</span></div>
+        <div class="n14-lane" data-lane="a"><div class="font-black text-dev-600 mb-1"><i class="fa-solid fa-box-archive mr-2"></i>아카이빙: 나중에 다시 볼 사람에게</div>
+          <span class="n14-node" data-k="4"><i class="fa-solid fa-video"></i>아카이빙 영상</span>
+          <span class="n14-node" data-k="5"><i class="fa-solid fa-file-zipper"></i>마지막 빌드 zip</span>
+          <span class="n14-node" data-k="6"><i class="fa-solid fa-folder-open"></i>과정 자료와 출처 목록</span><i class="fa-solid fa-arrow-right text-slate-300"></i>
+          <span class="n14-node" data-k="7"><i class="fa-solid fa-id-card"></i>개인 포트폴리오</span>
+          <span class="n14-node" data-k="8"><i class="fa-solid fa-hard-drive"></i>팀 드라이브 폴더</span></div>
+        <div class="soft-card rounded-2xl px-5 py-3 min-h-[92px]" id="n14laned"></div>
+      </div>
+      <div class="col-span-2 flex flex-col gap-2.5">
+        <div class="font-black text-slate-500 text-[14px]">GDC 의 게임 보존 강연에서</div>
+        <div class="soft-card rounded-2xl px-5 py-3"><div class="font-black mb-0.5">Jason Scott, Internet Archive (GDC 2015)</div><p class="n14-q mb-1">"Please save your history"</p><p class="text-[14px] text-slate-600">평범한 메모도 나중에는 역사 자료가 된다. 온라인 게임은 서버가 꺼지면 사라진다</p></div>
+        <div class="soft-card rounded-2xl px-5 py-3"><div class="font-black mb-0.5">Garrett Fredley, EA (GDC 2019)</div><p class="text-[14px] text-slate-600">문서를 남기고 버전 관리를 쓰는 습관이 있어야 다 만든 뒤 '보관된 상태'로 정리할 수 있다</p></div>
+        <div class="soft-card rounded-2xl px-5 py-3"><div class="font-black mb-0.5">Frank Cifaldi, Digital Eclipse (GDC 2019)</div><p class="text-[14px] text-slate-600">직업이 무엇이든 게임 역사를 지키는 데 할 수 있는 일이 있다</p></div>
+      </div>
+    </div>
+  </div>
+  <script type="text/plain" id="n14lanedata">[
+  "트레일러: 30 ~ 60초. 처음 보는 사람이 끝까지 보고 '해 보고 싶다'가 목표. 게임 이름과 팀 이름으로 끝내요.",
+  "itch.io 같은 게임 페이지를 만든다면 트레일러를 맨 위에. 빌드 zip 을 올리고 스크린샷 몇 장을 함께 둡니다.",
+  "Lethal Company 처럼 웃기거나 놀란 한 장면을 세로로 짧게. 테스트 날 반응이 좋았던 장면이 후보예요.",
+  "15주차에 분반이 함께 봅니다. 같은 영상이 포트폴리오 맨 위에도 들어가요.",
+  "아카이빙 영상: 3 ~ 5분. 무엇을, 어떻게, 누가 만들었는지. 포트폴리오에서 '이 팀에서 나는 무엇을 했나'의 증거.",
+  "다른 컴퓨터에서 압축을 풀고 끝까지 되는 빌드. 몇 년 뒤에도 다시 해 볼 수 있는 유일한 형태예요.",
+  "기획 문서, 보드 캡처, 알파와 베타 기록, 버그 시트, 출처 목록. 아카이빙 영상의 재료이면서 그 자체로 남길 자료.",
+  "트레일러는 맨 위, 아카이빙 영상은 그 아래, 내가 맡은 일은 아카이빙 영상의 '누가 무엇을' 칸 그대로.",
+  "팀 드라이브 폴더 하나에 1_찍은것부터 5_내보낸것까지. 학기가 끝나도 지우지 않습니다."
+  ]</script>
+</section>
+<section class="slide wk" data-part="arc">
+  <div class="max-w-6xl w-full">
   <h2 class="text-4xl font-black mb-2">아카이빙 영상 7칸</h2>
   <p class="text-lg text-slate-500 mb-4">4분짜리 예입니다. 막대 너비가 길이예요. 칸을 누르면 무엇을, 어떻게 넣는지 나옵니다.</p>
   <div class="abar" id="abar">
@@ -1689,7 +1930,7 @@ input[type=range]{width:100%;accent-color:#6366f1}
   <div class="max-w-6xl w-full">
   <h2 class="text-4xl font-black mb-2">한 학기 자료는 이미 있습니다</h2>
   <p class="text-lg text-slate-500 mb-4">주차를 누르면 그때 남긴 자료와 쓰는 법이 나옵니다. 3_과정자료 폴더로 모아요.</p>
-  <div class="wk" id="wk">
+  <div class="wkt" id="wk">
     <div class="w on" data-i="0"><div class="dot">5</div><div class="lb">개인 기획</div></div>
     <div class="w" data-i="1"><div class="dot">6 ~ 7</div><div class="lb">팀 구성, 협업</div></div>
     <div class="w" data-i="2"><div class="dot">8</div><div class="lb">중간발표</div></div>
@@ -2413,6 +2654,153 @@ document.querySelectorAll('.cp').forEach(p=>{const b=p.querySelector('.cpb');b.o
  const done=()=>{b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1500);};
  if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,()=>{fb(t);done();});else{fb(t);done();}};});
 function fb(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();}
+})();
+
+// ---- 14주차 트레일러 보강 장 (n14)
+(function(){
+const $=id=>document.getElementById(id);
+const JS=id=>JSON.parse($(id).textContent);
+const secOf=el=>el.closest('section');
+const activeOf=el=>secOf(el).classList.contains('active');
+
+/* GDC 강연 카드 */
+(function(){
+  const box=$('n14talks'),det=$('n14talkd');if(!box)return;const D=JS('n14talkdata');
+  box.innerHTML=D.map((d,i)=>'<button type="button" class="n14-talk" data-i="'+i+'"><span class="y">'+d.y+'</span><div class="t">'+d.t+'</div><div class="s">'+d.who+'</div></button>').join('');
+  function show(i){const d=D[i];box.querySelectorAll('.n14-talk').forEach((b,k)=>b.classList.toggle('on',k===i));
+    det.innerHTML='<div class="text-[13px] font-black text-slate-400 mb-1">'+d.y+', '+d.who+'</div><p class="n14-q mb-3">"'+d.q+'"</p><div class="font-black text-[15px] mb-1">강연이 말한 것</div><p class="text-[15px] text-slate-600 mb-3">'+d.k+'</p><div class="mt-auto rounded-xl px-4 py-3" style="background:#fff7ed;border:1.5px solid #fed7aa"><div class="font-black text-flame-700 text-[14px] mb-0.5">우리 팀에</div><p class="text-[15px] text-slate-700">'+d.u+'</p></div>';}
+  box.querySelectorAll('.n14-talk').forEach((b,i)=>b.onclick=()=>show(i));show(0);
+})();
+
+/* 코인 러너 장면 그리기 (상점 페이지 시뮬레이션과 마이크로 트레일러가 같이 씀) */
+const VLEN=30;
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function drawRunner(c,t,mode,txt){
+  const W=c.canvas.width,H=c.canvas.height;c.save();c.textAlign='center';c.textBaseline='middle';
+  if(t>=27){c.fillStyle='#0f172a';c.fillRect(0,0,W,H);c.fillStyle='#fde047';c.font='900 '+(H*.15)+'px Pretendard,sans-serif';c.fillText('COIN RUNNER',W/2,H*.42);c.fillStyle='#fff';c.font='800 '+(H*.065)+'px Pretendard,sans-serif';c.fillText('지금 플레이  |  팀 코인',W/2,H*.62);c.restore();return 'title';}
+  if(mode==='logo'&&t<6){const k=Math.floor(t/2);c.fillStyle=k===1?'#f8fafc':'#000';c.fillRect(0,0,W,H);c.fillStyle=k===1?'#334155':'#e2e8f0';c.font='900 '+(H*.09)+'px Pretendard,sans-serif';
+    c.fillText(['TEAM COIN','○○대학교 게임 개발 실습','PRESENTS'][k],W/2,H/2);c.globalAlpha=Math.min(1,(t%2)*2);c.restore();return 'logo';}
+  const g=mode==='logo'?t-6:t;const sc=Math.floor(g/2.5)%4;
+  const sky=[['#60a5fa','#bfdbfe'],['#1e1b4b','#4338ca'],['#f97316','#fde68a'],['#3b0764','#7e22ce']][sc];
+  const gr=c.createLinearGradient(0,0,0,H);gr.addColorStop(0,sky[0]);gr.addColorStop(1,sky[1]);c.fillStyle=gr;c.fillRect(0,0,W,H);
+  c.fillStyle=sc===1?'#1e3a8a':'#22c55e';c.fillRect(0,H*.72,W,H*.28);
+  if(sc===2){c.fillStyle='#78350f';for(let i=0;i<3;i++){const x=((i*W/3)-(g*90)%(W/3)+W)%W;rr(c,x,H*(.52+.06*Math.sin(g*2+i)),W*.16,H*.05,6);c.fill();}}
+  const ox=(g*140)%W;
+  for(let i=0;i<6;i++){const x=(i*W/6-ox+W*2)%W,y=H*(.45+.08*Math.sin(i*1.7));c.fillStyle='#facc15';c.beginPath();c.arc(x,y,H*.03,0,7);c.fill();}
+  for(let i=0;i<3;i++){const x=(i*W/3+W*.2-ox*1.2+W*3)%W;c.fillStyle='#7c3aed';rr(c,x,H*.62,H*.09,H*.1,6);c.fill();}
+  if(sc===3){const bx=W*.72,by=H*.3+Math.sin(g*3)*8;c.fillStyle='#581c87';rr(c,bx,by,H*.32,H*.36,18);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(bx+H*.1,by+H*.12,8,0,7);c.arc(bx+H*.22,by+H*.12,8,0,7);c.fill();}
+  const bxp=W*.3,byp=H*.6-Math.abs(Math.sin(g*3.2))*H*.22;c.fillStyle='#ef4444';c.beginPath();c.arc(bxp,byp,H*.06,0,7);c.fill();c.fillStyle='rgba(255,255,255,.6)';c.beginPath();c.arc(bxp-H*.02,byp-H*.02,H*.018,0,7);c.fill();
+  c.fillStyle='#fff';c.font='800 '+(H*.05)+'px Pretendard,sans-serif';c.textAlign='left';c.fillText('SCORE '+(1200+Math.floor(g*37))+'  ♥♥♥',W*.03,H*.07);
+  if(txt){const w=g<2?'':g<5?'달리고':g<8?'피하고':g<11?'낚아채라':'';if(w){c.textAlign='center';c.font='900 '+(H*.13)+'px Pretendard,sans-serif';c.lineWidth=8;c.strokeStyle='rgba(0,0,0,.55)';c.strokeText(w,W/2,H*.3);c.fillStyle='#fff';c.fillText(w,W/2,H*.3);}}
+  c.restore();return 'game';
+}
+
+/* 상점 페이지 시뮬레이션 */
+(function(){
+  const cv=$('n14sv');if(!cv)return;const c=cv.getContext('2d');
+  let mode='game',txt=false,snd=false,t0=performance.now(),last=-1,ac=null;
+  const pi=$('n14pi'),p10=$('n14p10'),meter=$('n14meter'),mute=$('n14mute');p10.style.left=(10/VLEN*100)+'%';
+  function beep(f,d,v){if(!snd)return;ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),gn=ac.createGain();o.frequency.value=f;o.type='square';gn.gain.value=v||.04;o.connect(gn);gn.connect(ac.destination);o.start();gn.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.stop(ac.currentTime+d);}
+  function gameSecIn10(){return mode==='logo'?4:10;}
+  function frame(now){
+    if(activeOf(cv)){const t=((now-t0)/1000)%VLEN;const kind=drawRunner(c,t,mode,txt);pi.style.width=(t/VLEN*100)+'%';
+      const seen=Math.min(t,10),gs=mode==='logo'?Math.max(0,Math.min(seen,10)-6):seen;
+      meter.innerHTML='처음 10초 가운데 게임 화면 <b>'+Math.floor(gs)+'초</b>'+(t>=10?' / 10초':'');
+      const beat=Math.floor(t*2);if(beat!==last){last=beat;if(kind==='game'){beep(beat%2?220:110,.12,.05);if(beat%3===0)beep(1320,.18,.03);}else if(kind==='title'&&beat%4===0)beep(660,.4,.04);}}
+    requestAnimationFrame(frame);}
+  requestAnimationFrame(frame);
+  const micro=$('n14micro');
+  function pick(){micro.innerHTML='';const ts=[];while(ts.length<6){const x=Math.random()*VLEN;if(ts.every(y=>Math.abs(y-x)>1.5))ts.push(x);}ts.sort((a,b)=>a-b);
+    ts.forEach(x=>{const m=document.createElement('canvas');m.width=192;m.height=108;micro.appendChild(m);drawRunner(m.getContext('2d'),x,mode,txt);});}
+  pick();
+  document.querySelectorAll('[data-n14start]').forEach(b=>b.onclick=()=>{mode=b.dataset.n14start;document.querySelectorAll('[data-n14start]').forEach(x=>x.classList.toggle('on',x===b));t0=performance.now();pick();});
+  $('n14snd').onclick=()=>{snd=!snd;$('n14snd').classList.toggle('on',snd);$('n14snd').innerHTML=snd?'<i class="fa-solid fa-volume-xmark"></i>소리 끄기':'<i class="fa-solid fa-volume-high"></i>소리 켜기';mute.innerHTML=snd?'<i class="fa-solid fa-volume-high"></i> 소리 켜짐':'<i class="fa-solid fa-volume-xmark"></i> 소리 꺼짐';};
+  $('n14txt').onclick=()=>{txt=!txt;$('n14txt').classList.toggle('on',txt);pick();};
+  $('n14play').onclick=()=>{t0=performance.now();};
+  $('n14re').onclick=pick;
+})();
+
+/* 홍보 시점 타임라인 */
+(function(){
+  const tl=$('n14tl');if(!tl)return;const D=JS('n14tldata'),tabs=$('n14ttab'),det=$('n14tld');
+  const mo=s=>{const [y,m]=s.split('-').map(Number);return y*12+m-1;};
+  const names=Object.keys(D);
+  tabs.innerHTML=names.map((n,i)=>'<button type="button" class="ib" data-i="'+i+'">'+n+'</button>').join('');
+  const ym=s=>{const [y,m]=s.split('-').map(Number);return y+'년 '+m+'월';};
+  function showEv(g,k){const e=D[g].ev[k];tl.querySelectorAll('.ev').forEach((d,j)=>d.classList.toggle('on',j===k));
+    det.innerHTML='<div class="font-black mb-0.5"><span style="color:'+D[g].c+'">●</span> '+ym(e[0])+', '+e[1]+'</div><p class="text-[15px] text-slate-600">'+e[2]+'</p>';}
+  function show(i){const g=names[i];tabs.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===i));
+    const ms=D[g].ev.map(e=>mo(e[0])),a=Math.min(...ms)-2,b=Math.max(...ms)+2;const pos=s=>4+(mo(s)-a)/(b-a)*92;
+    let h='<div class="ax"></div>';
+    h+='<div style="position:absolute;top:118px;left:0;font-size:12.5px;color:#64748b;font-weight:800">'+D[g].g+'</div>';
+    let lastX=-99,lvl=0;
+    D[g].ev.forEach((e,k)=>{const x=pos(e[0]);lvl=(x-lastX<10)?(lvl+1)%3:0;lastX=x;const [yy,mm]=e[0].split('-').map(Number);
+      h+='<div class="ev" data-k="'+k+'" style="left:'+x+'%;background:'+D[g].c+'"></div><div class="lb" style="left:'+x+'%;top:'+(36-lvl*18)+'px">'+e[1]+'</div><div class="yr" style="left:'+x+'%;top:'+(92+(lvl%2)*14)+'px">'+yy+'.'+mm+'</div>';});
+    tl.innerHTML=h;tl.querySelectorAll('.ev').forEach((d,k)=>d.onclick=()=>showEv(g,k));showEv(g,0);}
+  tabs.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>show(i));show(0);
+})();
+
+/* 장르별 분석 */
+(function(){
+  const cv=$('n14gc');if(!cv)return;const c=cv.getContext('2d'),W=cv.width,H=cv.height;const D=JS('n14gdata'),tabs=$('n14gtab'),det=$('n14gd'),cap=$('n14gcap');let cur=0;
+  tabs.innerHTML=D.map((d,i)=>'<button type="button" class="ib" data-i="'+i+'">'+d.g+'</button>').join('');
+  const rows=[['v','영상'],['o','앞세운 장면'],['s','보여 주는 것'],['h','눈에 띄는 점'],['t','같은 장르 팀이 가져올 것']];
+  function show(i){cur=i;const d=D[i];tabs.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===i));cap.textContent='그림: '+d.cap+' (실제 영상 화면이 아니라 구조를 그린 것)';
+    det.innerHTML='<div class="text-xl font-black mb-1">'+d.n+'</div>'+rows.map(([k,l])=>'<div class="n14-row"'+(k==='t'?' style="background:#fff7ed;border-radius:10px;padding:8px 10px;border:0;margin-top:4px"':'')+'><div class="k">'+l+'</div><div>'+d[k]+'</div></div>').join('');}
+  tabs.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>show(i));show(0);
+  function txt(s,x,y,sz,col){c.fillStyle=col||'#fff';c.font='900 '+sz+'px Pretendard,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(s,x,y);}
+  const S=[
+    t=>{const w=Math.floor(t/1.6)%4;const P=[['#fde68a','#f59e0b','사막 섬'],['#0e7490','#22d3ee','바닷속'],['#7f1d1d','#f97316','화산'],['#1e1b4b','#a78bfa','우주']][w];
+      const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,P[0]);g.addColorStop(1,P[1]);c.fillStyle=g;c.fillRect(0,0,W,H);
+      for(let i=0;i<4;i++){const x=(i*190-(t*120)%190);c.fillStyle='rgba(255,255,255,.85)';rr(c,x,250-((i%2)*50),130,26,10);c.fill();}
+      const jy=200-Math.abs(Math.sin(t*3))*90;c.fillStyle='#e2e8f0';rr(c,280,jy,46,52,12);c.fill();c.fillStyle='#38bdf8';rr(c,288,jy+12,30,14,6);c.fill();
+      c.fillStyle='rgba(0,0,0,.35)';rr(c,20,20,150,34,10);c.fill();txt(P[2],95,37,18);},
+    t=>{for(let s=0;s<2;s++){const ox=s*W/2;c.fillStyle=s?'#fce7f3':'#dbeafe';c.fillRect(ox,0,W/2,H);c.fillStyle=s?'#f9a8d4':'#93c5fd';c.fillRect(ox,H*.75,W/2,H*.25);
+        const bx=ox+60+((t*60)%200);c.fillStyle=s?'#db2777':'#2563eb';rr(c,bx,H*.75-60-Math.abs(Math.sin(t*4+s))*40,36,56,10);c.fill();
+        c.fillStyle='#a16207';rr(c,ox+W/4-30,H*.75-50,60,50,6);c.fill();}
+      c.fillStyle='#0f172a';c.fillRect(W/2-3,0,6,H);txt('함께 밀어야 열리는 문',W/2,34,20,'#0f172a');},
+    t=>{const sh=(Math.floor(t*2)%3===0)?(Math.random()-.5)*10:0;c.save();c.translate(sh,0);c.fillStyle='#111827';c.fillRect(-10,0,W+20,H);
+      c.fillStyle='#374151';c.fillRect(-10,H*.78,W+20,H*.22);c.fillStyle='#7f1d1d';rr(c,W*.58,H*.18,W*.3,H*.6,30);c.fill();c.fillStyle='#fbbf24';c.beginPath();c.arc(W*.67,H*.35,9,0,7);c.arc(W*.79,H*.35,9,0,7);c.fill();
+      const hx=W*.2+Math.sin(t*2.4)*W*.12;c.fillStyle='#e5e7eb';rr(c,hx,H*.56,30,62,8);c.fill();
+      if(Math.floor(t*2)%3===0){c.strokeStyle='#fde047';c.lineWidth=6;c.beginPath();c.arc(hx+40,H*.6,60,-.9,.6);c.stroke();}c.restore();},
+    t=>{c.fillStyle='#1c1917';c.fillRect(0,0,W,H);const g=c.createRadialGradient(W/2,H*.3,20,W/2,H*.3,W*.7);g.addColorStop(0,'rgba(250,204,21,.25)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+      for(let i=0;i<3;i++){c.fillStyle=['#e7e5e4','#fca5a5','#93c5fd'][i];rr(c,80+i*70,H*.5+i*14,36,62,8);c.fill();}
+      c.fillStyle='#57534e';rr(c,W*.66,H*.28,W*.2,H*.5,20);c.fill();
+      const k=(t%2)/2,r=70*(1-k)+14;c.strokeStyle='#fde047';c.lineWidth=5;c.beginPath();c.arc(W*.76,H*.52,r,0,7);c.stroke();c.strokeStyle='#fff';c.lineWidth=3;c.beginPath();c.arc(W*.76,H*.52,16,0,7);c.stroke();
+      txt(k>.75?'지금 피하기!':'차례: 공격',W/2,36,20,k>.75?'#fde047':'#e7e5e4');},
+    t=>{const up=Math.floor(t/1.8)%2===0;if(up){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0891b2');g.addColorStop(1,'#082f49');c.fillStyle=g;c.fillRect(0,0,W,H);
+        for(let i=0;i<5;i++){const x=(i*150+t*70)%(W+100)-50;c.fillStyle=['#fb923c','#facc15','#f472b6','#a3e635','#c084fc'][i];c.beginPath();c.ellipse(x,90+i*50,26,12,0,0,7);c.fill();}
+        c.fillStyle='#fde68a';rr(c,W*.45,H*.4+Math.sin(t*2)*10,40,26,8);c.fill();txt('잡기',70,34,20);}
+      else{c.fillStyle='#fef3c7';c.fillRect(0,0,W,H);c.fillStyle='#92400e';c.fillRect(0,H*.55,W,18);for(let i=0;i<4;i++){c.fillStyle='#fff';c.beginPath();c.ellipse(120+i*130,H*.5,34,14,0,0,7);c.fill();c.fillStyle=['#fb923c','#facc15','#f472b6','#a3e635'][i];c.beginPath();c.ellipse(120+i*130,H*.47,24,9,0,0,7);c.fill();}
+        for(let i=0;i<3;i++){c.fillStyle='#94a3b8';rr(c,100+i*170,H*.66,40,70,10);c.fill();}txt('팔기',70,34,20,'#92400e');}},
+    t=>{c.fillStyle='#030712';c.fillRect(0,0,W,H);for(let i=0;i<3;i++){const x=120+i*150+Math.sin(t+i)*20,y=H*.62;c.save();c.globalCompositeOperation='lighter';const g=c.createRadialGradient(x+80,y-40,5,x+80,y-40,110);g.addColorStop(0,'rgba(254,240,138,.55)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.beginPath();c.moveTo(x,y);c.lineTo(x+170,y-110);c.lineTo(x+170,y+20);c.closePath();c.fill();c.restore();
+        c.fillStyle='#f97316';rr(c,x-14,y-20,28,44,8);c.fill();}
+      if(Math.floor(t)%3===2){c.fillStyle='#e5e7eb';rr(c,W*.8,H*.3,40,120,12);c.fill();txt('으아악!',W*.45,60,30,'#fecaca');}
+      c.strokeStyle='#fff';c.lineWidth=3;rr(c,W*.36,8,W*.28,H-16,14);c.stroke();txt('클립',W*.5,H-26,14,'#fff');}
+  ];
+  function loop(now){if(activeOf(cv)){c.clearRect(0,0,W,H);S[cur](now/1000);}requestAnimationFrame(loop);}requestAnimationFrame(loop);
+})();
+
+/* 조 안 공유: 소개 차례 */
+(function(){
+  const box=$('n14spk');if(!box)return;const Q=JS('n14spkdata'),det=$('n14spkd');
+  box.innerHTML=[1,2,3,4,5].map(i=>'<button type="button" class="n14-spk">'+i+'</button>').join('');
+  const bs=[...box.children];let prev=-1;
+  const four=['게임 이름, 장르, 나온 해','트레일러 종류 (발표, 게임 플레이, 출시일)','첫 5초 또는 가장 기억에 남는 장면 (같이 틀어 보기)','우리 팀이 가져올 것 한 가지'];
+  function show(i){if(prev>=0&&prev!==i)bs[prev].classList.add('done');bs.forEach((b,k)=>b.classList.toggle('on',k===i));bs[i].classList.remove('done');prev=i;
+    det.innerHTML='<div class="text-[13px] font-black text-dev-600 mb-1">팀원 '+(i+1)+' 이 소개할 4가지 (보드 ⓪ 메모 4장)</div>'+four.map((f,k)=>'<div class="flex gap-2 items-start mb-1.5"><span class="tagchip bg-dev-50 text-dev-700 border border-dev-200" style="min-width:26px;justify-content:center">'+(k+1)+'</span><span class="text-[15.5px]">'+f+'</span></div>').join('')+
+      '<div class="rounded-xl px-4 py-3 mt-3" style="background:#fff7ed;border:1.5px solid #fed7aa"><div class="font-black text-flame-700 text-[13.5px] mb-0.5">듣는 사람이 묻기</div><div class="text-[16px] font-bold text-slate-800">'+Q[i]+'</div></div>';}
+  bs.forEach((b,i)=>b.onclick=()=>show(i));show(0);
+})();
+
+/* 홍보와 아카이빙 길 */
+(function(){
+  const box=$('n14lanes');if(!box)return;const D=JS('n14lanedata'),det=$('n14laned');
+  const ns=[...box.querySelectorAll('.n14-node')];
+  function show(k){ns.forEach(n=>n.classList.toggle('on',+n.dataset.k===k));const lane=k<4?'p':'a';
+    box.querySelectorAll('.n14-lane').forEach(l=>l.classList.toggle('dim',l.dataset.lane!==lane));det.innerHTML='<p class="text-[15.5px] text-slate-700">'+D[k]+'</p>';}
+  ns.forEach(n=>n.onclick=()=>show(+n.dataset.k));show(0);
+})();
 })();
 
 </script>
