@@ -1553,6 +1553,67 @@ input[type=range]{width:100%;accent-color:#6366f1}
 .cp{background:#fff;color:#334155;border:1.5px solid #c7d2fe;border-radius:16px;padding:0;white-space:normal;overflow:hidden;font-size:inherit;line-height:normal;max-height:none;font-family:inherit}
 .cp .cp-body{max-height:min(48vh,430px)}
 
+/* ===== 2판: 오늘 뽑는 상, 포스트모템, 폼 다섯 쪽, 기준, 표 세기 ===== */
+.n15-cat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.n15-ct{display:grid;grid-template-columns:30px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;border:2px solid #e2e8f0;background:#fff;border-radius:14px;padding:9px 12px;cursor:pointer;transition:.15s}
+.n15-ct i{grid-row:1 / 3;font-size:20px;color:#d97706;text-align:center}
+.n15-ct b{font-size:17px;font-weight:900;color:#0f172a;line-height:1.25}
+.n15-ct span{font-size:16px;color:#64748b;font-weight:700}
+.n15-ct.on{border-color:#f59e0b;background:#fffbeb}
+.n15-ct.grand{background:#0f172a;border-color:#0f172a}
+.n15-ct.grand b{color:#fff}.n15-ct.grand span{color:#cbd5e1}.n15-ct.grand i{color:#fbbf24}
+.n15-ct.grand.on{border-color:#f59e0b;box-shadow:0 0 0 3px #fde68a}
+.n15-ct.mvp{border-style:dashed}
+.n15-cd{background:#fff;border:2px solid #fde68a;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.n15-cd-h b{display:block;font-size:26px;font-weight:900;color:#0f172a;line-height:1.2}
+.n15-cd-h span{font-size:18px;font-weight:800;color:#b45309}
+.n15-cd-r{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:start}
+.n15-cd-r .n15k{font-size:16px;font-weight:900;color:#64748b;padding-top:2px}
+.n15-cd-r p{font-size:18px;color:#334155;line-height:1.5;margin:0}
+.n15-refs{display:flex;flex-wrap:wrap;gap:6px}
+.n15-ref{font-size:16px;color:#334155;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:10px;padding:3px 10px;text-decoration:none}
+a.n15-ref:hover{border-color:#6366f1;color:#4338ca}
+.n15-ref b{color:#0f172a}
+.n15-ref.none{color:#94a3b8}
+.n15-cd-s{font-size:16px;color:#64748b;line-height:1.5;margin:0;border-top:1px dashed #e2e8f0;padding-top:8px}
+
+.n15-say.big{background:#fff;border:1.5px solid #e2e8f0;border-radius:16px;padding:14px 16px}
+.n15-say.big b{display:block;font-size:19px;font-weight:900;color:#0f172a;margin-bottom:4px}
+.n15-say.big p{font-size:18px;line-height:1.7}
+.n15-pmq{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px dashed #e2e8f0}
+.n15-pmq .n15n,.n15-say .n15n{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:999px;background:#fff7ed;color:#c2410c;font-weight:900;font-size:16px;border:1.5px solid #fed7aa}
+.n15-pmq p{font-size:20px;font-weight:700;color:#0f172a;line-height:1.5;margin:0}
+
+.n15-stg{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid #e2e8f0;background:#fff;border-radius:14px;padding:8px 12px;cursor:pointer;transition:.2s}
+.n15-stg .n15n{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:999px;background:#f1f5f9;font-weight:900;font-size:16px}
+.n15-stg b{display:block;font-size:18px;font-weight:900;color:#0f172a}
+.n15-stg small{display:block;font-size:16px;color:#64748b}
+.n15-stg.on{border-color:#f97316;background:#fff7ed}
+.n15-stg.on .n15n{background:#ea580c;color:#fff}
+.n15-stg.done{opacity:.55}
+
+.n15-crit{display:flex;flex-wrap:wrap;gap:8px}
+.n15-crit span,.n15-crit button{font-size:17px;font-weight:800;border-radius:999px;padding:6px 14px;background:#eef2ff;color:#3730a3;border:1.5px solid #c7d2fe}
+.n15-crit button{cursor:pointer;background:#fff;color:#334155;border-color:#cbd5e1}
+.n15-crit button.on{background:#4f46e5;color:#fff;border-color:#4f46e5}
+
+.n15-bars{display:flex;flex-direction:column;gap:10px}
+.n15-bar{display:grid;grid-template-columns:52px 1fr 64px;align-items:center;gap:12px}
+.n15-bar .nm2{font-size:18px;font-weight:900;color:#334155}
+.n15-bar .tr{height:30px;border-radius:999px;background:#f1f5f9;overflow:hidden}
+.n15-bar .tr i{display:block;height:100%;width:0;border-radius:999px;background:#cbd5e1;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.n15-bar b{font-size:19px;font-weight:900;color:#334155;text-align:right}
+.n15-bar.win .tr i{background:linear-gradient(90deg,#f59e0b,#f97316)}
+.n15-bar.win b{color:#c2410c}
+.n15-aw .n15c{font-size:16px;color:#64748b}
+.n15-aw.mvp{border-style:dashed}
+.n15-awg .n15-aw{min-height:0}
+.n15-awg{gap:10px}
+.n15-awg .n15-aw{padding:10px 14px;gap:2px}
+.n15-awg .n15-aw .ic{width:36px;height:36px;font-size:18px}
+.n15-awg .n15-aw .n15w{min-height:40px;padding:6px 10px;margin-top:6px}
+#n15me .n15-me .n15r{padding:8px 16px}
+
 </style>
 </head>
 <body>
@@ -1602,9 +1663,9 @@ input[type=range]{width:100%;accent-color:#6366f1}
     <h1 class="text-5xl md:text-7xl font-black leading-tight mb-5">완성 게임 <span class="text-flame-600">발표</span>와 마지막 한 바퀴</h1>
     <p class="text-xl md:text-2xl text-slate-500">트레일러를 같이 보고, 서로의 완성 게임을 해 보고, <b class="text-slate-700">평가로 상</b>을 나눠요</p>
     <div class="flex flex-wrap justify-center gap-3 mt-4 text-lg md:text-xl font-bold">
-      <span class="inline-flex items-center gap-2 rounded-full px-4 py-1.5 bg-flame-50 text-flame-700 border border-flame-200"><i class="fa-solid fa-film"></i>트레일러 상영</span>
+      <span class="inline-flex items-center gap-2 rounded-full px-4 py-1.5 bg-flame-50 text-flame-700 border border-flame-200"><i class="fa-solid fa-film"></i>트레일러와 포스트모템</span>
       <span class="inline-flex items-center gap-2 rounded-full px-4 py-1.5 bg-dev-50 text-dev-700 border border-dev-200"><i class="fa-solid fa-gamepad"></i>상호 테스트와 평가</span>
-      <span class="inline-flex items-center gap-2 rounded-full px-4 py-1.5 bg-amber-50 text-amber-700 border border-amber-200"><i class="fa-solid fa-trophy"></i>시상과 회고</span>
+      <span class="inline-flex items-center gap-2 rounded-full px-4 py-1.5 bg-amber-50 text-amber-700 border border-amber-200"><i class="fa-solid fa-trophy"></i>시상</span>
     </div>
   </div>
 </section>
@@ -1612,76 +1673,110 @@ input[type=range]{width:100%;accent-color:#6366f1}
 <section class="slide wk" data-part="order">
   <div class="max-w-7xl w-full">
     <h2 class="text-4xl md:text-5xl font-black mb-3 text-center">오늘 순서</h2>
-    <p class="text-lg text-slate-500 mb-6 text-center">새로 배우는 것은 거의 없어요. 만든 것을 보여 주고, 해 보고, 평가하는 날입니다</p>
+    <p class="text-lg text-slate-500 mb-6 text-center">새로 배우는 것은 거의 없어요. 만든 것을 보여 주고, 돌아보고, 서로 해 보고, 평가하는 날입니다</p>
     <div class="grid md:grid-cols-3 gap-3">
-      <div class="soft-card rounded-2xl p-5 flex flex-col">
-        <div class="text-4xl font-black text-dev-200 mb-1">1</div>
-        <div class="text-xl font-black mb-2">자리 준비</div>
-        <p class="text-[17.5px] text-slate-600 mb-3">제출한 마지막 빌드를 두 대에 풀고 Title 화면에서 기다리기</p>
-        <div class="mt-auto flex flex-wrap gap-1.5"><span class="tagchip bg-dev-600 text-white">팀</span></div>
-      </div>
       <div class="soft-card rounded-2xl p-5 flex flex-col" style="background:#fff7ed;border-color:#fed7aa">
-        <div class="text-4xl font-black text-flame-300 mb-1">2</div>
-        <div class="text-xl font-black mb-2">트레일러 상영</div>
-        <p class="text-[17.5px] text-slate-600 mb-3">팀마다 트레일러 한 편과 한 마디. 네 편이 끝나면 트레일러 한 표</p>
-        <div class="mt-auto flex flex-wrap gap-1.5"><span class="tagchip bg-slate-100 text-slate-600 border border-slate-200">같이</span></div>
+        <div class="text-4xl font-black text-flame-300 mb-1">1</div>
+        <div class="text-xl font-black mb-2">트레일러와 포스트모템</div>
+        <p class="text-[17.5px] text-slate-600 mb-3">팀마다 트레일러 한 편, 이어서 팀원 모두가 앞에 나와 한 사람씩 두 마디</p>
+        <div class="mt-auto flex flex-wrap gap-1.5"><span class="tagchip bg-slate-100 text-slate-600 border border-slate-200">같이</span><span class="tagchip bg-dev-600 text-white">팀</span></div>
+      </div>
+      <div class="soft-card rounded-2xl p-5 flex flex-col">
+        <div class="text-4xl font-black text-dev-200 mb-1">2</div>
+        <div class="text-xl font-black mb-2">자리 준비</div>
+        <p class="text-[17.5px] text-slate-600 mb-3">12/8 에 낸 마지막 빌드를 두 대에 풀고 Title 화면에서 기다리기</p>
+        <div class="mt-auto flex flex-wrap gap-1.5"><span class="tagchip bg-dev-600 text-white">팀</span></div>
       </div>
       <div class="soft-card rounded-2xl p-5 flex flex-col" style="background:#eef2ff;border-color:#c7d2fe">
         <div class="text-4xl font-black text-dev-200 mb-1">3</div>
-        <div class="text-xl font-black mb-2">상호 테스트와 게임 평가</div>
-        <p class="text-[17.5px] text-slate-600 mb-3">13주차와 같은 자리 순환. 한 게임을 끝낼 때마다 평가 폼 하나</p>
+        <div class="text-xl font-black mb-2">상호 테스트</div>
+        <p class="text-[17.5px] text-slate-600 mb-3">13주차와 같은 자리 순환. 한 게임을 끝낼 때마다 메모 한 줄</p>
         <div class="mt-auto flex flex-wrap gap-1.5"><span class="tagchip bg-dev-600 text-white">팀</span></div>
       </div>
       <div class="soft-card rounded-2xl p-5 flex flex-col">
         <div class="text-4xl font-black text-dev-200 mb-1">4</div>
-        <div class="text-xl font-black mb-2">자기 평가와 팀원 상호 평가</div>
-        <p class="text-[17.5px] text-slate-600 mb-3">각자 휴대폰으로. 응답은 교수자만 봐요</p>
+        <div class="text-xl font-black mb-2">상호평가 폼</div>
+        <p class="text-[17.5px] text-slate-600 mb-3">베스트 게임 투표, 플레이 피드백, 자기 평가, 팀원 상호 평가를 폼 하나로</p>
         <div class="mt-auto flex flex-wrap gap-1.5"><span class="tagchip bg-slate-700 text-white">개인</span></div>
       </div>
       <div class="soft-card rounded-2xl p-5 flex flex-col" style="background:#fffbeb;border-color:#fde68a">
         <div class="text-4xl font-black text-amber-300 mb-1">5</div>
         <div class="text-xl font-black mb-2">시상</div>
-        <p class="text-[17.5px] text-slate-600 mb-3">오늘 폼에 모인 점수로 정한 상 8개</p>
+        <p class="text-[17.5px] text-slate-600 mb-3">투표로 정한 상 11개, 그리고 팀마다 최고 기여자</p>
         <div class="mt-auto flex flex-wrap gap-1.5"><span class="tagchip bg-slate-100 text-slate-600 border border-slate-200">같이</span></div>
       </div>
       <div class="soft-card rounded-2xl p-5 flex flex-col">
         <div class="text-4xl font-black text-dev-200 mb-1">6</div>
-        <div class="text-xl font-black mb-2">회고와 마지막 제출</div>
-        <p class="text-[17.5px] text-slate-600 mb-3">팀 회고 한 줄, 그리고 수업 뒤 1주일 동안 낼 것 3가지</p>
+        <div class="text-xl font-black mb-2">마지막 제출 안내</div>
+        <p class="text-[17.5px] text-slate-600 mb-3">수업 뒤 1주일 동안 낼 것 3가지</p>
         <div class="mt-auto flex flex-wrap gap-1.5"><span class="tagchip bg-flame-600 text-white">과제</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="slide wk" data-part="prep">
-  <div class="max-w-6xl w-full">
-    <div class="flex items-center gap-3 mb-2"><span class="tagchip bg-dev-600 text-white">팀 활동</span></div>
-    <h2 class="text-4xl font-black mb-2">자리 준비</h2>
-    <p class="text-lg text-slate-500 mb-4">다 된 것을 눌러 체크해요. <span class="cnt font-black text-green-600" data-cnt="p15">0</span> / 6</p>
-    <div class="g2" data-chk="p15">
-      <div class="col">
-        <div class="ckr"><span class="bx"></span><b>12/8 에 낸 마지막 빌드를 두 대에 풀어 Title 화면에 두었다</b></div>
-        <div class="ckr"><span class="bx"></span><b>마지막 빌드 zip 을 한 대에 그대로 남겨 두었다 (다시 풀 때 씀)</b></div>
-        <div class="ckr"><span class="bx"></span><b>두 대 모두 소리가 나고, 옆 자리와 겹치지 않게 크기를 맞췄다</b></div>
+<section class="slide wk" data-part="order" id="n15cat">
+  <div class="max-w-7xl w-full">
+    <h2 class="text-4xl font-black mb-2">오늘 뽑는 상</h2>
+    <p class="text-lg text-slate-500 mb-4">실제 게임 시상식의 부문 이름을 빌렸어요. 받은 상은 포트폴리오와 면접에서 그대로 말할 수 있어요. 상을 누르면 무엇을 보는지와 참고한 시상식이 나와요</p>
+    <div class="grid md:grid-cols-[1.25fr_1fr] gap-5 items-start">
+      <div class="n15-cat" id="n15catG">
+        <button type="button" class="n15-ct grand on" data-a="0"><i class="fa-solid fa-crown"></i><b>Game of the Class</b><span>이번 학기 최우수 게임</span></button>
+        <button type="button" class="n15-ct" data-a="1"><i class="fa-solid fa-gamepad"></i><b>Best Gameplay</b><span>베스트 게임플레이</span></button>
+        <button type="button" class="n15-ct" data-a="2"><i class="fa-solid fa-vr-cardboard"></i><b>Most Immersive</b><span>최고의 몰입감</span></button>
+        <button type="button" class="n15-ct" data-a="3"><i class="fa-solid fa-hand-fist"></i><b>Best Game Feel</b><span>베스트 타격감</span></button>
+        <button type="button" class="n15-ct" data-a="4"><i class="fa-solid fa-palette"></i><b>Best Art Direction</b><span>베스트 그래픽</span></button>
+        <button type="button" class="n15-ct" data-a="5"><i class="fa-solid fa-music"></i><b>Best Audio</b><span>베스트 사운드</span></button>
+        <button type="button" class="n15-ct" data-a="6"><i class="fa-solid fa-hand-pointer"></i><b>Best User Experience</b><span>베스트 UX</span></button>
+        <button type="button" class="n15-ct" data-a="7"><i class="fa-solid fa-gears"></i><b>Best Technical Excellence</b><span>베스트 기술 완성도</span></button>
+        <button type="button" class="n15-ct" data-a="8"><i class="fa-solid fa-book-open"></i><b>Best Narrative</b><span>베스트 스토리텔링</span></button>
+        <button type="button" class="n15-ct" data-a="9"><i class="fa-solid fa-lightbulb"></i><b>Innovation Award</b><span>베스트 아이디어</span></button>
+        <button type="button" class="n15-ct" data-a="10"><i class="fa-solid fa-film"></i><b>Best Trailer</b><span>베스트 트레일러</span></button>
+        <button type="button" class="n15-ct mvp" data-a="11"><i class="fa-solid fa-medal"></i><b>Team MVP</b><span>최고 기여자 상</span></button>
       </div>
-      <div class="col">
-        <div class="ckr"><span class="bx"></span><b>자리 번호, 팀 이름, 게임 이름을 적은 종이를 두 대 옆에 두었다</b></div>
-        <div class="ckr"><span class="bx"></span><b>가와 나를 나누고, 상영 뒤 한 마디 할 사람을 정했다</b></div>
-        <div class="ckr"><span class="bx"></span><b>테스트 장면을 찍을 사람을 정했다 (화면과 손만, 얼굴은 찍지 않기)</b></div>
+      <div class="n15-cd" id="n15catD">
+        <div class="n15-cd-h"><b id="n15cdN"></b><span id="n15cdK"></span></div>
+        <div class="n15-cd-r"><span class="n15k">보는 것</span><p id="n15cdW"></p></div>
+        <div class="n15-cd-r"><span class="n15k">이런 게임</span><p id="n15cdE"></p></div>
+        <div class="n15-cd-r"><span class="n15k">참고한 상</span><div id="n15cdR" class="n15-refs"></div></div>
+        <p class="n15-cd-s" id="n15cdS"></p>
       </div>
     </div>
-    <div class="soft-card rounded-2xl px-5 py-4 mt-4 flex items-start gap-3">
-      <i class="fa-solid fa-circle-info text-dev-500 text-xl mt-0.5"></i>
-      <p class="text-[18px] text-slate-600 leading-relaxed">오늘은 수업 중에 빌드하지 않아요. 한 대가 안 열리면 한 대로 하고, 남은 한 대는 zip 을 다시 풀어 봐요. 평가 폼 QR 은 교수자가 화면에 띄워요.</p>
+  </div>
+</section>
+
+<section class="slide wk" data-part="show" id="n15pm">
+  <div class="max-w-7xl w-full">
+    <h2 class="text-4xl font-black mb-2"><span class="gl" tabindex="0" data-gl="프로젝트가 끝난 뒤 잘된 것과 잘 안 된 것을 돌아보는 발표나 글. 게임 업계에서는 보통 'What Went Right, What Went Wrong' 으로 나눠 씁니다">Postmortem</span>, 한 사람씩 두 마디</h2>
+    <p class="text-lg text-slate-500 mb-4">트레일러가 끝나면 팀원 모두가 앞으로 나와요. 한 사람이 두 문장씩, 맡은 일과 돌아본 것을 말합니다</p>
+    <div class="grid md:grid-cols-[1fr_1.15fr] gap-5 items-start">
+      <div class="flex flex-col gap-3">
+        <div class="n15-say big"><span class="n15n">1</span><div><b>맡은 일</b><p>'저는 <u>&nbsp;층이나 역할&nbsp;</u> 을 맡아서 <u>&nbsp;만든 것&nbsp;</u> 을 만들었어요'</p></div></div>
+        <div class="n15-say big"><span class="n15n">2</span><div><b>돌아본 것, 셋 중 하나</b><p>'가장 잘된 것은 <u>&nbsp;&nbsp;&nbsp;&nbsp;</u> 예요'<br>'가장 어려웠던 것은 <u>&nbsp;&nbsp;&nbsp;&nbsp;</u> 였고, <u>&nbsp;&nbsp;&nbsp;&nbsp;</u> 로 풀었어요'<br>'다시 만든다면 <u>&nbsp;&nbsp;&nbsp;&nbsp;</u> 를 바꾸겠어요'</p></div></div>
+        <div class="soft-card rounded-2xl px-5 py-3"><p class="text-[18px] text-slate-600">숫자나 장면이 하나 들어가면 좋아요. 포트폴리오의 '문제와 해결'과 같은 이야기라서, 오늘 말한 것을 그대로 옮겨 써도 됩니다.</p></div>
+      </div>
+      <div class="soft-card rounded-2xl p-5">
+        <div class="n15-grp mb-3">
+          <div class="n15-lab"><b>예시 팀 '코인 러너'</b><span>역할을 누르면 그 사람의 두 마디가 나와요</span></div>
+          <div class="flex flex-wrap gap-2" id="n15pmB">
+            <button class="ib on" type="button" data-p="0">하린, 기획과 맵</button>
+            <button class="ib" type="button" data-p="1">지호, 조작과 카메라</button>
+            <button class="ib" type="button" data-p="2">서연, 적과 보스</button>
+            <button class="ib" type="button" data-p="3">민준, UI 와 사운드</button>
+            <button class="ib" type="button" data-p="4">도윤, 그래픽</button>
+          </div>
+        </div>
+        <div class="n15-pmq"><span class="n15n">1</span><p id="n15pm1"></p></div>
+        <div class="n15-pmq"><span class="n15n">2</span><p id="n15pm2"></p></div>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="slide wk" data-part="show" id="n15show">
   <div class="max-w-7xl w-full">
-    <h2 class="text-4xl font-black mb-2">트레일러 상영</h2>
-    <p class="text-lg text-slate-500 mb-4">팀 이름을 적고 순서를 정한 뒤, 지금 상영하는 팀을 눌러 표시해요. 상영은 12/8 에 낸 파일로 합니다</p>
+    <h2 class="text-4xl font-black mb-2">트레일러 상영과 포스트모템</h2>
+    <p class="text-lg text-slate-500 mb-4">팀 이름을 적고 순서를 정한 뒤, 지금 나온 팀을 눌러 표시해요. 상영은 12/8 에 낸 파일로 합니다</p>
     <div class="grid md:grid-cols-[1.15fr_1fr] gap-5 items-start">
       <div class="soft-card rounded-2xl p-5">
         <div class="n15-grp">
@@ -1694,46 +1789,47 @@ input[type=range]{width:100%;accent-color:#6366f1}
           </div>
         </div>
         <div class="n15-grp mt-4">
-          <div class="n15-lab"><b>상영 순서</b><span>섞기를 누르면 순서를 뽑아요. 팀을 누르면 지금 상영으로 표시</span></div>
+          <div class="n15-lab"><b>상영 순서</b><span>섞기를 누르면 순서를 뽑아요. 팀을 누르면 지금 나온 팀으로 표시</span></div>
           <div class="flex items-center gap-2 mb-3"><button class="ib ibo" type="button" id="n15shuf"><i class="fa-solid fa-shuffle"></i>순서 섞기</button><button class="ib" type="button" id="n15seq"><i class="fa-solid fa-arrow-down-1-9"></i>자리 번호 순</button></div>
           <ol class="n15-order" id="n15order"></ol>
         </div>
       </div>
       <div class="flex flex-col gap-3">
-        <div class="n15-now"><div class="n15k">지금 상영</div><div class="n15v" id="n15nowt">순서를 정하고 팀을 눌러요</div></div>
+        <div class="n15-now"><div class="n15k">지금 나온 팀</div><div class="n15v" id="n15nowt">순서를 정하고 팀을 눌러요</div></div>
         <div class="soft-card rounded-2xl p-5">
-          <div class="font-black text-xl mb-2"><i class="fa-solid fa-microphone text-flame-500 mr-2"></i>트레일러 뒤 팀 한 마디</div>
-          <div class="n15-say"><span class="n15n">1</span><p>'우리 게임은 <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u> 하는 게임이에요'</p></div>
-          <div class="n15-say"><span class="n15n">2</span><p>'알파 때와 가장 크게 바뀐 곳은 <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u> 예요'</p></div>
-          <div class="n15-say"><span class="n15n">3</span><p>'해 볼 때 <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u> 를 꼭 봐 주세요'</p></div>
+          <div class="n15-lab mb-2"><b>팀마다 차례</b><span>누르면 지금 단계가 밝아져요</span></div>
+          <div class="flex flex-col gap-2" id="n15stage">
+            <button type="button" class="n15-stg on"><span class="n15n">1</span><span><b>트레일러 재생</b><small>소리까지 크게. 끝나면 박수</small></span></button>
+            <button type="button" class="n15-stg"><span class="n15n">2</span><span><b>팀원 모두 앞으로</b><small>게임 이름과 팀 이름은 한 사람이</small></span></button>
+            <button type="button" class="n15-stg"><span class="n15n">3</span><span><b>한 사람씩 두 마디</b><small>맡은 일, 그리고 돌아본 것 하나</small></span></button>
+          </div>
         </div>
-        <div class="soft-card rounded-2xl px-5 py-3"><p class="text-[18px] text-slate-600"><b class="text-slate-800">보는 사람</b>은 팀마다 가장 해 보고 싶어진 장면 하나만 기억해 둬요. 네 편이 끝나면 트레일러 한 표를 해요.</p></div>
+        <div class="soft-card rounded-2xl px-5 py-3"><p class="text-[18px] text-slate-600"><b class="text-slate-800">보는 사람</b>은 팀마다 가장 해 보고 싶어진 장면 하나를 기억해 둬요. Best Trailer 투표는 테스트가 끝난 뒤 폼에서 해요.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="slide wk" data-part="show">
+<section class="slide wk" data-part="prep">
   <div class="max-w-6xl w-full">
-    <h2 class="text-4xl font-black mb-2">트레일러는 두 번 평가해요</h2>
-    <p class="text-lg text-slate-500 mb-5">게임을 하기 전에 한 번, 해 본 뒤에 한 번. 버튼을 눌러 두 질문을 비교해 보세요</p>
-    <div class="n15-grp mb-4">
-      <div class="n15-lab"><b>언제 묻나</b><span>누르면 아래 폼 질문과 그 질문이 정하는 상이 바뀌어요</span></div>
-      <div class="flex gap-2" id="n15twoBtns">
-        <button class="ib on" type="button" data-tw="0"><i class="fa-solid fa-film"></i>상영 직후, 하기 전</button>
-        <button class="ib" type="button" data-tw="1"><i class="fa-solid fa-gamepad"></i>그 게임을 한 판 한 뒤</button>
+    <div class="flex items-center gap-3 mb-2"><span class="tagchip bg-dev-600 text-white">팀 활동</span></div>
+    <h2 class="text-4xl font-black mb-2">자리 준비</h2>
+    <p class="text-lg text-slate-500 mb-4">상영이 끝나면 자리로 돌아가 준비해요. 다 된 것을 눌러 체크해요. <span class="cnt font-black text-green-600" data-cnt="p15">0</span> / 6</p>
+    <div class="g2" data-chk="p15">
+      <div class="col">
+        <div class="ckr"><span class="bx"></span><b>12/8 에 낸 마지막 빌드를 두 대에 풀어 Title 화면에 두었다</b></div>
+        <div class="ckr"><span class="bx"></span><b>마지막 빌드 zip 을 한 대에 그대로 남겨 두었다 (다시 풀 때 씀)</b></div>
+        <div class="ckr"><span class="bx"></span><b>두 대 모두 소리가 나고, 옆 자리와 겹치지 않게 크기를 맞췄다</b></div>
+      </div>
+      <div class="col">
+        <div class="ckr"><span class="bx"></span><b>자리 번호, 팀 이름, 게임 이름을 적은 종이를 두 대 옆에 두었다</b></div>
+        <div class="ckr"><span class="bx"></span><b>가와 나를 나눴다 (전반 지킴이, 후반 지킴이)</b></div>
+        <div class="ckr"><span class="bx"></span><b>테스트 장면을 찍을 사람을 정했다 (화면과 손만, 얼굴은 찍지 않기)</b></div>
       </div>
     </div>
-    <div class="grid md:grid-cols-[1.1fr_1fr] gap-5 items-stretch">
-      <div class="n15-phone">
-        <div class="n15-ph-top"><span id="n15twForm">트레일러 한 표</span></div>
-        <div class="n15-ph-q" id="n15twQ">네 편 중 가장 해 보고 싶어진 트레일러는? (우리 팀은 고를 수 없어요)</div>
-        <div class="n15-ph-a" id="n15twA"><span>1번 자리 팀</span><span>2번 자리 팀</span><span>3번 자리 팀</span><span>4번 자리 팀</span></div>
-      </div>
-      <div class="flex flex-col gap-3">
-        <div class="n15-award-mini" id="n15twAw"><i class="fa-solid fa-trophy"></i><div><b>트레일러 상</b><p>가장 많은 표를 받은 팀</p></div></div>
-        <div class="soft-card rounded-2xl p-5 flex-1"><div class="font-black text-lg mb-1">왜 나눠서 묻나</div><p class="text-[18px] text-slate-600 leading-relaxed" id="n15twWhy">처음 보는 사람이 트레일러로 게임을 고르는 순간을 다시 만든 거예요. 아직 해 보지 않았을 때만 이 질문에 답할 수 있어요.</p></div>
-      </div>
+    <div class="soft-card rounded-2xl px-5 py-4 mt-4 flex items-start gap-3">
+      <i class="fa-solid fa-circle-info text-dev-500 text-xl mt-0.5"></i>
+      <p class="text-[18px] text-slate-600 leading-relaxed">오늘은 수업 중에 빌드하지 않아요. 한 대가 안 열리면 한 대로 하고, 남은 한 대는 zip 을 다시 풀어 봐요.</p>
     </div>
   </div>
 </section>
@@ -1744,9 +1840,9 @@ input[type=range]{width:100%;accent-color:#6366f1}
     <p class="text-lg text-slate-500 mb-5">진행은 13주차 그대로예요. 가와 나가 교대하고, 3라운드씩 돌고, 지킴이는 설명 없이 시작해요</p>
     <div class="g3">
       <div class="soft-card rounded-2xl p-6 card n15-big">
-        <div class="ic" style="background:#eef2ff;color:#4f46e5"><i class="fa-solid fa-mobile-screen"></i></div>
-        <div class="b">기록지 대신 게임 평가 폼</div>
-        <div class="t15">테스터는 한 게임을 끝내면 그 자리에서 휴대폰으로 하나를 제출해요. 세 게임을 하면 세 번.</div>
+        <div class="ic" style="background:#eef2ff;color:#4f46e5"><i class="fa-solid fa-pen-to-square"></i></div>
+        <div class="b">게임마다 메모 한 줄</div>
+        <div class="t15">한 게임을 끝내면 휴대폰 메모에 좋았던 것 하나, 아쉬운 것 하나. 폼은 세 게임을 다 한 뒤 한 번에 내요.</div>
       </div>
       <div class="soft-card rounded-2xl p-6 card n15-big">
         <div class="ic" style="background:#fff7ed;color:#ea580c"><i class="fa-solid fa-box-archive"></i></div>
@@ -1828,31 +1924,27 @@ input[type=range]{width:100%;accent-color:#6366f1}
           <div class="font-black mb-1"><i class="fa-solid fa-arrows-rotate text-flame-500 mr-1"></i> 전반이 끝나면, 교대 전에 한 마디</div>
           <p class="text-[17px] text-slate-600"><span class="rl rl-k mr-1">지킴이</span>'우리 게임에서 제일 많이 막힌 곳은 ___였어요'</p>
           <p class="text-[17px] text-slate-600 mt-1"><span class="rl rl-t mr-1">테스터</span>'다른 팀에서 따라 할 만한 건 ___였어요'</p>
-          <p class="text-[17px] text-slate-400 mt-1.5">한 게임을 끝낼 때마다 평가 폼을 하나씩 내요</p>
+          <p class="text-[17px] text-slate-400 mt-1.5">한 게임을 끝낼 때마다 메모 한 줄. 폼은 세 게임을 다 한 뒤에</p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="slide wk" data-part="test" id="n15form">
+<section class="slide wk" data-part="eval" id="n15form">
   <div class="max-w-7xl w-full">
-    <h2 class="text-4xl font-black mb-2">게임 평가 폼 미리 보기</h2>
-    <p class="text-lg text-slate-500 mb-4">한 게임을 끝낼 때마다 하나씩 내요. 질문을 누르면 휴대폰 화면과 그 질문이 정하는 상이 나와요</p>
-    <div class="grid md:grid-cols-[1.2fr_1fr] gap-5 items-start">
+    <h2 class="text-4xl font-black mb-2">상호평가 폼, 다섯 쪽</h2>
+    <p class="text-lg text-slate-500 mb-4">세 게임을 다 한 뒤 한 사람이 한 번 내요. 쪽을 누르면 휴대폰 화면이 바뀌어요</p>
+    <div class="grid md:grid-cols-[1.1fr_1fr] gap-5 items-start">
       <div class="n15-qlist" id="n15ql">
-        <button type="button" class="n15-q on" data-q="0"><span class="n15n">1</span><span class="n15t">분반, 우리 팀, 지금 해 본 게임</span><span class="aw">셈할 때 우리 팀 빼기</span></button>
-        <button type="button" class="n15-q" data-q="1"><span class="n15n">2</span><span class="n15t">어디까지 갔나요?</span><span class="aw">끝까지 상</span></button>
-        <button type="button" class="n15-q" data-q="2"><span class="n15n">3</span><span class="n15t">처음 30초 안에 무엇을 할지 알았다</span><span class="aw">설명 없이도 상</span></button>
-        <button type="button" class="n15-q" data-q="3"><span class="n15n">4</span><span class="n15t">누르고 맞을 때 손에 느낌이 왔다</span><span class="aw"><span class="gl" tabindex="0" data-gl="누르고, 맞고, 부딪힐 때 손에 오는 느낌. 12주차에 다룬 소리, 흔들림, 멈춤 같은 반응">Game Feel</span> 상</span></button>
-        <button type="button" class="n15-q" data-q="4"><span class="n15n">5</span><span class="n15t">그림과 소리가 한 게임처럼 어울렸다</span><span class="aw">한 세계 상</span></button>
-        <button type="button" class="n15-q" data-q="5"><span class="n15n">6</span><span class="n15t">트레일러에서 본 재미가 게임에도 있었다</span><span class="aw">약속을 지킨 트레일러 상</span></button>
-        <button type="button" class="n15-q" data-q="6"><span class="n15n">7</span><span class="n15t">한 판 더 하고 싶다</span><span class="aw">대상 동점 가르기</span></button>
-        <button type="button" class="n15-q" data-q="7"><span class="n15n">8</span><span class="n15t">가장 기억에 남는 순간 한 줄</span><span class="aw">시상 때 소개</span></button>
-        <button type="button" class="n15-q" data-q="8"><span class="n15n">9</span><span class="n15t">만든 팀에게 남기는 한 줄</span><span class="aw">팀에게 그대로 전달</span></button>
+        <button type="button" class="n15-q on" data-q="0"><span class="n15n">1</span><span class="n15t">기본 정보</span><span class="aw">조, 이름, 학번</span></button>
+        <button type="button" class="n15-q" data-q="1"><span class="n15n">2</span><span class="n15t">베스트 게임 선정</span><span class="aw">상 11개 투표</span></button>
+        <button type="button" class="n15-q" data-q="2"><span class="n15n">3</span><span class="n15t">플레이 피드백</span><span class="aw">팀마다 좋은 점, 개선점</span></button>
+        <button type="button" class="n15-q" data-q="3"><span class="n15n">4</span><span class="n15t">자기 평가</span><span class="aw">교수자만 봄</span></button>
+        <button type="button" class="n15-q" data-q="4"><span class="n15n">5</span><span class="n15t">팀 내 상호 평가</span><span class="aw">교수자만 봄</span></button>
       </div>
       <div class="n15-phone">
-        <div class="n15-ph-top"><span>15주차 게임 평가</span><span class="pg" id="n15qpg">1 / 9</span></div>
+        <div class="n15-ph-top"><span>15주차 상호평가</span><span class="pg" id="n15qpg">1 / 5</span></div>
         <div class="n15-ph-q" id="n15qq"></div>
         <div class="n15-ph-a" id="n15qa"></div>
         <div class="n15-ph-note" id="n15qn"></div>
@@ -1861,26 +1953,27 @@ input[type=range]{width:100%;accent-color:#6366f1}
   </div>
 </section>
 
-<section class="slide wk" data-part="test">
+<section class="slide wk" data-part="eval">
   <div class="max-w-6xl w-full">
-    <h2 class="text-4xl font-black mb-2">팀에게 남기는 한 줄</h2>
-    <p class="text-lg text-slate-500 mb-5">평가 폼 마지막 두 칸은 만든 팀이 그대로 읽어요. 카드를 누르면 고친 줄이 나와요</p>
+    <h2 class="text-4xl font-black mb-2">플레이 피드백은 장면으로</h2>
+    <p class="text-lg text-slate-500 mb-5">폼 3쪽의 팀별 두 칸은 이름을 빼고 만든 팀에게 그대로 전해져요. 카드를 누르면 고친 줄이 나와요</p>
     <div class="g3 mb-4">
-      <div class="n15-flip" tabindex="0"><div class="fa15"><span class="n15lb">이렇게 쓰면</span><p>재밌어요</p></div><div class="fb15"><span class="n15lb">이렇게 고쳐요</span><p>보스가 코인을 빼앗아 갈 때 다시 낚아채는 순간이 제일 짜릿했어요</p></div></div>
-      <div class="n15-flip" tabindex="0"><div class="fa15"><span class="n15lb">이렇게 쓰면</span><p>버그 있어요</p></div><div class="fb15"><span class="n15lb">이렇게 고쳐요</span><p>판 2 오른쪽 벽에 붙어 점프하면 벽에 껴요. 3번 해서 2번 그랬어요</p></div></div>
-      <div class="n15-flip" tabindex="0"><div class="fa15"><span class="n15lb">이렇게 쓰면</span><p>그래픽 좋아요</p></div><div class="fb15"><span class="n15lb">이렇게 고쳐요</span><p>배경은 어둡고 코인만 밝아서 멀리 있는 코인도 바로 보였어요</p></div></div>
+      <div class="n15-flip" tabindex="0"><div class="fa15"><span class="n15lb">좋았던 점, 이렇게 쓰면</span><p>재밌어요</p></div><div class="fb15"><span class="n15lb">이렇게 고쳐요</span><p>보스가 코인을 빼앗아 갈 때 다시 낚아채는 순간이 제일 짜릿했어요</p></div></div>
+      <div class="n15-flip" tabindex="0"><div class="fa15"><span class="n15lb">개선점, 이렇게 쓰면</span><p>버그 있어요</p></div><div class="fb15"><span class="n15lb">이렇게 고쳐요</span><p>판 2 오른쪽 벽에 붙어 점프하면 벽에 껴요. 3번 해서 2번 그랬어요</p></div></div>
+      <div class="n15-flip" tabindex="0"><div class="fa15"><span class="n15lb">좋았던 점, 이렇게 쓰면</span><p>그래픽 좋아요</p></div><div class="fb15"><span class="n15lb">이렇게 고쳐요</span><p>배경은 어둡고 코인만 밝아서 멀리 있는 코인도 바로 보였어요</p></div></div>
     </div>
     <div class="soft-card rounded-2xl p-5">
       <div class="font-black text-lg mb-2">문장 틀</div>
       <div class="g2">
-        <p class="text-[18px] text-slate-600"><b class="text-slate-800">기억에 남는 순간</b>: '<u>&nbsp;어디서&nbsp;</u> <u>&nbsp;무엇을 했을 때&nbsp;</u> 가 가장 <u>&nbsp;어떤 느낌&nbsp;</u> 이었어요'</p>
-        <p class="text-[18px] text-slate-600"><b class="text-slate-800">팀에게</b>: '좋았던 것은 <u>&nbsp;장면&nbsp;</u>. 다음 게임이라면 <u>&nbsp;한 가지&nbsp;</u> 를 바꿔 볼 것 같아요'</p>
+        <p class="text-[18px] text-slate-600"><b class="text-slate-800">Q1 좋았던 점</b>: '<u>&nbsp;어디서&nbsp;</u> <u>&nbsp;무엇을 했을 때&nbsp;</u> 가 가장 <u>&nbsp;어떤 느낌&nbsp;</u> 이었어요'</p>
+        <p class="text-[18px] text-slate-600"><b class="text-slate-800">Q2 개선점</b>: '<u>&nbsp;어디서&nbsp;</u> <u>&nbsp;무엇을 했더니&nbsp;</u> <u>&nbsp;이렇게 됐어요&nbsp;</u>. <u>&nbsp;이렇게&nbsp;</u> 바뀌면 좋겠어요'</p>
       </div>
+      <p class="small mt-2">우리 팀 칸에는 마침표 하나만 적어요. 이 칸을 성실하게 썼는지도 성적에 들어가요.</p>
     </div>
   </div>
 </section>
 
-<section class="slide wk" data-part="self">
+<section class="slide wk" data-part="eval">
   <div class="max-w-6xl w-full">
     <h2 class="text-4xl font-black mb-2">같은 팀, 다른 성적</h2>
     <p class="text-lg text-slate-500 mb-5">게임은 팀이 함께 만들었지만 성적은 한 사람씩 매겨요. 줄을 누르면 무엇을 보는지 나와요</p>
@@ -1888,64 +1981,63 @@ input[type=range]{width:100%;accent-color:#6366f1}
       <div class="n15-src">
         <div class="hd" style="background:#eef2ff;color:#3730a3"><i class="fa-solid fa-people-group"></i>팀으로 내는 것</div>
         <button type="button" class="n15-sr" data-d="게임이 처음부터 끝까지 돌고, 다른 컴퓨터에서 열리는지 봐요.">마지막 빌드</button>
-        <button type="button" class="n15-sr" data-d="오늘 상영한 그 파일이에요. 오늘 받은 트레일러 한 표도 함께 봐요.">트레일러</button>
+        <button type="button" class="n15-sr" data-d="오늘 상영한 그 파일이에요.">트레일러</button>
         <button type="button" class="n15-sr" data-d="수업 뒤 1주일 안에 내요. '누가 무엇을' 칸에서 한 사람씩 무엇을 했는지 보여야 해요.">아카이빙 영상</button>
       </div>
       <div class="n15-src">
         <div class="hd" style="background:#fff7ed;color:#9a3412"><i class="fa-solid fa-user"></i>한 사람씩 보는 것</div>
         <button type="button" class="n15-sr" data-d="9주차부터 15주차까지 매주 낸 7장. 그 주에 무엇을 했는지 파일 이름과 숫자로 보여요.">기여 보고서 최종본</button>
         <button type="button" class="n15-sr" data-d="팀 게임 안에서 내 역할과 내가 만든 것을 따로 써야 해요. '우리 팀은' 문장만 있으면 내 몫이 안 보여요.">개인 포트폴리오</button>
-        <button type="button" class="n15-sr" data-d="오늘 수업 중에 내요. 근거(파일 이름, 주차, 숫자)를 붙인 점수만 참고해요.">자기 평가</button>
         <button type="button" class="n15-sr" data-d="팀원들이 본 나. 한 사람 의견보다 여러 팀원에게서 같은 이야기가 나오는지를 봐요.">팀원 상호 평가</button>
+        <button type="button" class="n15-sr" data-d="다른 팀에 남긴 피드백을 성실하게 썼는지 봐요.">플레이 피드백</button>
       </div>
     </div>
     <div class="n15-det" id="n15srd">줄을 누르면 여기에 나와요</div>
-    <p class="small mt-3"><i class="fa-solid fa-lock mr-1"></i>자기 평가, 팀원 상호 평가 응답은 교수자만 봅니다. 팀원에게 보여 주지 않아요.</p>
+    <p class="small mt-3"><i class="fa-solid fa-lock mr-1"></i>자기 평가와 팀원 상호 평가 응답은 교수자만 봅니다. 팀원에게 보여 주지 않아요. 자기 평가는 참고용이에요.</p>
   </div>
 </section>
 
-<section class="slide wk" data-part="self">
+<section class="slide wk" data-part="eval">
   <div class="max-w-6xl w-full">
     <h2 class="text-4xl font-black mb-2">자기 평가는 근거와 함께</h2>
-    <p class="text-lg text-slate-500 mb-5">점수 옆에 그 점수를 준 근거를 적어요. 카드를 누르면 고친 답이 나와요</p>
+    <p class="text-lg text-slate-500 mb-5">폼 4쪽이에요. 점수와 글 옆에 근거를 붙여요. 카드를 누르면 고친 답이 나와요</p>
     <div class="grid md:grid-cols-[1fr_1.15fr] gap-5 items-start">
       <div class="soft-card rounded-2xl p-5">
         <div class="font-black text-lg mb-3">자기 평가 칸</div>
         <ol class="n15-ol">
-          <li>맡은 층과 내가 만든 것 3가지 (파일 이름이나 장면)</li>
-          <li>맡은 일을 끝까지 했다 <span class="sc">1 ~ 5</span></li>
-          <li>약속한 날까지 팀에 넘겼다 <span class="sc">1 ~ 5</span></li>
-          <li>막혔을 때 혼자 붙잡지 않고 알렸다 <span class="sc">1 ~ 5</span></li>
-          <li>한 학기 내가 내린 가장 좋은 판단 하나</li>
-          <li>다시 한다면 바꿀 것 하나</li>
+          <li>프로젝트 기여도 <span class="sc">1 ~ 5</span></li>
+          <li>주요 담당 역할 <span class="sc">여러 개 고르기</span></li>
+          <li>본인의 노력과 기여</li>
+          <li>향후 개선점</li>
         </ol>
+        <div class="n15-crit mt-4"><span>기여도</span><span>협력성</span><span>책임감</span><span>적극성</span></div>
+        <p class="small mt-2">이 4가지를 떠올리며 써요.</p>
       </div>
       <div class="flex flex-col gap-3">
-        <div class="n15-flip wide" tabindex="0"><div class="fa15"><span class="n15lb">이렇게 쓰면</span><p>맡은 일을 끝까지 했다: 5점. 열심히 했어요</p></div><div class="fb15"><span class="n15lb">이렇게 고쳐요</span><p>5점. 적 3종과 보스를 만들어 넘겼어요 (EnemyPatrol.cs, Boss.prefab, 10 ~ 13주차 보고서)</p></div></div>
-        <div class="n15-flip wide" tabindex="0"><div class="fa15"><span class="n15lb">이렇게 쓰면</span><p>약속한 날까지 넘겼다: 5점</p></div><div class="fb15"><span class="n15lb">이렇게 고쳐요</span><p>3점. 베타 전 <span class="gl" tabindex="0" data-gl="팀원마다 만든 것을 Main 씬 하나로 합치는 일">Merge</span> 날에 보스 프리팹을 하루 늦게 넘겼어요 (12주차 보고서)</p></div></div>
-        <div class="n15-flip wide" tabindex="0"><div class="fa15"><span class="n15lb">이렇게 쓰면</span><p>가장 좋은 판단: 포기하지 않은 것</p></div><div class="fb15"><span class="n15lb">이렇게 고쳐요</span><p>알파 뒤 적 종류를 5개에서 3개로 줄였어요. 베타에서 끝까지 간 사람이 12명 중 3명에서 7명이 됐어요</p></div></div>
+        <div class="n15-flip wide" tabindex="0"><div class="fa15"><span class="n15lb">기여도, 이렇게 쓰면</span><p>5점. 열심히 했어요</p></div><div class="fb15"><span class="n15lb">이렇게 고쳐요</span><p>5점. 적 3종과 보스를 만들어 넘겼어요 (EnemyPatrol.cs, Boss.prefab, 10 ~ 13주차 보고서)</p></div></div>
+        <div class="n15-flip wide" tabindex="0"><div class="fa15"><span class="n15lb">노력과 기여, 이렇게 쓰면</span><p>소통을 열심히 했어요</p></div><div class="fb15"><span class="n15lb">이렇게 고쳐요</span><p>매주 <span class="gl" tabindex="0" data-gl="팀원마다 만든 것을 Main 씬 하나로 합치는 일">Merge</span> 전날 내 프리팹을 먼저 올리고, 바뀐 점을 3줄로 남겼어요</p></div></div>
+        <div class="n15-flip wide" tabindex="0"><div class="fa15"><span class="n15lb">향후 개선점, 이렇게 쓰면</span><p>더 열심히 하기</p></div><div class="fb15"><span class="n15lb">이렇게 고쳐요</span><p>막힌 것을 3일 넘게 혼자 붙잡았어요. 다음에는 하루가 넘으면 팀에 먼저 알리겠어요</p></div></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="slide wk" data-part="self" id="n15peer">
+<section class="slide wk" data-part="eval" id="n15peer">
   <div class="max-w-7xl w-full">
-    <h2 class="text-4xl font-black mb-2">팀원 상호 평가: 100 을 나눠요</h2>
-    <p class="text-lg text-slate-500 mb-4">나를 뺀 팀원들에게 기여를 100 만큼 나눠 줍니다. 폼은 합을 확인하지 못하니 여기서 맞춰 보고 옮겨요</p>
-    <div class="grid md:grid-cols-[1.25fr_1fr] gap-5 items-start">
+    <h2 class="text-4xl font-black mb-2">팀 내 상호 평가와 Team MVP</h2>
+    <p class="text-lg text-slate-500 mb-4">폼 5쪽이에요. 나를 뺀 팀원을 7가지 기준으로 떠올리며 써요. 기준을 누르면 이렇게 쓰면 보인다는 예가 나와요</p>
+    <div class="grid md:grid-cols-[1.2fr_1fr] gap-5 items-start">
       <div class="soft-card rounded-2xl p-5">
-        <div class="n15-lab mb-2"><b>예시 팀, 나를 뺀 4명</b><span>막대를 끌어 나눠 보세요</span></div>
-        <div class="n15-sl" data-i="0"><span class="n15nm">하린, 기획과 맵</span><input type="range" min="0" max="100" value="25"><b class="n15v">25</b></div>
-        <div class="n15-sl" data-i="1"><span class="n15nm">지호, 조작과 카메라</span><input type="range" min="0" max="100" value="25"><b class="n15v">25</b></div>
-        <div class="n15-sl" data-i="2"><span class="n15nm">민준, UI 와 사운드</span><input type="range" min="0" max="100" value="25"><b class="n15v">25</b></div>
-        <div class="n15-sl" data-i="3"><span class="n15nm">도윤, 그래픽</span><input type="range" min="0" max="100" value="25"><b class="n15v">25</b></div>
-        <div class="n15-sum" id="n15sum"><span>합</span><b id="n15sumv">100</b><span id="n15summ">맞아요. 똑같이 나눴다면 그 이유를 한 줄 적어요</span></div>
+        <div class="n15-crit click" id="n15crit">
+          <button type="button" class="on" data-c="0">기여도</button><button type="button" data-c="1">협력성</button><button type="button" data-c="2">책임감</button><button type="button" data-c="3">문제 해결 능력</button><button type="button" data-c="4">적극성</button><button type="button" data-c="5">의사소통 능력</button><button type="button" data-c="6">전문성</button>
+        </div>
+        <div class="n15-det" id="n15critD"></div>
+        <p class="small mt-3">사이가 좋은지가 아니라 게임에 들어간 것과 팀이 막혔을 때 한 일로 써요. 좋은 점과 개선할 점을 모두 적어요.</p>
       </div>
       <div class="flex flex-col gap-3">
-        <div class="soft-card rounded-2xl px-5 py-4"><div class="font-black text-lg mb-1">한 일을 기준으로</div><p class="text-[18px] text-slate-600">친한 정도가 아니라 게임에 들어간 것과 팀이 막혔을 때 한 일로 나눠요.</p></div>
-        <div class="soft-card rounded-2xl px-5 py-4"><div class="font-black text-lg mb-1">팀원마다 기억나는 일 한 줄</div><p class="text-[18px] text-slate-600">'보스 패턴이 안 맞을 때 밤에 같이 고쳐 줬다'처럼 장면으로. 이 칸은 꼭 채워요.</p></div>
-        <div class="soft-card rounded-2xl px-5 py-4"><div class="font-black text-lg mb-1">맨 끝에 한 표</div><p class="text-[18px] text-slate-600">오늘 해 본 게임 중 가장 다시 하고 싶은 게임 하나. 우리 팀은 고를 수 없어요. 대상이 여기서 정해져요.</p></div>
+        <div class="n15-award-mini"><i class="fa-solid fa-medal"></i><div><b>Team MVP, 최고 기여자 상</b><p>나를 뺀 팀원 중 한 명과 그 이유. 이유는 장면으로</p></div></div>
+        <div class="soft-card rounded-2xl px-5 py-4"><div class="font-black text-lg mb-1">팀원마다</div><p class="text-[18px] text-slate-600">이름, 기여도 1 ~ 5, 의견 한두 줄. 팀원 수만큼 채우고 남는 칸은 비워요.</p></div>
+        <div class="soft-card rounded-2xl px-5 py-4"><div class="font-black text-lg mb-1">맨 끝에 소감</div><p class="text-[18px] text-slate-600">팀 프로젝트 전반에 대한 소감. 오늘 포스트모템에서 말한 것을 이어서 써도 돼요.</p></div>
       </div>
     </div>
   </div>
@@ -1954,34 +2046,35 @@ input[type=range]{width:100%;accent-color:#6366f1}
 <section class="slide wk" data-part="award" id="n15rule">
   <div class="max-w-7xl w-full">
     <h2 class="text-4xl font-black mb-2">상은 이렇게 정해요</h2>
-    <p class="text-lg text-slate-500 mb-4">오늘 낸 폼 3개가 상 8개로 이어져요. 폼을 누르면 그 폼이 정하는 상이 밝아져요</p>
-    <div class="grid md:grid-cols-[1fr_1.5fr] gap-6 items-start">
-      <div class="flex flex-col gap-3" id="n15fm">
-        <button type="button" class="n15-fbox on" data-f="1"><span class="n15n">①</span><span><b>트레일러 한 표</b><small>상영이 끝난 뒤, 한 사람이 한 번</small></span></button>
-        <button type="button" class="n15-fbox" data-f="2"><span class="n15n">②</span><span><b>게임 평가</b><small>테스트 중, 해 본 게임마다 한 번</small></span></button>
-        <button type="button" class="n15-fbox" data-f="3"><span class="n15n">③</span><span><b>자기 평가와 팀원 상호 평가</b><small>테스트 뒤, 맨 끝 한 표만 시상에 써요</small></span></button>
-        <button type="button" class="n15-fbox" data-f="4"><span class="n15n">④</span><span><b>11주차 과제 숫자</b><small>알파 날 끝까지 간 사람 수</small></span></button>
+    <p class="text-lg text-slate-500 mb-4">폼 2쪽 투표를 그대로 셉니다. 상을 고르면 예시 표가 어떻게 모이는지 보여요</p>
+    <div class="grid md:grid-cols-[1.3fr_1fr] gap-6 items-start">
+      <div class="soft-card rounded-2xl p-5">
+        <div class="n15-grp mb-3">
+          <div class="n15-lab"><b>예시</b><span>4팀, 한 분반 20명이 투표했을 때</span></div>
+          <div class="flex flex-wrap gap-2" id="n15vB">
+            <button class="ib on" type="button" data-v="0">Best Audio</button>
+            <button class="ib" type="button" data-v="1">Best Game Feel</button>
+            <button class="ib" type="button" data-v="2">Best Narrative</button>
+          </div>
+        </div>
+        <div class="n15-bars" id="n15bars">
+          <div class="n15-bar"><span class="nm2">1조</span><span class="tr"><i></i></span><b>0</b></div>
+          <div class="n15-bar"><span class="nm2">2조</span><span class="tr"><i></i></span><b>0</b></div>
+          <div class="n15-bar"><span class="nm2">3조</span><span class="tr"><i></i></span><b>0</b></div>
+          <div class="n15-bar"><span class="nm2">4조</span><span class="tr"><i></i></span><b>0</b></div>
+        </div>
+        <p class="n15-det mt-3" id="n15vN"></p>
       </div>
-      <div>
-        <div class="n15-aws" id="n15aws">
-          <span data-f="3">대상 '다시 하고 싶은 게임'</span>
-          <span data-f="1">트레일러 상</span>
-          <span data-f="2">약속을 지킨 트레일러 상</span>
-          <span data-f="2">설명 없이도 상</span>
-          <span data-f="2">Game Feel 상</span>
-          <span data-f="2">한 세계 상</span>
-          <span data-f="2">끝까지 상</span>
-          <span data-f="2 4">가장 멀리 온 팀 상</span>
-        </div>
-        <div class="soft-card rounded-2xl p-5 mt-4">
-          <div class="font-black text-lg mb-2">세는 규칙</div>
-          <ul class="n15-ul">
-            <li>우리 팀이 우리 게임에 준 응답은 빼고 셉니다</li>
-            <li>점수 상은 평균, 표 상은 표 수. 같으면 '한 판 더 하고 싶다' 평균이 높은 팀</li>
-            <li>한 팀은 상을 2개까지. 3번째부터는 다음 순위 팀에게 넘어가요</li>
-            <li>세는 동안 각자 자기 평가와 팀원 상호 평가를 써요</li>
-          </ul>
-        </div>
+      <div class="soft-card rounded-2xl p-5">
+        <div class="font-black text-lg mb-2">세는 규칙</div>
+        <ul class="n15-ul">
+          <li>부문마다 한 사람이 한 팀에 한 표. 우리 팀에 준 표는 빼고 셉니다</li>
+          <li>표를 가장 많이 받은 팀이 받아요. 같으면 공동 수상</li>
+          <li>Game of the Class 는 심사평도 함께 읽어요</li>
+          <li>Team MVP 는 팀마다 가장 많이 이름이 나온 사람</li>
+          <li>교수자가 세는 동안 각자 자리를 정리해요</li>
+        </ul>
+        <p class="small mt-3">발표할 때 표 수도 같이 말해요. '20표 중 9표'처럼 숫자가 있으면 포트폴리오에도 그대로 쓸 수 있어요.</p>
       </div>
     </div>
   </div>
@@ -1992,7 +2085,7 @@ input[type=range]{width:100%;accent-color:#6366f1}
     <div class="flex flex-wrap items-end justify-between gap-4 mb-4">
       <div>
         <h2 class="text-4xl font-black mb-2">시상</h2>
-        <p class="text-lg text-slate-500">부문마다 받은 팀을 적어 두고, 발표할 때 카드를 눌러 열어요</p>
+        <p class="text-lg text-slate-500">받은 팀과 표 수를 적어 두고, 발표할 때 카드를 눌러 열어요</p>
       </div>
       <div class="n15-grp">
         <div class="n15-lab"><b>분반</b><span>분반마다 따로 저장돼요</span></div>
@@ -2000,28 +2093,18 @@ input[type=range]{width:100%;accent-color:#6366f1}
       </div>
     </div>
     <div class="n15-awg" id="n15awg">
-      <div class="n15-aw grand" data-k="grand"><div class="ic"><i class="fa-solid fa-crown"></i></div><div class="n15nm">대상<br>다시 하고 싶은 게임</div><div class="n15c">폼 ③ 맨 끝 한 표</div><div class="n15w"><span class="n15who" contenteditable="true" spellcheck="false"></span></div></div>
-      <div class="n15-aw" data-k="trailer"><div class="ic"><i class="fa-solid fa-film"></i></div><div class="n15nm">트레일러 상</div><div class="n15c">폼 ① 표 수</div><div class="n15w"><span class="n15who" contenteditable="true" spellcheck="false"></span></div></div>
-      <div class="n15-aw" data-k="promise"><div class="ic"><i class="fa-solid fa-handshake"></i></div><div class="n15nm">약속을 지킨 트레일러 상</div><div class="n15c">폼 ② 6번 평균</div><div class="n15w"><span class="n15who" contenteditable="true" spellcheck="false"></span></div></div>
-      <div class="n15-aw" data-k="clear"><div class="ic"><i class="fa-solid fa-compass"></i></div><div class="n15nm">설명 없이도 상</div><div class="n15c">폼 ② 3번 평균</div><div class="n15w"><span class="n15who" contenteditable="true" spellcheck="false"></span></div></div>
-      <div class="n15-aw" data-k="feel"><div class="ic"><i class="fa-solid fa-hand-fist"></i></div><div class="n15nm">Game Feel 상</div><div class="n15c">폼 ② 4번 평균</div><div class="n15w"><span class="n15who" contenteditable="true" spellcheck="false"></span></div></div>
-      <div class="n15-aw" data-k="world"><div class="ic"><i class="fa-solid fa-palette"></i></div><div class="n15nm">한 세계 상</div><div class="n15c">폼 ② 5번 평균</div><div class="n15w"><span class="n15who" contenteditable="true" spellcheck="false"></span></div></div>
-      <div class="n15-aw" data-k="finish"><div class="ic"><i class="fa-solid fa-flag-checkered"></i></div><div class="n15nm">끝까지 상</div><div class="n15c">폼 ② 2번, 끝까지 간 비율</div><div class="n15w"><span class="n15who" contenteditable="true" spellcheck="false"></span></div></div>
-      <div class="n15-aw" data-k="grow"><div class="ic"><i class="fa-solid fa-arrow-trend-up"></i></div><div class="n15nm">가장 멀리 온 팀 상</div><div class="n15c">끝까지 간 비율, 알파 → 오늘</div><div class="n15w"><span class="n15who" contenteditable="true" spellcheck="false"></span></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide wk" data-part="retro">
-  <div class="max-w-6xl w-full">
-    <div class="flex items-center gap-3 mb-2"><span class="tagchip bg-dev-600 text-white">팀 활동</span></div>
-    <h2 class="text-4xl font-black mb-2">한 학기 회고</h2>
-    <p class="text-lg text-slate-500 mb-5">이 장을 띄워 두고, 지금 하는 차례를 눌러 표시해요</p>
-    <div class="flex flex-col gap-3" id="n15retro">
-      <button type="button" class="n15-step"><span class="n15n">1</span><span><b>9주차 알파 한 문장을 다시 읽기</b><small>피그잼 보드에 남아 있어요. 그때 만들려던 게임과 오늘 게임은 얼마나 같나요?</small></span></button>
-      <button type="button" class="n15-step"><span class="n15n">2</span><span><b>오늘 우리 게임이 받은 한 줄 읽기</b><small>교수자가 보내 준 응답에서 가장 많이 나온 장면 하나와 가장 아픈 한 줄 하나</small></span></button>
-      <button type="button" class="n15-step"><span class="n15n">3</span><span><b>다음 게임에 가져갈 것 하나, 버릴 것 하나</b><small>기능이 아니라 일하는 방법으로. 예: '매주 금요일에 Merge', '혼자 3일 붙잡지 않기'</small></span></button>
-      <button type="button" class="n15-step"><span class="n15n">4</span><span><b>팀마다 한 사람이 한 줄 공유</b><small>'우리는 ___ 에서 시작해 ___ 까지 왔고, 다음에는 ___ 를 하겠다'</small></span></button>
+      <div class="n15-aw" data-k="gameplay"><div class="ic"><i class="fa-solid fa-gamepad"></i></div><div class="n15nm">Best Gameplay</div><div class="n15c">베스트 게임플레이</div><div class="n15w"><span class="n15who" contenteditable="true" spellcheck="false"></span></div></div>
+      <div class="n15-aw" data-k="immersive"><div class="ic"><i class="fa-solid fa-vr-cardboard"></i></div><div class="n15nm">Most Immersive</div><div class="n15c">최고의 몰입감</div><div class="n15w"><span class="n15who" contenteditable="true" spellcheck="false"></span></div></div>
+      <div class="n15-aw" data-k="feel"><div class="ic"><i class="fa-solid fa-hand-fist"></i></div><div class="n15nm">Best Game Feel</div><div class="n15c">베스트 타격감</div><div class="n15w"><span class="n15who" contenteditable="true" spellcheck="false"></span></div></div>
+      <div class="n15-aw" data-k="art"><div class="ic"><i class="fa-solid fa-palette"></i></div><div class="n15nm">Best Art Direction</div><div class="n15c">베스트 그래픽</div><div class="n15w"><span class="n15who" contenteditable="true" spellcheck="false"></span></div></div>
+      <div class="n15-aw" data-k="audio"><div class="ic"><i class="fa-solid fa-music"></i></div><div class="n15nm">Best Audio</div><div class="n15c">베스트 사운드</div><div class="n15w"><span class="n15who" contenteditable="true" spellcheck="false"></span></div></div>
+      <div class="n15-aw" data-k="ux"><div class="ic"><i class="fa-solid fa-hand-pointer"></i></div><div class="n15nm">Best User Experience</div><div class="n15c">베스트 UX</div><div class="n15w"><span class="n15who" contenteditable="true" spellcheck="false"></span></div></div>
+      <div class="n15-aw" data-k="tech"><div class="ic"><i class="fa-solid fa-gears"></i></div><div class="n15nm">Best Technical Excellence</div><div class="n15c">베스트 기술 완성도</div><div class="n15w"><span class="n15who" contenteditable="true" spellcheck="false"></span></div></div>
+      <div class="n15-aw" data-k="narrative"><div class="ic"><i class="fa-solid fa-book-open"></i></div><div class="n15nm">Best Narrative</div><div class="n15c">베스트 스토리텔링</div><div class="n15w"><span class="n15who" contenteditable="true" spellcheck="false"></span></div></div>
+      <div class="n15-aw" data-k="innovation"><div class="ic"><i class="fa-solid fa-lightbulb"></i></div><div class="n15nm">Innovation Award</div><div class="n15c">베스트 아이디어</div><div class="n15w"><span class="n15who" contenteditable="true" spellcheck="false"></span></div></div>
+      <div class="n15-aw" data-k="trailer"><div class="ic"><i class="fa-solid fa-film"></i></div><div class="n15nm">Best Trailer</div><div class="n15c">베스트 트레일러</div><div class="n15w"><span class="n15who" contenteditable="true" spellcheck="false"></span></div></div>
+      <div class="n15-aw mvp" data-k="mvp"><div class="ic"><i class="fa-solid fa-medal"></i></div><div class="n15nm">Team MVP</div><div class="n15c">팀마다 최고 기여자</div><div class="n15w"><span class="n15who" contenteditable="true" spellcheck="false"></span></div></div>
+      <div class="n15-aw grand" data-k="grand"><div class="ic"><i class="fa-solid fa-crown"></i></div><div class="n15nm">Game of the Class</div><div class="n15c">이번 학기 최우수 게임</div><div class="n15w"><span class="n15who" contenteditable="true" spellcheck="false"></span></div></div>
     </div>
   </div>
 </section>
@@ -2070,6 +2153,7 @@ input[type=range]{width:100%;accent-color:#6366f1}
       <div class="n15r"><span class="n15k">AI 를 쓴 곳</span><p data-a="AI 를 활용했다" data-b="순찰 코드 초안은 AI. 돌아서는 조건과 쫓아오는 거리는 직접 고치고 테스트로 정함"></p></div>
     </div>
     <div class="soft-card rounded-2xl px-5 py-4 mt-4"><p class="text-[18px] text-slate-600"><b class="text-slate-800">형식</b>: PDF 한 파일, 게임 하나에 3 ~ 6쪽. 대표 화면, 플레이 영상 링크, 내 역할, 만든 것, 문제와 해결 2개 이상, AI 를 쓴 곳, 다시 만든다면, 팀원 이름과 출처. 구성은 9주차 10장 그대로예요.</p></div>
+    <div class="n15-award-mini mt-3"><i class="fa-solid fa-trophy"></i><div><b>오늘 받은 상도 근거와 함께</b><p>'게임개발실습 15주차 Best Audio, 수강생 투표 20표 중 9표'처럼 표 수까지 적어요</p></div></div>
   </div>
 </section>
 
@@ -2219,7 +2303,7 @@ const progressBar = document.getElementById("progress-bar");
 const currentSlideLabel = document.getElementById("current-slide");
 const totalSlidesLabel = document.getElementById("total-slides");
 const partLabel = document.getElementById("part-label");
-const PART_NAMES = {"0": "게임 개발 실습 · 15주차", "order": "오늘 순서", "prep": "1 · 자리 준비", "show": "2 · 트레일러 상영", "test": "3 · 상호 테스트", "self": "4 · 자기 평가와 팀원 상호 평가", "award": "5 · 시상", "retro": "6 · 회고", "sub": "수업 뒤 1주일", "end": "마무리"};
+const PART_NAMES = {"0": "게임 개발 실습 · 15주차", "order": "오늘 순서", "show": "1 · 트레일러와 포스트모템", "prep": "2 · 자리 준비", "test": "3 · 상호 테스트", "eval": "4 · 상호평가 폼", "award": "5 · 시상", "sub": "6 · 수업 뒤 1주일", "end": "마무리"};
 let currentSlide = 0, isAnimating = false, touchStartX = 0, touchStartY = 0;
 totalSlidesLabel.textContent = slides.length;
 
@@ -2713,12 +2797,13 @@ window.addEventListener("touchend",(e)=>{
 })();
 </script>
 <script>
-/* 15주차 장 동작 (n15). 글은 HTML 에 있고 여기서는 누르기와 그리기만. */
+/* 15주차 장 동작 (n15). 글은 HTML 과 아래 자료에 있고, 여기서는 누르기와 그리기만. */
 (function(){
   var $ = function(s, r){ return (r || document).querySelector(s); };
   var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
-  document.addEventListener("click", function(e){ var b = e.target.closest && e.target.closest("button"); if (b) setTimeout(function(){ b.blur(); }, 0); });
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  document.addEventListener("click", function(e){ var b = e.target.closest && e.target.closest("button, a.n15-ref"); if (b) setTimeout(function(){ b.blur(); }, 0); });
 
   /* 체크 목록 */
   $$("[data-chk]").forEach(function(g){
@@ -2729,6 +2814,62 @@ window.addEventListener("touchend",(e)=>{
   /* 카드 뒤집기 */
   $$(".n15-flip").forEach(function(c){ c.addEventListener("click", function(){ c.classList.toggle("on"); }); });
 
+  /* 하나만 켜지는 버튼 묶음 */
+  function one(sel, fn){ var bs = $$(sel); bs.forEach(function(b, i){ b.addEventListener("click", function(){ bs.forEach(function(x){ x.classList.toggle("on", x === b); }); fn(i, b); }); }); if (bs.length) fn(0, bs[0]); }
+
+  /* 오늘 뽑는 상 */
+  var L = {
+    gdca: ["GDCA", "https://gdconf.com/gdca"],
+    igf: ["IGF", "https://igf.com/igf-competition-rules/"],
+    tga: ["The Game Awards", "https://www.gematsu.com/2025/11/the-game-awards-2025-nominees-announced"],
+    dice: ["D.I.C.E. Awards", "https://en.wikipedia.org/wiki/D.I.C.E._Award"],
+    bic: ["BIC", "https://www.invenglobal.com/articles/24832/garbage-country-wins-grand-prix-at-bic-2026-awards"]
+  };
+  var AW = [
+    { n: "Game of the Class", k: "이번 학기 최우수 게임", w: "기획, 재미, 그림과 소리, 안정성을 모두 합쳐 가장 뛰어난 게임. 심사평도 함께 써요.", e: "처음 30초부터 끝 화면까지 막힘 없이, 한 판 더 하고 싶어지는 게임",
+      r: [["gdca", "Game of the Year"], ["tga", "Game of the Year"], ["igf", "Seumas McNally Grand Prize"], ["bic", "Grand Prix"]] },
+    { n: "Best Gameplay", k: "베스트 게임플레이", w: "규칙과 조작, 레벨, 난이도가 만드는 재미. 직접 했을 때 가장 재미있었던 게임.", e: "죽어도 바로 다시 하고 싶고, 할수록 잘하게 되는 게임",
+      r: [["gdca", "Best Design"], ["igf", "Excellence in Design"], ["dice", "Outstanding Achievement in Game Design"], ["bic", "Game Design"]] },
+    { n: "Most Immersive", k: "최고의 몰입감", w: "화면, 소리, 규칙이 하나로 묶여 시간 가는 줄 모르고 빠져든 게임.", e: "테스트 시간이 끝났는데도 손을 놓기 싫었던 게임",
+      r: [["tga", "Best Game Direction"], ["dice", "Outstanding Achievement in Game Direction"]], s: "몰입감이라는 이름의 부문은 없어서, 게임 전체를 하나의 경험으로 묶는 연출 부문을 가장 가까운 상으로 적었어요." },
+    { n: "Best Game Feel", k: "베스트 타격감", w: "누르고, 때리고, 맞을 때 손에 오는 느낌. 소리, 흔들림, 멈춤, 반동 같은 반응.", e: "점프 하나, 공격 하나만 해도 기분이 좋은 게임",
+      r: [["dice", "Outstanding Achievement in Animation"], ["bic", "Action"]], s: "Game Feel 은 시상식 부문 이름이 아니라 업계에서 쓰는 말이에요(12주차). 움직임과 액션을 보는 부문을 가장 가까운 상으로 적었어요." },
+    { n: "Best Art Direction", k: "베스트 그래픽", w: "그림 하나가 잘 그려졌는지보다, 색과 모양과 화면 구성이 한 스타일로 어울리는지.", e: "스크린샷 한 장만 봐도 어떤 게임인지 알 수 있는 게임",
+      r: [["tga", "Best Art Direction"], ["gdca", "Best Visual Arts"], ["igf", "Excellence in Visual Art"], ["dice", "Outstanding Achievement in Art Direction"], ["bic", "Art"]] },
+    { n: "Best Audio", k: "베스트 사운드", w: "게임 음악과 효과음이 장면과 가장 잘 맞은 게임. 음악을 골라 쓴 경우도 고른 안목과 쓰임새를 봐요.", e: "소리를 끄면 재미가 확 줄어드는 게임",
+      r: [["tga", "Best Score and Music"], ["tga", "Best Audio Design"], ["gdca", "Best Audio"], ["igf", "Excellence in Audio"], ["bic", "Audio"]] },
+    { n: "Best User Experience", k: "베스트 UX (사용자 경험)", w: "설명 없이도 할 일을 알고, 메뉴와 HUD 와 다시 시작이 편한 게임.", e: "처음 보는 사람이 지킴이에게 한 번도 묻지 않고 끝까지 간 게임",
+      r: [["tga", "Innovation in Accessibility"]], s: "UX 이름의 시상 부문은 드물어서, 누구나 편하게 하도록 만든 게임을 뽑는 부문을 가장 가까운 상으로 적었어요. 게임 회사에는 UX 디자이너라는 직무가 따로 있어요." },
+    { n: "Best Technical Excellence", k: "베스트 기술 완성도", w: "버그나 멈춤 없이 모든 기능이 안정적으로 돌고, UI, 조작, 효과음, 애니메이션이 자연스럽게 이어진 게임.", e: "세 라운드 동안 한 번도 멈추거나 끼지 않은 게임",
+      r: [["gdca", "Best Technology Award"], ["dice", "Outstanding Technical Achievement"]] },
+    { n: "Best Narrative", k: "베스트 스토리텔링", w: "이야기, 대사, 장면 연출로 세계와 인물을 전한 게임. 글이 적어도 상황과 장소로 이야기를 전할 수 있어요.", e: "끝 화면을 보고 나서 그 세계가 궁금해진 게임",
+      r: [["gdca", "Best Narrative"], ["tga", "Best Narrative"], ["igf", "Excellence in Narrative"], ["bic", "Narrative"]] },
+    { n: "Innovation Award", k: "베스트 아이디어", w: "다른 게임에서 못 본 규칙이나 문제를 푸는 방식이 돋보인 게임.", e: "'이걸 이렇게 하네?' 하는 말이 나온 게임",
+      r: [["gdca", "Innovation Award"], ["igf", "Nuovo Award"], ["bic", "Experimental"]] },
+    { n: "Best Trailer", k: "베스트 트레일러", w: "짧은 영상으로 게임의 핵심 재미를 가장 잘 전해서 해 보고 싶게 만든 트레일러.", e: "첫 5초에 무슨 게임인지 알겠고, 끝나자마자 해 보고 싶었던 영상",
+      r: [], s: "트레일러만 따로 뽑는 부문은 위 시상식에 없어요. 14주차에 본 GDC 트레일러 강연의 기준으로 봐요." },
+    { n: "Team MVP", k: "최고 기여자 상", w: "팀 안에서 가장 크게 기여한 한 사람. 폼 5쪽에서 팀원들이 이름과 이유를 써요.", e: "팀이 막힐 때마다 먼저 움직였고, 맡은 일도 끝까지 해낸 사람",
+      r: [], s: "팀원 투표로 정해요. 포트폴리오에는 '팀원 투표로 Team MVP' 처럼 적을 수 있어요." }
+  ];
+  if ($("#n15catG")) one("#n15catG .n15-ct", function(i){
+    var a = AW[i];
+    $("#n15cdN").textContent = a.n; $("#n15cdK").textContent = a.k;
+    $("#n15cdW").textContent = a.w; $("#n15cdE").textContent = a.e;
+    $("#n15cdR").innerHTML = a.r.length ? a.r.map(function(x){ return '<a class="n15-ref" href="' + L[x[0]][1] + '" target="_blank" rel="noopener"><b>' + esc(L[x[0]][0]) + '</b> ' + esc(x[1]) + '</a>'; }).join("") : '<span class="n15-ref none">같은 이름의 부문 없음</span>';
+    $("#n15cdS").textContent = a.s || "";
+    $("#n15cdS").style.display = a.s ? "" : "none";
+  });
+
+  /* 포스트모템 예시 */
+  var PM = [
+    ["저는 기획과 맵을 맡아서 판 3개와 보스 방 배치를 만들었어요.", "가장 어려웠던 것은 알파 때 10명 중 7명이 판 1 에서 멈춘 거였고, 판 1 을 절반 길이로 줄여서 풀었어요."],
+    ["저는 조작과 카메라를 맡아서 점프와 코인 낚아채기를 만들었어요.", "가장 잘된 것은 점프 뒤 0.1초 동안 다시 누를 수 있게 한 거예요. 베타 때 '조작이 편하다'는 말이 제일 많았어요."],
+    ["저는 적과 보스를 맡아서 적 3종과 보스 공격 3가지를 만들었어요.", "다시 만든다면 적 종류를 늘리기 전에 한 종류로 먼저 테스트하겠어요. 처음에 5종을 만들었다가 2종을 뺐어요."],
+    ["저는 UI 와 사운드를 맡아서 타이틀, 점수, 끝 화면과 효과음 12개를 넣었어요.", "가장 어려웠던 것은 효과음끼리 소리 크기가 달랐던 거였고, 모두 같은 크기로 맞춘 뒤 코인 소리만 키워서 풀었어요."],
+    ["저는 그래픽을 맡아서 캐릭터, 코인, 배경 3장을 만들었어요.", "가장 잘된 것은 배경을 어둡게 하고 코인만 밝게 한 거예요. 멀리 있는 코인이 잘 보인다는 피드백을 받았어요."]
+  ];
+  if ($("#n15pmB")) one("#n15pmB [data-p]", function(i){ $("#n15pm1").textContent = "'" + PM[i][0] + "'"; $("#n15pm2").textContent = "'" + PM[i][1] + "'"; });
+
   /* 팀 이름: 자리 순환 장과 같은 저장 칸 */
   function teamName(i){ var v = store("w11-seat-" + i); return (v && v.trim()) || (i + "번 자리 팀"); }
   $$(".rm-name2").forEach(function(el){
@@ -2736,17 +2877,19 @@ window.addEventListener("touchend",(e)=>{
     el.addEventListener("input", function(){
       store("w11-seat-" + i, el.textContent.trim());
       $$('.rm-name[data-seat="' + i + '"]').forEach(function(r){ r.textContent = el.textContent.trim(); r.dispatchEvent(new Event("input")); });
-      drawOrder(); twDraw();
+      drawOrder();
     });
-    el.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); el.blur(); } });
+    el.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); el.blur(); } e.stopPropagation(); });
   });
   $$(".rm-name").forEach(function(r){ r.addEventListener("input", function(){
-    var i = r.dataset.seat; $$('.rm-name2[data-seat="' + i + '"]').forEach(function(x){ if (x !== document.activeElement) x.textContent = r.textContent.trim(); }); drawOrder(); twDraw();
+    var i = r.dataset.seat; $$('.rm-name2[data-seat="' + i + '"]').forEach(function(x){ if (x !== document.activeElement) x.textContent = r.textContent.trim(); }); drawOrder();
   }); });
 
-  /* 상영 순서 */
+  /* 상영 순서와 팀마다 차례 */
   var order = (store("w15-order") || "1,2,3,4").split(",").map(Number), now = -1;
-  var ol = $("#n15order");
+  var ol = $("#n15order"), stg = $$("#n15stage .n15-stg");
+  function stage(k){ stg.forEach(function(b, j){ b.classList.toggle("on", j === k); b.classList.toggle("done", j < k); }); }
+  stg.forEach(function(b, j){ b.addEventListener("click", function(){ stage(j); }); });
   function drawOrder(){
     if (!ol) return;
     ol.innerHTML = "";
@@ -2755,7 +2898,7 @@ window.addEventListener("touchend",(e)=>{
       li.innerHTML = '<span class="n15k">' + (k + 1) + '번째</span><span></span>';
       li.lastChild.textContent = teamName(t);
       if (k === now) li.classList.add("on"); else if (now > -1 && k < now) li.classList.add("done");
-      li.addEventListener("click", function(){ now = (now === k ? -1 : k); drawOrder(); });
+      li.addEventListener("click", function(){ now = (now === k ? -1 : k); stage(0); drawOrder(); });
       ol.appendChild(li);
     });
     var nt = $("#n15nowt"); if (nt) nt.textContent = now > -1 ? teamName(order[now]) : "순서를 정하고 팀을 눌러요";
@@ -2769,63 +2912,31 @@ window.addEventListener("touchend",(e)=>{
   if (sq) sq.addEventListener("click", function(){ order = [1,2,3,4]; now = -1; store("w15-order", "1,2,3,4"); drawOrder(); });
   drawOrder();
 
-  /* 트레일러 두 번 */
-  var TW = [
-    { form: "트레일러 한 표", q: "네 편 중 가장 해 보고 싶어진 트레일러는? (우리 팀은 고를 수 없어요)", a: "teams", aw: ["트레일러 상", "가장 많은 표를 받은 팀"],
-      why: "처음 보는 사람이 트레일러로 게임을 고르는 순간을 다시 만든 거예요. 아직 해 보지 않았을 때만 이 질문에 답할 수 있어요." },
-    { form: "15주차 게임 평가, 6번", q: "트레일러에서 본 재미가 게임에도 있었다", a: "scale", aw: ["약속을 지킨 트레일러 상", "평균이 가장 높은 팀"],
-      why: "트레일러가 게임보다 크게 약속하면 해 본 사람이 실망해요. 직접 해 본 뒤에만 이 질문에 답할 수 있어요." }
+  /* 폼 다섯 쪽 */
+  function pick(a){ $$("span", a).forEach(function(s){ s.addEventListener("click", function(){ $$("span", a).forEach(function(x){ x.classList.toggle("on", x === s); }); }); }); }
+  var F = [
+    { q: "본인의 소속 조를 선택해주세요", a: ["1조 ▾", "이름", "학번"], n: "조 이름 아래에 조마다 팀원 이름이 적혀 있어요. 고른 조는 투표를 셀 때 <b>우리 팀 표를 빼는 데</b> 써요." },
+    { q: "Best Audio (베스트 사운드): 게임 음악과 효과음이 장면과 가장 잘 맞은 게임", a: ["1조", "2조", "3조", "4조"], n: "상 11개마다 한 팀씩 골라요. <b>우리 팀은 고르지 않아요.</b> Game of the Class 는 심사평 한두 줄도 함께." },
+    { q: "2조 게임. Q1 이 게임에서 좋았던 점은 무엇인가요?", a: "line", n: "팀마다 Q1 좋았던 점, Q2 개선점. <b>우리 팀 칸에는 마침표 하나.</b> 이름을 빼고 만든 팀에게 전해져요." },
+    { q: "프로젝트 기여도: 팀 프로젝트에 얼마나 기여했다고 생각하시나요?", a: "scale", n: "기여도, 주요 담당 역할, 본인의 노력과 기여, 향후 개선점. <b>교수자만 봐요.</b> 참고용이에요." },
+    { q: "Team MVP (최고 기여자 상): 가장 기여도가 높았던 조원 한 명 (본인 제외)", a: "line", n: "MVP 이름과 이유, 팀원마다 이름, 기여도, 의견, 마지막에 소감. <b>교수자만 봐요.</b>" }
   ];
-  var tw = 0;
-  function twDraw(){
-    if (!$("#n15twQ")) return;
-    var d = TW[tw];
-    $("#n15twForm").textContent = d.form; $("#n15twQ").textContent = d.q;
-    var a = $("#n15twA"); a.innerHTML = "";
-    if (d.a === "teams"){ [1,2,3,4].forEach(function(i){ var s = document.createElement("span"); s.textContent = teamName(i); s.addEventListener("click", function(){ $$("span", a).forEach(function(x){ x.classList.toggle("on", x === s); }); }); a.appendChild(s); }); }
-    else a.appendChild(scale());
-    $("#n15twAw").innerHTML = '<i class="fa-solid fa-trophy"></i><div><b></b><p></p></div>';
-    $("#n15twAw b").textContent = d.aw[0]; $("#n15twAw p").textContent = d.aw[1];
-    $("#n15twWhy").textContent = d.why;
-    $$("#n15twoBtns [data-tw]").forEach(function(b){ b.classList.toggle("on", +b.dataset.tw === tw); });
-  }
-  $$("#n15twoBtns [data-tw]").forEach(function(b){ b.addEventListener("click", function(){ tw = +b.dataset.tw; twDraw(); }); });
   function scale(){
     var w = document.createElement("div"); w.className = "scale";
-    w.innerHTML = "<small>전혀 아니다</small>";
+    w.innerHTML = "<small>낮음</small>";
     for (var i = 1; i <= 5; i++){ var s = document.createElement("span"); s.textContent = i; w.appendChild(s); }
-    w.insertAdjacentHTML("beforeend", "<small>매우 그렇다</small>");
-    $$("span", w).forEach(function(s){ s.addEventListener("click", function(){ $$("span", w).forEach(function(x){ x.classList.toggle("on", x === s); }); }); });
-    return w;
+    w.insertAdjacentHTML("beforeend", "<small>높음</small>");
+    pick(w); return w;
   }
-  twDraw();
-
-  /* 게임 평가 폼 미리 보기 */
-  var Q = [
-    { q: "분반, 우리 팀, 지금 해 본 게임", a: ["101", "102", "우리 팀 ▾", "해 본 게임 ▾"], n: "우리 팀과 같은 게임을 고른 응답은 <b>셀 때 뺍니다</b>. 실수로 골라도 괜찮아요." },
-    { q: "어디까지 갔나요?", a: ["끝까지 갔다", "막혀서 멈췄다", "시간이 다 됐다"], n: "<b>끝까지 상</b>: '끝까지 갔다'를 고른 사람의 비율. 알파 숫자와 견주면 <b>가장 멀리 온 팀 상</b>." },
-    { q: "처음 30초 안에 무엇을 해야 할지 알았다", a: "scale", n: "<b>설명 없이도 상</b>: 13주차에 고친 첫 30초가 통했는지." },
-    { q: "누르고 맞을 때 손에 느낌이 왔다", a: "scale", n: "<b>Game Feel 상</b>: 12주차에 다듬은 반응. 소리, 흔들림, 멈춤 같은 것." },
-    { q: "그림과 소리가 한 게임처럼 어울렸다", a: "scale", n: "<b>한 세계 상</b>: 그림 하나가 잘 그려졌는지가 아니라 다 같이 어울리는지." },
-    { q: "트레일러에서 본 재미가 게임에도 있었다", a: "scale", n: "<b>약속을 지킨 트레일러 상</b>: 해 본 뒤에만 답할 수 있는 질문." },
-    { q: "한 판 더 하고 싶다", a: "scale", n: "상 하나를 정하지는 않고, <b>동점일 때</b> 이 평균으로 가려요." },
-    { q: "가장 기억에 남는 순간 한 줄", a: "line", n: "상을 정하지는 않아요. 같은 장면이 가장 많이 나온 게임을 <b>시상 때 소개</b>해요." },
-    { q: "만든 팀에게 남기는 한 줄 (좋았던 것 하나, 다음 게임이라면 하나)", a: "line", n: "이름을 빼고 <b>만든 팀에게 그대로</b> 보냅니다. 회고 때 읽어요." }
-  ];
-  var qi = 0;
-  function qDraw(){
-    if (!$("#n15qq")) return;
-    var d = Q[qi];
-    $("#n15qq").textContent = d.q; $("#n15qpg").textContent = (qi + 1) + " / " + Q.length;
-    var a = $("#n15qa"); a.innerHTML = "";
+  if ($("#n15ql")) one("#n15ql .n15-q", function(i){
+    var d = F[i], a = $("#n15qa");
+    $("#n15qq").textContent = d.q; $("#n15qpg").textContent = (i + 1) + " / " + F.length;
+    a.innerHTML = "";
     if (d.a === "scale") a.appendChild(scale());
     else if (d.a === "line"){ var l = document.createElement("div"); l.className = "n15line"; l.textContent = "내 답변"; a.appendChild(l); }
-    else d.a.forEach(function(t){ var s = document.createElement("span"); s.textContent = t; s.addEventListener("click", function(){ $$("span", a).forEach(function(x){ x.classList.toggle("on", x === s); }); }); a.appendChild(s); });
+    else { d.a.forEach(function(t){ var s = document.createElement("span"); s.textContent = t; a.appendChild(s); }); pick(a); }
     $("#n15qn").innerHTML = d.n;
-    $$("#n15ql .n15-q").forEach(function(b){ b.classList.toggle("on", +b.dataset.q === qi); });
-  }
-  $$("#n15ql .n15-q").forEach(function(b){ b.addEventListener("click", function(){ qi = +b.dataset.q; qDraw(); }); });
-  qDraw();
+  });
 
   /* 팀과 개인 */
   $$(".n15-sr").forEach(function(b){ b.addEventListener("click", function(){
@@ -2833,27 +2944,28 @@ window.addEventListener("touchend",(e)=>{
     $("#n15srd").textContent = b.textContent + ": " + b.dataset.d;
   }); });
 
-  /* 100 나누기 */
-  function sum(){
-    var t = 0, all = [];
-    $$("#n15peer .n15-sl").forEach(function(r){ var v = +$("input", r).value; $(".n15v", r).textContent = v; t += v; all.push(v); });
-    $("#n15sumv").textContent = t;
-    var box = $("#n15sum"), m = $("#n15summ");
-    box.classList.toggle("n15bad", t !== 100);
-    if (t !== 100) m.textContent = t > 100 ? (t - 100) + " 만큼 줄여요" : (100 - t) + " 만큼 더 나눠요";
-    else if (all.every(function(v){ return v === all[0]; })) m.textContent = "맞아요. 똑같이 나눴다면 그 이유를 한 줄 적어요";
-    else m.textContent = "맞아요. 많이, 적게 준 사람마다 기억나는 일을 한 줄씩";
-  }
-  $$("#n15peer input[type=range]").forEach(function(r){ r.addEventListener("input", sum); });
-  if ($("#n15peer")) sum();
+  /* 팀원 평가 기준 7가지 */
+  var CR = [
+    ["기여도", "역할 수행과 작업량", "'적 3종과 보스를 혼자 맡아 끝까지 넘겼다'"],
+    ["협력성", "다른 팀원과 맞춰 일한 정도", "'내 UI 에 맞춰 버튼 크기를 다시 잡아 줬다'"],
+    ["책임감", "맡은 일과 마감을 지킨 정도", "'Merge 날마다 약속한 프리팹을 먼저 올렸다'"],
+    ["문제 해결 능력", "막힌 문제를 풀려고 한 노력", "'빌드에서만 나는 버그를 Console 로그로 찾아냈다'"],
+    ["적극성", "참여와 의견 내기", "'알파 뒤 판 1 을 줄이자고 먼저 제안했다'"],
+    ["의사소통 능력", "피드백을 주고받은 정도", "'바뀐 점을 단톡방에 3줄로 매번 남겼다'"],
+    ["전문성", "맡은 분야의 지식과 기술", "'Profiler 로 느린 곳을 찾아 프레임을 올렸다'"]
+  ];
+  if ($("#n15crit")) one("#n15crit button", function(i){ $("#n15critD").innerHTML = "<b>" + CR[i][0] + "</b>: " + CR[i][1] + "<br>" + CR[i][2]; });
 
-  /* 상 정하기: 폼과 상 잇기 */
-  function fm(f){
-    $$("#n15fm .n15-fbox").forEach(function(b){ b.classList.toggle("on", b.dataset.f === f); });
-    $$("#n15aws span").forEach(function(s){ s.classList.toggle("on", s.dataset.f.split(" ").indexOf(f) > -1); });
-  }
-  $$("#n15fm .n15-fbox").forEach(function(b){ b.addEventListener("click", function(){ fm(b.dataset.f); }); });
-  if ($("#n15fm")) fm("1");
+  /* 표 세기 예시 */
+  var V = [ { v: [3, 9, 4, 4], t: "2조가 20표 중 9표로 Best Audio. 우리 팀에 준 표는 이미 빠진 숫자예요." },
+            { v: [7, 7, 2, 4], t: "1조와 2조가 7표씩 같아서 Best Game Feel 공동 수상이에요." },
+            { v: [2, 3, 12, 3], t: "3조가 20표 중 12표로 Best Narrative. 표가 한 팀에 몰리면 그만큼 뚜렷한 강점이에요." } ];
+  var bars = $$("#n15bars .n15-bar");
+  if (bars.length) one("#n15vB [data-v]", function(i){
+    var d = V[i], mx = Math.max.apply(null, d.v);
+    bars.forEach(function(b, k){ $("i", b).style.width = (d.v[k] / 20 * 100) + "%"; $("b", b).textContent = d.v[k] + "표"; b.classList.toggle("win", d.v[k] === mx); });
+    $("#n15vN").textContent = "예시: " + d.t;
+  });
 
   /* 시상판 */
   var cls = store("w15-cls") || "101";
@@ -2870,12 +2982,6 @@ window.addEventListener("touchend",(e)=>{
   $$("#n15cls [data-c]").forEach(function(b){ b.addEventListener("click", function(){ cls = b.dataset.c; store("w15-cls", cls); awLoad(); }); });
   var hd = $("#n15hide"); if (hd) hd.addEventListener("click", function(){ $$("#n15awg .n15-aw").forEach(function(c){ c.classList.remove("open"); }); });
   awLoad();
-
-  /* 회고 차례 */
-  $$("#n15retro .n15-step").forEach(function(b, i, all){ b.addEventListener("click", function(){
-    var on = b.classList.contains("on");
-    all.forEach(function(x, k){ x.classList.toggle("on", !on && k === i); x.classList.toggle("done", !on && k < i); });
-  }); });
 
   /* 내 몫 */
   function me(m){
